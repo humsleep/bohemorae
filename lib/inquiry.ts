@@ -49,9 +49,11 @@ export function parseInquiry(
   if (!data.name) return { ok: false, error: "이름을 적어 주세요." };
   // 소상공인은 전화가 편하다: 연락처와 이메일 중 하나만 있으면 된다
   if (!data.email && !data.phone) return { ok: false, error: "답변받을 연락처나 이메일 중 하나를 적어 주세요." };
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
+  // 쉼표·세미콜론·꺾쇠·따옴표·괄호는 막는다: 자동 회신 수신자 칸에서 여러 주소나 표시 이름으로 해석될 수 있다
+  if (data.email && !/^[^\s@,;<>"()]+@[^\s@,;<>"()]+\.[^\s@,;<>"()]+$/.test(data.email))
     return { ok: false, error: "이메일 주소를 확인해 주세요." };
-  if (data.phone && !/^[0-9+\- ]{7,20}$/.test(data.phone))
+  // 숫자는 7개 이상: '-------'처럼 기호만 있는 값은 연락할 수 없다
+  if (data.phone && (!/^[0-9+\- ]{7,20}$/.test(data.phone) || data.phone.replace(/\D/g, "").length < 7))
     return { ok: false, error: "연락처는 숫자와 하이픈으로 적어 주세요." };
   if (kind === "견적" && !data.business) return { ok: false, error: "업종을 적어 주세요." };
   if (kind === "문의" && !data.message) return { ok: false, error: "문의 내용을 적어 주세요." };
@@ -59,6 +61,21 @@ export function parseInquiry(
     return { ok: false, error: "개인정보 수집·이용에 동의해 주세요." };
 
   return { ok: true, data };
+}
+
+// 검증 실패 때 폼에 되돌려 줄 입력값. React 19는 액션 뒤 폼을 비우므로 이 값을 defaultValue로 다시 채운다.
+// 숨김 필드(website)·동의(agree)는 넣지 않는다: 동의는 다시 받는다
+export const keptFields = ["name", "email", "phone", "message", "business", "sample", "plan", "domain", "openDate"] as const;
+export type KeptFields = Partial<Record<(typeof keptFields)[number], string>>;
+
+export function keepFields(get: (key: string) => string | null): KeptFields {
+  const out: KeptFields = {};
+  for (const k of keptFields) {
+    const v = get(k);
+    // 빈 값도 남긴다: 지운 칸이 미리 채워 둔 값(예: 홈에서 넣은 상호)으로 되살아나지 않게
+    if (v !== null) out[k] = v.slice(0, k === "message" ? 2000 : 100);
+  }
+  return out;
 }
 
 // Gmail 필터가 머리말([견적]·[문의])로 분류한다
