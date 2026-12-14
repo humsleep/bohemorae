@@ -22,7 +22,7 @@ export const apps = [
   },
   {
     slug: "teumteum",
-    name: "틈틈",
+    name: "우니티",
     desc: "초등 하교, 학원 픽업 캘린더",
     category: "생활",
     status: "iOS 출시",
