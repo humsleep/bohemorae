@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Faq, KV, PlanCards, Section, Steps } from "@/components/ui";
+import { Faq, Guarantee, KV, PlanCards, Section, Steps } from "@/components/ui";
+import { PageTop } from "@/components/World";
 import { comparison, editScope, extras, faqs, included, terms } from "@/lib/pricing";
+import { pages } from "@/lib/worlds";
 
 export const metadata: Metadata = {
   title: "요금",
@@ -11,86 +13,84 @@ export const metadata: Metadata = {
 export default function Pricing() {
   return (
     <>
-      <div className="mx-auto max-w-page px-4 pt-14">
-        <h1 className="text-4xl font-bold md:text-5xl">요금</h1>
-        <p className="mt-3 text-muted">
-          가격, 약정, 해지 조건을 이 페이지에 전부 적었습니다. 큰 금액은 부가세 별도이고, 플랜 카드에 부가세 포함가를 함께 적었습니다.
-        </p>
+      <PageTop skin={pages.pricing} title="요금">
+        가격, 약정, 해지 조건을 이 페이지에 전부 적었습니다. 큰 금액은 부가세 별도이고, 카드마다 포함가를 함께 적었습니다.
+      </PageTop>
+      <div className="wrap pb-[clamp(48px,6vw,96px)]">
+        <PlanCards />
       </div>
 
-      <Section title="플랜">
-        <PlanCards full />
-        <p className="mt-4 text-sm text-muted">
-          <strong className="text-ink">모든 플랜의 월 요금에 포함:</strong> {included}.
-        </p>
-        <p className="mt-2 text-sm text-muted">
-          <strong className="text-ink">플랜 고르는 기준:</strong> 회원 관리가 필요하거나, 게시글이
-          30개 이상이거나, 자주 고쳐야 하는 콘텐츠가 있으면 프로입니다. 그 외에는 라이트나
-          스탠다드로 충분합니다.
-        </p>
-      </Section>
+      <div className="sheet pt-[clamp(28px,3.5vw,58px)]!">
+        <Section title="모든 플랜에 들어 있는 것">
+          <p className="text-[clamp(18px,1.6vw,23px)] leading-relaxed">{included}</p>
+          <div className="mt-5">
+            <Guarantee />
+          </div>
+          <p className="mt-5 text-muted">
+            회원 관리가 필요하거나, 게시글이 30개 이상이거나, 자주 고쳐야 하는 콘텐츠가 있으면 프로입니다. 그 외에는 라이트나
+            스탠다드로 충분합니다.
+          </p>
+        </Section>
 
-      <Section title="진행 절차" lead="고객님이 하실 일은 두 가지뿐입니다. 구축비는 시작할 때 절반, 오픈할 때 절반을 냅니다.">
-        <Steps />
-      </Section>
+        <Section title="진행 절차" lead="고객님이 하실 일은 두 가지뿐입니다. 구축비는 시작할 때 절반, 오픈할 때 절반을 냅니다.">
+          <Steps />
+        </Section>
 
-      <Section
-        title="수정 범위"
-        lead="1건은 문구 한 덩어리, 이미지 한 장, 링크나 연락처 한 곳입니다."
-       
-      >
-        <KV rows={editScope} />
-      </Section>
+        <Section title="수정 범위" lead="1건은 문구 한 덩어리, 이미지 한 장, 링크나 연락처 한 곳입니다.">
+          <KV rows={editScope} />
+        </Section>
 
-      <Section title="추가 작업 단가">
-        <KV rows={extras} />
-      </Section>
+        <Section title="추가 작업 단가">
+          <KV rows={extras} />
+        </Section>
 
-      <Section title="약정과 해지">
-        <KV rows={terms} />
-      </Section>
+        <Section title="약정과 해지">
+          <KV rows={terms} />
+        </Section>
 
-      <Section
-        title="3년 총액 비교"
-        lead="다른 방식과 3년 동안 드는 돈을 나란히 놓았습니다. 타사 금액은 2026년 11월 공개 요금 기준이며 바뀔 수 있습니다."
-      >
-        <table className="w-full border-y border-line text-left text-sm">
-          <thead className="text-muted">
-            <tr className="border-b border-line">
-              <th className="py-3 pr-3 font-medium">방식</th>
-              <th className="py-3 pr-3 font-medium">3년 총액</th>
-              <th className="py-3 font-medium">수정</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {comparison.map((c) => (
-              <tr key={c.name} className={c.ours ? "bg-surface" : undefined}>
-                <th scope="row" className="py-3 pr-3 font-medium">
-                  {c.name}
-                  <span className="block font-normal text-muted">{c.calc}</span>
-                </th>
-                <td className="py-3 pr-3 font-medium whitespace-nowrap">{c.total}</td>
-                <td className="py-3 text-muted">{c.edits}</td>
+        <Section
+          title="3년 총액 비교"
+          lead="다른 방식과 3년 동안 드는 돈을 나란히 놓았습니다. 타사 금액은 2026년 11월 공개 요금 기준이며 바뀔 수 있습니다."
+        >
+          <table className="w-full border-y-2 border-ink text-left">
+            <thead className="text-sm text-muted">
+              <tr className="border-b border-line">
+                <th className="py-3 pr-3 font-medium">방식</th>
+                <th className="py-3 pr-3 font-medium">3년 총액</th>
+                <th className="py-3 font-medium">수정</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </Section>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {comparison.map((c) => (
+                <tr key={c.name} className={c.ours ? "bg-(--f)" : undefined}>
+                  <th scope="row" className="py-4 pr-3 font-bold first:pl-2">
+                    {c.name}
+                    <span className="block text-sm font-medium text-muted">{c.calc}</span>
+                  </th>
+                  <td className="py-4 pr-3 font-bold whitespace-nowrap">{c.total}</td>
+                  <td className="py-4 pr-2 text-muted">{c.edits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
 
-      <Section title="자주 묻는 질문">
-        <Faq items={faqs} />
-      </Section>
+        <Section title="자주 묻는 질문">
+          <Faq items={faqs} />
+        </Section>
+      </div>
 
-      <Section title="조건이 괜찮다면" lead="샘플을 고르고 문의를 남겨 주세요.">
-        <div className="flex gap-3">
-          <Link href="/samples" className="rounded-full bg-ink px-5 py-3 font-medium text-paper hover:opacity-90">
-            샘플 보기
-          </Link>
-          <Link href="/contact" className="rounded-full border border-line px-5 py-3 font-medium hover:bg-surface">
+      <section className="wrap py-[clamp(72px,9vw,150px)]">
+        <h2 className="big">조건이 괜찮다면</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/contact" className="btn">
             무료 견적 받기
           </Link>
+          <Link href="/samples" className="btn btn-line">
+            샘플 보기
+          </Link>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

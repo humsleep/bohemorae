@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { KV } from "@/components/ui";
+import { Paint } from "@/components/World";
 import { site } from "@/lib/site";
+import { pages } from "@/lib/worlds";
 
 export const metadata: Metadata = { title: "개인정보처리방침" };
 
 export default function Privacy() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-14">
-      <h1 className="text-4xl font-bold md:text-5xl">개인정보처리방침</h1>
+    <div className="wrap max-w-3xl! py-10">
+      <Paint skin={pages.legal} />
+      <h1 className="big">개인정보처리방침</h1>
       <p className="mt-3 mb-8 text-muted">시행일 2026년 11월 23일</p>
       <KV
         rows={[

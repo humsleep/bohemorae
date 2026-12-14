@@ -8,11 +8,11 @@ import { submitInquiry } from "./actions";
 
 // text-base: 16px 미만 입력칸은 iOS가 포커스할 때 화면을 확대한다
 const input =
-  "mt-1 block w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-base font-normal focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none";
+  "mt-2 block min-h-13 w-full rounded-xl border-2 border-[#767676] bg-paper px-4 py-3 text-[17px] font-medium hover:border-ink focus:border-ink";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block text-sm font-medium">
+    <label className="block font-bold">
       {label}
       {children}
     </label>
@@ -37,12 +37,12 @@ export function ContactForm({
 
   if (state.ok)
     return (
-      <div role="status" className="rounded-lg border border-brand bg-surface p-5">
-        <p className="font-medium">{state.message}</p>
+      <div role="status" className="rounded-2xl border-2 border-ink p-6">
+        <p className="text-xl font-bold">{state.message}</p>
         {site.kakaoChannelUrl && (
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-muted">
             급하시면{" "}
-            <a href={site.kakaoChannelUrl} className="font-medium text-brand underline">
+            <a href={site.kakaoChannelUrl} className="link font-bold text-ink">
               카카오톡
             </a>
             으로 접수번호를 알려 주세요.
@@ -52,20 +52,20 @@ export function ContactForm({
     );
 
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} className="space-y-6">
       {picked || plan ? (
         <input type="hidden" name="kind" value="견적" />
       ) : (
         <fieldset className="flex gap-2">
-          <legend className="mb-2 text-sm font-medium">문의 유형</legend>
+          <legend className="mb-2 font-bold">문의 유형</legend>
           {[
             ["견적", "견적 문의"],
             ["문의", "기타 문의"],
           ].map(([value, label]) => (
             <label
               key={value}
-              className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border px-5 text-sm font-medium has-focus-visible:ring-2 has-focus-visible:ring-brand ${
-                kind === value ? "border-brand bg-brand text-brand-ink" : "border-line"
+              className={`inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink px-6 font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-3 ${
+                kind === value ? "bg-ink text-paper" : ""
               }`}
             >
               <input
@@ -132,12 +132,12 @@ export function ContactForm({
             <input name="email" type="email" maxLength={100} autoComplete="email" className={input} />
           </Field>
         </div>
-        <p className="mt-2 text-sm text-muted">연락처와 이메일 중 하나만 적어도 됩니다.</p>
+        <p className="mt-2 text-muted">연락처와 이메일 중 하나만 적어도 됩니다.</p>
       </div>
 
       {kind === "견적" && (
-        <details className="rounded-lg border border-line px-4">
-          <summary className="flex min-h-12 cursor-pointer items-center text-sm font-medium">
+        <details className="rounded-xl border-2 border-line px-4">
+          <summary className="flex min-h-13 cursor-pointer items-center font-bold">
             더 알려주실 것 (선택)
           </summary>
           <div className="grid gap-5 pb-4 sm:grid-cols-2">
@@ -163,8 +163,8 @@ export function ContactForm({
       {/* 스팸 방지용 숨김 필드. 사람은 채우지 않는다 */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <label className="flex cursor-pointer items-start gap-3 text-sm">
-        <input type="checkbox" name="agree" required className="mt-0.5 size-5 shrink-0 accent-brand" />
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name="agree" required className="mt-0.5 size-6 shrink-0 accent-ink" />
         <span>
           문의 답변을 위한 개인정보(이름, 연락처, 이메일) 수집·이용에 동의합니다.{" "}
           <Link href="/privacy" className="underline">
@@ -182,7 +182,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="min-h-12 w-full rounded-full bg-ink px-8 font-medium text-paper hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="btn btn-dark min-h-15! w-full text-lg disabled:opacity-60"
       >
         {pending ? "보내는 중..." : kind === "견적" ? "견적 받아보기" : "문의 보내기"}
       </button>

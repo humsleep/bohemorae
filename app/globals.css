@@ -2,21 +2,20 @@
 
 /* 디자인 토큰: 색·글꼴은 여기서만 바꾼다 */
 @theme {
-  /* 웜 스톤 바탕에 짙은 금색 하나(ui-ux-pro-max "Luxury/Premium" 조합). 색은 샘플들이 내고, 본체는 조용하게 둔다.
-     금색 #a16207은 바탕 위 글자로 4.7:1, 금색 위 흰 글자 4.9:1 */
-  --color-paper: #fafaf9;
-  --color-surface: #ffffff;
-  --color-raised: #f5f5f4;
-  --color-line: #e7e5e4;
-  --color-ink: #1c1917;
-  --color-muted: #57534e;
-  --color-brand: #a16207;
+  /* 흰 종이 위의 글(요금표, 약관, 입력칸)에 쓰는 중립색. 화려한 색은 업종별로 lib/worlds.ts에 있다.
+     샘플 테마(lib/themes.ts)가 이 이름들을 덮어쓴다 */
+  --color-paper: #ffffff;
+  --color-surface: #f4f4f2;
+  --color-raised: #f4f4f2;
+  --color-line: #d9d9d6;
+  --color-ink: #151515;
+  --color-muted: #4d4d4d;
+  --color-brand: #151515;
   --color-brand-ink: #ffffff;
-  --color-accent: #a16207;
+  --color-accent: #151515;
   --font-sans: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-display: var(--font-sans);
-  --container-page: 68rem;
 }
 
 body {
@@ -27,18 +26,20 @@ body {
   font-feature-settings: "tnum";
 }
 
-/* 큰 제목만 자간을 좁힌다. 작은 글자는 0 */
-h1 {
+/* 샘플의 큰 제목만 자간을 좁힌다. 작은 글자는 0. 브랜드 사이트의 제목은 app/site.css */
+[data-sample] h1 {
   letter-spacing: -0.03em;
 }
 
-h2 {
+[data-sample] h2 {
   letter-spacing: -0.02em;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
 }
 
 /* 굵기가 하나뿐인 제목 글꼴을 브라우저가 억지로 굵게 만들지 않게 한다 */
@@ -56,20 +57,10 @@ h2 {
       animation: px-pan linear both;
       animation-timeline: view();
     }
-    .parallax [data-rise],
-    .px-rise {
+    .parallax [data-rise] {
       animation: px-rise linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
-    }
-    /* 홈 샘플 벽: 단마다 반대 방향으로 흐른다 */
-    .px-drift-a,
-    .px-drift-b {
-      animation: px-drift linear both;
-      animation-timeline: view();
-    }
-    .px-drift-b {
-      animation-direction: reverse;
     }
   }
 }
@@ -87,15 +78,6 @@ h2 {
   to {
     translate: 0 40%;
     opacity: 0;
-  }
-}
-
-@keyframes px-drift {
-  from {
-    translate: 0 80px;
-  }
-  to {
-    translate: 0 -80px;
   }
 }
 
@@ -158,11 +140,10 @@ h2 {
   }
 }
 
-/* 스크롤 등장: 화면에 들어올 때 아래에서 떠오른다. 브랜드 사이트(.reveal)와 샘플 섹션 공통.
+/* 샘플 사이트의 스크롤 등장: 화면에 들어올 때 아래에서 떠오른다.
    처음부터 화면에 있는 것은 이미 다 떠오른 상태라 깜빡이지 않는다 */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .reveal,
     [data-sample] section > * {
       animation: reveal linear both;
       animation-timeline: view();
@@ -174,51 +155,5 @@ h2 {
   from {
     opacity: 0;
     translate: 0 16px;
-  }
-}
-
-/* 홈 연출(상 받는 사이트들의 패턴 중 읽기를 방해하지 않는 것만) */
-
-/* 첫 화면 제목·글·버튼이 한 줄씩 차례로 떠오른다(--i: 순서) */
-@media (prefers-reduced-motion: no-preference) {
-  .line-in {
-    animation: line-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i) * 110ms);
-  }
-}
-@keyframes line-in {
-  from {
-    opacity: 0;
-    translate: 0 0.5em;
-  }
-}
-
-
-/* 브랜드 제목: 원티드 산스를 굵고 촘촘하게 */
-.font-head {
-  font-family: var(--font-sans);
-  letter-spacing: -0.04em;
-}
-
-/* 종이 질감: 브랜드 사이트 전체에 아주 옅은 잡티를 얹는다(app/(site)/layout.tsx). 클릭은 통과 */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* 첫 화면 업종 칩을 바꿀 때 미리보기가 살짝 겹쳐 바뀐다 */
-@media (prefers-reduced-motion: no-preference) {
-  .fade-in {
-    animation: fade-in 200ms ease-out both;
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
   }
 }
