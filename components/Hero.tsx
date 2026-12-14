@@ -1,24 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { createContext, type CSSProperties, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { useShop } from "@/components/Shop";
 import { fill } from "@/components/World";
-import { worlds } from "@/lib/worlds";
+import { twoLines, worlds } from "@/lib/worlds";
 
 // 제목의 19만원(라이트)과 맞도록 라이트 플랜 샘플만 돌린다
 const slugs = ["cafe", "hair", "restaurant", "nail", "pilates", "pension", "dental", "tax"];
-
-// 첫 화면에서 넣은 가게 이름과 고른 업종. 홈 맨 아래 문의 버튼도 같이 쓴다
-type Shop = { name: string; setName: (v: string) => void; picked: string; setPicked: (v: string) => void };
-const ShopContext = createContext<Shop | null>(null);
-const useShop = () => useContext(ShopContext)!;
-
-export function ShopProvider({ children }: { children: ReactNode }) {
-  const [name, setName] = useState("");
-  const [picked, setPicked] = useState("");
-  return <ShopContext value={{ name, setName, picked, setPicked }}>{children}</ShopContext>;
-}
 
 export function Hero({ children }: { children: ReactNode }) {
   const { name, setName, picked, setPicked } = useShop();
@@ -28,7 +17,7 @@ export function Hero({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const wanted = useRef(slugs[0]);
   const world = worlds[slug];
-  const text = name.trim() || world.name;
+  const lines = twoLines(name.trim() || world.name);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -66,6 +55,12 @@ export function Hero({ children }: { children: ReactNode }) {
     next.current = () => show(slugs[(slugs.indexOf(slug) + 1) % slugs.length]);
   });
 
+  // 글꼴을 기다리던 전환도 함께 취소한다
+  const stop = () => {
+    wanted.current = slug;
+    setAuto(false);
+  };
+
   useEffect(() => {
     if (!auto || !ready) return;
     const id = setInterval(() => {
@@ -93,14 +88,16 @@ export function Hero({ children }: { children: ReactNode }) {
         ))}
       </div>
       {/* 입력칸에 이미 있는 이름을 크게 그린 장식이라 읽어 주지 않는다 */}
-      <div className="name face" style={fill(text, world.em)} data-live={ready} aria-hidden>
-        <p>
-          {[...text].map((c, i) => (
-            <i key={`${slug}-${i}-${c}`} style={{ "--i": name ? 0 : i, width: c === " " ? "0.28em" : undefined } as CSSProperties}>
-              {c === " " ? " " : c}
-            </i>
-          ))}
-        </p>
+      <div className="name face" style={fill(lines, world.em)} data-live={ready} aria-hidden>
+        {lines.map((line, n) => (
+          <p key={n}>
+            {[...line].map((c, i) => (
+              <i key={`${slug}-${i}-${c}`} style={{ "--i": name ? 0 : i, width: c === " " ? "0.28em" : undefined } as CSSProperties}>
+                {c === " " ? " " : c}
+              </i>
+            ))}
+          </p>
+        ))}
       </div>
       <form action="/contact" className="hero-form">
         <div>
@@ -111,7 +108,7 @@ export function Hero({ children }: { children: ReactNode }) {
               name="business"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              onFocus={() => setAuto(false)}
+              onFocus={stop}
               maxLength={20}
               autoComplete="organization"
               placeholder="예: 행복분식"
@@ -123,7 +120,11 @@ export function Hero({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div>
-          <button type="button" className="stop" onClick={() => setAuto(!auto)}>
+          <button type="button" className="stop" onClick={() => {
+              if (auto) return stop();
+              setPicked("");
+              setAuto(true);
+            }}>
             {auto ? "자동으로 바뀌는 것 멈추기" : "자동으로 바꿔 보기"}
           </button>
           <div className="pick" role="group" aria-label="업종 고르기">
@@ -131,9 +132,10 @@ export function Hero({ children }: { children: ReactNode }) {
               <button
                 key={s}
                 type="button"
-                aria-pressed={s === slug}
+                aria-pressed={s === picked}
+                data-now={s === slug}
                 onClick={() => {
-                  setAuto(false);
+                  stop();
                   setPicked(s);
                   show(s);
                 }}
@@ -146,22 +148,5 @@ export function Hero({ children }: { children: ReactNode }) {
         </div>
       </form>
     </section>
-  );
-}
-
-// 홈 맨 아래: 위에서 넣은 이름을 다시 불러 준다
-export function EndTitle() {
-  return <>{useShop().name.trim() || "사장님"},</>;
-}
-
-export function EndLink() {
-  const { name, picked } = useShop();
-  const query = new URLSearchParams();
-  if (name.trim()) query.set("business", name.trim());
-  if (picked) query.set("sample", picked);
-  return (
-    <Link href={query.size ? `/contact?${query}` : "/contact"} className="btn">
-      무료 견적 받기
-    </Link>
   );
 }

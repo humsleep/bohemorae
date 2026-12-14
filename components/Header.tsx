@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactLink } from "@/components/Shop";
 import { site } from "@/lib/site";
 
 export function Header() {
@@ -19,9 +20,7 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <Link href="/contact" className="btn btn-line hidden! min-h-11! px-5! md:inline-flex!">
-        무료 견적 받기
-      </Link>
+      <ContactLink className="btn btn-line hidden! min-h-11! px-5! md:inline-flex!">무료 견적 받기</ContactLink>
     </header>
   );
 }

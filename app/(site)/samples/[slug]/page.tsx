@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContactLink } from "@/components/Shop";
 import { TryPreview } from "@/components/TryPreview";
 import { Faq, Guarantee, PlanCard, Section } from "@/components/ui";
 import { fill, Paint } from "@/components/World";
@@ -49,7 +50,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
             <Image src={sample.photos.hero} alt="" fill sizes="(max-width: 760px) 84vw, 44vw" preload data-on />
           ) : null}
         </div>
-        <h1 className="name" style={fill(world.label, world.em)}>
+        <h1 className="name" style={fill([world.label], world.em)}>
           <span className="sr-only">{world.label} 홈페이지 제작</span>
           <span aria-hidden className="face">
             {world.label}
@@ -60,9 +61,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
             홈페이지 제작
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/contact?sample=${slug}`} className="btn">
-              무료 견적 받기
-            </Link>
+            <ContactLink className="btn">무료 견적 받기</ContactLink>
             <Link href={`/demo/${slug}`} className="btn btn-line">
               샘플 열어 보기
             </Link>
@@ -103,7 +102,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
         </Section>
 
         <Section title={`${world.label} 홈페이지 요금`} lead="월 요금에는 호스팅, 보안 인증서, 검색 등록이 들어 있습니다.">
-          <PlanCard index={sample.plan} sample={slug} />
+          <PlanCard index={sample.plan} action={<ContactLink className="btn w-full">{plan.name} 견적 받기</ContactLink>} />
           <div className="mt-6">
             <Guarantee />
           </div>
@@ -124,9 +123,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           이 디자인으로 만들까요?
         </h2>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href={`/contact?sample=${slug}`} className="btn">
-            무료 견적 받기
-          </Link>
+          <ContactLink className="btn">무료 견적 받기</ContactLink>
           {site.kakaoChannelUrl ? (
             <a href={site.kakaoChannelUrl} className="btn btn-line">
               카톡으로 물어보기

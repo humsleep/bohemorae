@@ -15,7 +15,9 @@ export function TalkScene({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const read = () => {
-      const r = ref.current!.getBoundingClientRect();
+      // 다른 페이지로 넘어가는 사이에 온 스크롤
+      if (!ref.current) return;
+      const r = ref.current.getBoundingClientRect();
       const p = -r.top / (r.height - innerHeight);
       setStep(p < 0.08 ? 0 : p < 0.32 ? 1 : p < 0.55 ? 2 : p < 0.78 ? 3 : last);
     };

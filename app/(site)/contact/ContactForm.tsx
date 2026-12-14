@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { domainOptions } from "@/lib/inquiry";
 import { site } from "@/lib/site";
 import { submitInquiry } from "./actions";
@@ -52,7 +52,16 @@ export function ContactForm({
     );
 
   return (
-    <form action={action} className="space-y-6">
+    <form
+      action={action}
+      // action만 쓰면 오류로 돌아왔을 때 React가 입력한 내용을 지운다
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="space-y-6"
+    >
       {picked || plan ? (
         <input type="hidden" name="kind" value="견적" />
       ) : (

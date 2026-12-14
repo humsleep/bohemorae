@@ -14,7 +14,7 @@ export default function Terms() {
   return (
     <div className="wrap max-w-3xl! py-10">
       <Paint skin={pages.legal} />
-      <h1 className="big">이용약관·환불 규정</h1>
+      <h1 className="big text-[clamp(2rem,5vw,4rem)]!">이용약관·환불 규정</h1>
       <p className="mt-3 text-muted">시행일 2026년 11월 23일</p>
 
       <h2 className={h2}>1. 서비스</h2>

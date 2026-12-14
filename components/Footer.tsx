@@ -25,7 +25,7 @@ export function Footer() {
             <ul className={`mt-2 ${c.wide ? "grid grid-cols-3" : "grid grid-cols-3 md:block"}`}>
               {c.links.map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="inline-block py-2 underline-offset-4 hover:underline">
+                  <Link href={href} className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline">
                     {label}
                   </Link>
                 </li>

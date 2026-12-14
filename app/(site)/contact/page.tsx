@@ -11,6 +11,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = {
   title: "문의",
   description: "견적 문의와 기타 문의를 남겨 주세요. 영업일 2일 안에 답변드립니다.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function Contact(props: PageProps<"/contact">) {
@@ -22,7 +23,7 @@ export default async function Contact(props: PageProps<"/contact">) {
   return (
     <>
       <PageTop skin={picked ? worlds[picked.slug] : pages.contact} title="문의">
-        업종과 연락처만 남겨 주셔도 됩니다. 영업일 2일 안에 남겨 주신 연락처로 답변드리고, 전화 영업은 하지 않습니다.
+        상호나 업종, 이름, 연락처만 남겨 주셔도 됩니다. 영업일 2일 안에 남겨 주신 연락처로 답변드리고, 전화 영업은 하지 않습니다.
       </PageTop>
       <div className="sheet">
         <div className="wrap max-w-3xl!">

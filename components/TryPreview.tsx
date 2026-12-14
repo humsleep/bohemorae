@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { SamplePreview } from "@/components/SamplePreview";
+import { useShop } from "@/components/Shop";
 import type { Sample } from "@/lib/samples";
 
 // 실제 샘플 사이트에 내 가게 이름을 넣어 본다. 같은 폼으로 견적 문의까지 이어진다
 export function TryPreview({ sample }: { sample: Sample }) {
-  const [name, setName] = useState("");
+  const { name, setName } = useShop();
   return (
     <form action="/contact">
       <input type="hidden" name="sample" value={sample.slug} />

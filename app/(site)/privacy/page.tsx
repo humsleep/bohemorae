@@ -10,7 +10,7 @@ export default function Privacy() {
   return (
     <div className="wrap max-w-3xl! py-10">
       <Paint skin={pages.legal} />
-      <h1 className="big">개인정보처리방침</h1>
+      <h1 className="big text-[clamp(2rem,5vw,4rem)]!">개인정보처리방침</h1>
       <p className="mt-3 mb-8 text-muted">시행일 2026년 11월 23일</p>
       <KV
         rows={[

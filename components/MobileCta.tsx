@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { ContactLink } from "@/components/Shop";
 import { site } from "@/lib/site";
 
 const onScroll = (change: () => void) => {
@@ -18,13 +18,11 @@ export function MobileCta() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-20 flex gap-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       {site.kakaoChannelUrl ? (
-        <a href={site.kakaoChannelUrl} className="btn flex-1 bg-[#fee500]! text-[#191919]!">
+        <a href={site.kakaoChannelUrl} className="btn flex-1 bg-[#fee500]! text-[#191919]! focus-visible:-outline-offset-6! focus-visible:outline-ink!">
           카톡 문의
         </a>
       ) : null}
-      <Link href="/contact" className="btn btn-dark flex-[1.4]">
-        무료 견적 받기
-      </Link>
+      <ContactLink className="btn btn-dark flex-[1.4] focus-visible:-outline-offset-6! focus-visible:outline-paper!">무료 견적 받기</ContactLink>
     </div>
   );
 }

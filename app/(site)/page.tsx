@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { EndLink, EndTitle, Hero, ShopProvider } from "@/components/Hero";
+import { Hero } from "@/components/Hero";
 import { SampleRail } from "@/components/SampleRail";
+import { ContactLink, EndTitle } from "@/components/Shop";
 import { TalkScene } from "@/components/TalkScene";
 import { Faq, PlanStack } from "@/components/ui";
 import { Paint } from "@/components/World";
@@ -15,7 +16,7 @@ const light = plans[0];
 
 export default function Home() {
   return (
-    <ShopProvider>
+    <>
       <Paint skin={worlds.cafe} />
       <Hero>
         <h1 className="hero-title">
@@ -72,7 +73,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-10">
-            <Link href="/about" className="link font-bold">
+            <Link href="/about" className="link inline-block py-3 font-bold">
               누가 만드는지 보기
             </Link>
           </p>
@@ -82,6 +83,11 @@ export default function Home() {
             {/* 해지·도메인은 위에서 말했으니 겹치지 않는 질문만 */}
             <Faq items={[faqs[2], faqs[3], faqs[5]]} />
           </div>
+          <p className="mt-6">
+            <Link href="/pricing" className="link inline-block py-3 font-bold">
+              수정 범위와 해지 조건 보기
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -95,7 +101,7 @@ export default function Home() {
           문의에는 영업일 2일 안에 답합니다. 전화 영업은 하지 않고, 초안을 받기 전에 취소하면 전액 돌려드립니다.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <EndLink />
+          <ContactLink className="btn">무료 견적 받기</ContactLink>
           {site.kakaoChannelUrl ? (
             <a href={site.kakaoChannelUrl} className="btn btn-line">
               카톡으로 물어보기
@@ -103,6 +109,6 @@ export default function Home() {
           ) : null}
         </div>
       </section>
-    </ShopProvider>
+    </>
   );
 }

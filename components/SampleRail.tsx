@@ -34,7 +34,7 @@ export function SampleRail({ items, children }: { items: { slug: string; type: s
               type="button"
               aria-label={label}
               className="round"
-              onClick={() => ref.current?.scrollBy({ left: dir * innerWidth * 0.6, behavior: "smooth" })}
+              onClick={() => ref.current?.scrollBy({ left: dir * innerWidth * 0.6 })}
             >
               <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
                 <path d={d} />

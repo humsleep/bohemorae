@@ -31,6 +31,7 @@ export function KV({ rows }: { rows: [string, string][] }) {
 
 const Price = ({ build }: { build: string }) => (
   <p className="plan-price">
+    <b>구축비</b>
     {build.replace("만원", "")}
     <span>만원</span>
   </p>
@@ -50,7 +51,12 @@ export function PlanStack() {
               <li>월 {p.monthly}</li>
               <li>{p.specs[0][1]}</li>
               <li>수정 {p.specs[1][1]}</li>
-              <li className="mt-2 text-base font-medium tracking-normal">{i ? "부가세 별도" : <Link href="/pricing" className="link inline-block py-2">수정 범위와 해지 조건 보기</Link>}</li>
+              <li className="mt-2 text-base font-medium tracking-normal">부가세 별도</li>
+              <li className="mt-4 tracking-normal">
+                <Link href={`/contact?plan=${encodeURIComponent(p.name)}`} className="btn">
+                  {p.name} 견적 받기
+                </Link>
+              </li>
             </ul>
           </div>
         </li>
@@ -60,7 +66,7 @@ export function PlanStack() {
 }
 
 // 요금 카드 한 장. 요금 페이지와 업종 페이지에 쓴다
-export function PlanCard({ index, sample }: { index: number; sample?: string }) {
+export function PlanCard({ index, action }: { index: number; action?: ReactNode }) {
   const p = plans[index];
   return (
     <article className={`plan plan-${index} flex flex-col rounded-3xl p-6 [--size:clamp(6rem,11vw,10.5rem)] sm:p-8`}>
@@ -80,9 +86,11 @@ export function PlanCard({ index, sample }: { index: number; sample?: string }) 
         ))}
       </dl>
       <div className="mt-auto pt-8">
-        <Link href={sample ? `/contact?sample=${sample}` : `/contact?plan=${encodeURIComponent(p.name)}`} className="btn w-full">
-          {p.name} 견적 받기
-        </Link>
+        {action ?? (
+          <Link href={`/contact?plan=${encodeURIComponent(p.name)}`} className="btn w-full">
+            {p.name} 견적 받기
+          </Link>
+        )}
       </div>
     </article>
   );

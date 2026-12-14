@@ -19,5 +19,6 @@ export function PageTop({ skin, title, children }: { skin: Skin; title: string; 
   );
 }
 
-// 화면 폭을 한 줄로 가득 채우는 이름(app/site.css .name). 크기는 CSS가 계산한다
-export const fill = (text: string, em: number) => ({ "--w": widthInEm(text, em).toFixed(2) }) as React.CSSProperties;
+// 화면 폭을 한 줄로 가득 채우는 이름(app/site.css .name). 두 줄이면 긴 줄에 맞춘다. 크기는 CSS가 계산한다
+export const fill = (lines: string[], em: number) =>
+  ({ "--w": Math.max(...lines.map((l) => widthInEm(l, em))).toFixed(2), "--lines": lines.length }) as React.CSSProperties;

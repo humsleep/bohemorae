@@ -54,7 +54,12 @@ body:has(.site) {
   .site .talk :focus-visible {
     outline-color: var(--f);
   }
+  /* 테두리는 입력칸을 감싼 .field가 그린다 */
+  .site .field input:focus-visible {
+    outline: 0;
+  }
   .site .field .btn:focus-visible {
+    outline-color: var(--g);
     outline-offset: -7px;
   }
   .wrap {
@@ -134,9 +139,8 @@ body:has(.site) {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--nav));
-    min-height: 560px;
-    max-height: 1040px;
+    /* 화면이 낮아도 입력칸이 잘리지 않게 높이를 고정하지 않는다 */
+    min-height: clamp(540px, 100svh - var(--nav), 1040px);
     overflow: clip;
   }
   .hero-title {
@@ -176,18 +180,20 @@ body:has(.site) {
     scale: 1;
   }
   .name {
+    --rest: 460px; /* 이름 말고 첫 화면에 있는 것들의 높이 */
     position: relative;
     z-index: 2;
     flex: 1;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     container-type: inline-size;
     overflow: clip;
     overflow-clip-margin: 24px;
     white-space: nowrap;
   }
   .name > * {
-    font-size: min(calc(99cqw / var(--w)), 46svh);
+    font-size: min(calc(99cqw / var(--w)), min(46svh, max(130px, 100svh - var(--rest))) / var(--lines, 1));
     line-height: 1.06;
   }
   .name i {
@@ -278,7 +284,7 @@ body:has(.site) {
   .pick button:hover span {
     scale: 1.15;
   }
-  .pick [aria-pressed="true"] span {
+  .pick [data-now="true"] span {
     scale: 1.5;
   }
   .pick [aria-pressed="true"] {
@@ -451,6 +457,7 @@ body:has(.site) {
     display: flex;
     gap: clamp(14px, 1.8vw, 28px);
     overflow-x: auto;
+    scroll-behavior: smooth;
     padding: clamp(32px, 4.4vw, 64px) var(--pad) 28px;
     scroll-snap-type: x proximity;
     scroll-padding-inline: var(--pad);
@@ -493,9 +500,16 @@ body:has(.site) {
   }
   .plan-price {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     font: 400 var(--size) / 0.82 var(--font-blackhan), var(--font-sans);
     letter-spacing: -0.04em;
+  }
+  .plan-price b {
+    flex: 0 0 100%;
+    margin-bottom: 14px;
+    font: 700 clamp(17px, 1.6vw, 23px)/1.2 var(--font-sans);
+    letter-spacing: -0.02em;
   }
   .plan-price span {
     margin-left: 0.5em;
@@ -510,6 +524,10 @@ body:has(.site) {
     display: flex;
     border-radius: var(--round) var(--round) 0 0;
     padding-block: clamp(28px, 4vw, 56px);
+  }
+  /* 키보드로 거꾸로 올라올 때 다음 카드 밑에 깔리지 않게 */
+  .stack > li:focus-within {
+    z-index: 2;
   }
   .stack > li + li {
     margin-top: calc(var(--round) * -1);
@@ -580,10 +598,21 @@ body:has(.site) {
     rotate: 45deg;
   }
 
-  @media (max-width: 760px) {
-    .hero {
-      min-height: 540px;
+  /* 이름 칸과 업종 고르기가 한 줄에 다 안 들어가는 폭 */
+  @media (max-width: 1080px) {
+    .name {
+      --rest: 560px;
     }
+    .hero-form {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .stack > li {
+      min-height: min(86svh, 34rem);
+    }
+  }
+
+  @media (max-width: 760px) {
     .hero-title {
       font-size: 8.4vw;
     }
@@ -591,13 +620,17 @@ body:has(.site) {
       top: auto;
       bottom: 262px;
       right: -8vw;
-      width: min(84vw, 42svh);
+      /* 위의 가격과 설명을 덮지 않을 만큼만 크게(604px는 첫 화면의 최소 높이 + 메뉴) */
+      width: min(84vw, 42svh, max(100svh, 604px) - 484px);
+    }
+    .hero:not(:has(form)) .shape {
+      bottom: 170px;
+      width: min(84vw, 42svh, max(100svh, 604px) - 396px);
     }
     .name > * {
-      font-size: min(calc(99cqw / var(--w)), 26svh);
+      font-size: min(calc(99cqw / var(--w)), 26svh / var(--lines, 1));
     }
     .hero-form {
-      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
       padding-bottom: 10px;
     }
@@ -626,6 +659,11 @@ body:has(.site) {
       grid-template-columns: minmax(0, 1fr);
       align-content: center;
       gap: 18px;
+      padding-bottom: 84px; /* 하단 고정 단추 자리 */
+    }
+    .shop dl div:nth-child(2),
+    .shop dl div:nth-child(3) {
+      display: none;
     }
     .say {
       min-height: 0;
@@ -660,9 +698,6 @@ body:has(.site) {
     .rail > li {
       flex-basis: 62vw;
     }
-    .stack > li {
-      min-height: 86svh;
-    }
     .stack .wrap {
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
@@ -679,9 +714,19 @@ body:has(.site) {
     }
   }
 
+  /* 화면보다 긴 카드가 덮이면 아랫줄을 읽을 수 없다(가로로 든 휴대폰) */
+  @media (max-height: 560px) {
+    .stack > li {
+      position: relative;
+      min-height: 0;
+      padding-bottom: calc(var(--round) + 28px);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .site *,
     .site *::after {
+      scroll-behavior: auto !important;
       animation: none !important;
       transition: none !important;
     }
@@ -694,6 +739,13 @@ body:has(.site) {
     .stack > li {
       position: relative;
     }
+  }
+}
+
+/* 하단 고정 단추(MobileCta)가 키보드로 옮겨 간 링크를 가리지 않게 */
+@media (max-width: 767px) {
+  :root {
+    scroll-padding-bottom: 5.5rem;
   }
 }
 

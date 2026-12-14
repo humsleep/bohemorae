@@ -59,9 +59,9 @@ const blackhan = { font: "var(--font-blackhan)", em: 0.84 };
 const gasoek = { font: "var(--font-gasoek)", em: 0.882 };
 const hahmlet = { font: "var(--font-hahmlet)", em: 0.93 };
 const song = { font: "var(--font-song)", em: 0.88 };
-const gugi = { font: "var(--font-gugi)", em: 0.916 };
+const gugi = { font: "var(--font-gugi)", em: 1 };
 const orbit = { font: "var(--font-orbit)", em: 0.9 };
-const jua = { font: "var(--font-jua)", em: 0.794 };
+const jua = { font: "var(--font-jua)", em: 0.86 };
 
 export const worlds: Record<string, World> = {
   cafe: { label: "카페", name: "달목 커피", f: "#c42b0b", g: "#ffe3ea", ...bagel, shape: poly(() => 48) },
@@ -94,6 +94,16 @@ export const pages = {
 export type Skin = Pick<World, "f" | "g" | "font" | "em">;
 
 // 글자 줄이 몇 em인지. 글자 크기 = 상자 폭 / 이 값이면 한 줄에 꼭 맞는다.
-// 한글은 글꼴마다 폭이 일정하고, 영문·숫자는 넉넉히 잡아 넘치지 않게 한다
+// 한글 폭은 글꼴마다 가장 넓은 글자를 기준으로 하고, 영문·숫자·그림 글자는 넉넉히 잡아 넘치지 않게 한다
 export const widthInEm = (text: string, em: number) =>
-  [...text].reduce((sum, c) => sum + (c === " " ? 0.28 : /[a-z0-9.,'&-]/.test(c) ? 0.8 : /[A-Z]/.test(c) ? 1 : em), 0) || 1;
+  [...text].reduce((sum, c) => sum + (c === " " ? 0.28 : /[mw]|\p{Extended_Pictographic}/u.test(c) ? 1.1 : /[a-z0-9.,'&-]/.test(c) ? 0.8 : /[A-Z]/.test(c) ? 1 : em), 0) || 1;
+
+// 10자가 넘는 이름은 한 줄로 쓰면 작아져서 두 줄로 나눈다. 띄어쓰기가 있으면 가운데에 가장 가까운 곳에서 나눈다
+export function twoLines(text: string): string[] {
+  const c = [...text];
+  if (c.length <= 10) return [text];
+  const half = c.length / 2;
+  const spaces = c.flatMap((x, i) => (x === " " ? [i] : []));
+  const at = spaces.length ? spaces.reduce((a, b) => (Math.abs(b - half) < Math.abs(a - half) ? b : a)) : Math.ceil(half);
+  return [c.slice(0, at).join("").trim(), c.slice(at).join("").trim()];
+}
