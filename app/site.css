@@ -48,6 +48,9 @@ body:has(.site) {
   .site .sheet :focus-visible {
     outline-color: var(--color-ink);
   }
+  .site .plan :focus-visible {
+    outline-color: var(--g);
+  }
   .site .talk :focus-visible {
     outline-color: var(--f);
   }
@@ -236,6 +239,15 @@ body:has(.site) {
     color: inherit;
     opacity: 1;
     font-weight: 500;
+  }
+  /* 흰 종이 위에서는 배경색만으로 칸이 안 보여서 테두리를 두른다 */
+  .sheet .field {
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .sheet .field:focus-within {
+    outline-color: var(--color-ink);
   }
   .field .btn {
     background: var(--f);

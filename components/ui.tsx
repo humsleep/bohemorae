@@ -91,6 +91,7 @@ export function PlanCard({ index, sample }: { index: number; sample?: string }) 
 export function PlanCards() {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
+      <h2 className="sr-only">플랜 세 가지</h2>
       {plans.map((p, i) => (
         <PlanCard key={p.name} index={i} />
       ))}

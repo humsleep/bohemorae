@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MoreFonts } from "@/components/MoreFonts";
 import { PageTop } from "@/components/World";
 import { pages } from "@/lib/worlds";
 import "./site.css";
@@ -23,6 +24,7 @@ export default function NotFound() {
         </div>
       </main>
       <Footer />
+      <MoreFonts />
     </div>
   );
 }

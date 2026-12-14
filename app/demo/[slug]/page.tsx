@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sampleFontVars } from "@/app/fonts-samples";
 import { DemoBar } from "@/components/DemoBar";
 import { notFound } from "next/navigation";
 import { SampleSite } from "@/components/SampleSite";
@@ -22,7 +23,7 @@ export default async function Demo(props: PageProps<"/demo/[slug]">) {
     <>
       {/* 아래쪽에 띄워 둔다. 위에 두면 샘플 사이트의 고정 메뉴를 가린다 */}
       <DemoBar slug={sample.slug} text={`가상의 ${sample.type} 샘플 · 이 디자인 그대로 ${samplePrice(sample)}`} />
-      <div className="pb-20">
+      <div className={`pb-20 ${sampleFontVars}`}>
         <SampleSite sample={sample} />
       </div>
     </>

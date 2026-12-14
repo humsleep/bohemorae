@@ -5,11 +5,11 @@ import Link from "next/link";
 import { type ReactNode, useRef } from "react";
 
 // 샘플의 실제 휴대폰 화면(public/samples/<slug>/screen.webp, 390px 폭으로 찍은 것). 누르면 샘플 사이트가 바로 열린다
-export function SampleShot({ slug, type, sizes }: { slug: string; type: string; sizes: string }) {
+export function SampleShot({ slug, type, sizes, first }: { slug: string; type: string; sizes: string; first?: boolean }) {
   return (
     <Link href={`/demo/${slug}`} className="shot">
       <span className="shot-screen">
-        <Image src={`/samples/${slug}/screen.webp`} alt="" width={585} height={2850} sizes={sizes} />
+        <Image src={`/samples/${slug}/screen.webp`} alt="" width={585} height={2850} sizes={sizes} preload={first} />
       </span>
       {type} <span className="sr-only">샘플 열기</span>
     </Link>

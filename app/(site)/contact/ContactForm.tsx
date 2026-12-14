@@ -64,7 +64,7 @@ export function ContactForm({
           ].map(([value, label]) => (
             <label
               key={value}
-              className={`inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink px-6 font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-3 ${
+              className={`inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink px-6 font-bold has-focus-visible:outline-3 has-focus-visible:outline-ink has-focus-visible:outline-offset-3 ${
                 kind === value ? "bg-ink text-paper" : ""
               }`}
             >
