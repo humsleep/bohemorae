@@ -101,8 +101,8 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           </ul>
         </Section>
 
-        <Section title={`${world.label} 홈페이지 요금`} lead="월 요금에는 호스팅, 보안 인증서, 검색 등록이 들어 있습니다.">
-          <PlanCard index={sample.plan} action={<ContactLink className="btn w-full">{plan.name} 견적 받기</ContactLink>} />
+        <Section title={`${world.label} 홈페이지 요금`} lead="월 요금에는 호스팅, 보안 인증서, 검색 등록이 들어 있습니다. 최소 이용 기간은 3개월입니다.">
+          <PlanCard index={sample.plan} />
           <div className="mt-6">
             <Guarantee />
           </div>

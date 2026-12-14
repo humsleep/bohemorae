@@ -28,7 +28,7 @@ export default function Home() {
       </Hero>
 
       <TalkScene>
-        라이트는 {light.specs[1][1]}까지, {light.specs[2][1]} 안에 고칩니다. 해지해도 도메인과 소스, 콘텐츠는 고객님 것입니다. 옆의 가게는 예시입니다.
+        라이트는 {light.specs[1][1]}까지, {light.specs[2][1]} 안에 고칩니다. 해지해도 도메인과 소스, 콘텐츠는 고객님 것입니다. 달목 커피는 예시로 만든 가게입니다.
       </TalkScene>
 
       <section className="pt-[clamp(72px,10vw,160px)] pb-[clamp(56px,7vw,110px)]">

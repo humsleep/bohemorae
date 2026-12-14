@@ -27,51 +27,55 @@ export function TalkScene({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section ref={ref} className="talk">
-      <div className="talk-pin wrap">
-        <div>
-          <h2 className="big">카톡 한 통이면 고쳐 놓습니다</h2>
-          <ol className="say">
-            {talk.map((t, i) => (
-              <li key={t} data-on={i < Math.max(step, 1)}>
-                {t}
-              </li>
-            ))}
-          </ol>
-          <div className="talk-fact mt-6 max-w-[34em]">{children}</div>
-        </div>
-        <div className="shop" data-step={step} role="img" aria-label="예시 가게 화면. 부탁한 대로 가격, 휴무, 사진이 바뀝니다">
-          <div className="shop-photo">
-            <Image src="/samples/cafe/hero.jpg" alt="" fill sizes="460px" />
-            <Image src="/samples/cafe/1.jpg" alt="" fill sizes="460px" />
-            <p>달목 커피</p>
+    <>
+      <section ref={ref} className="talk">
+        <div className="talk-pin wrap">
+          <div>
+            <h2 className="big">카톡 한 통이면 고쳐 놓습니다</h2>
+            <ol className="say">
+              {talk.map((t, i) => (
+                <li key={t} data-on={i < Math.max(step, 1)}>
+                  {t}
+                </li>
+              ))}
+            </ol>
+            <div className="talk-fact mt-6 max-w-[34em]">{children}</div>
           </div>
-          <dl>
-            <div>
-              <dt>아메리카노</dt>
-              <dd data-new={step > 0}>
-                <del>4,000원</del>
-                <ins>4,500원</ins>
-              </dd>
+          <div className="shop" data-step={step} role="img" aria-label="예시 가게 화면. 부탁한 대로 가격, 휴무, 사진이 바뀝니다">
+            <div className="shop-photo">
+              <Image src="/samples/cafe/hero.jpg" alt="" fill sizes="460px" />
+              <Image src="/samples/cafe/1.jpg" alt="" fill sizes="460px" />
+              <p>달목 커피</p>
             </div>
-            <div>
-              <dt>카페라테</dt>
-              <dd>4,800원</dd>
-            </div>
-            <div>
-              <dt>핸드드립</dt>
-              <dd>6,000원</dd>
-            </div>
-            <div>
-              <dt>화요일</dt>
-              <dd data-new={step > 1}>
-                <del>9시부터 21시</del>
-                <ins>쉽니다</ins>
-              </dd>
-            </div>
-          </dl>
+            <dl>
+              <div>
+                <dt>아메리카노</dt>
+                <dd data-new={step > 0}>
+                  <del>4,000원</del>
+                  <ins>4,500원</ins>
+                </dd>
+              </div>
+              <div>
+                <dt>카페라테</dt>
+                <dd>4,800원</dd>
+              </div>
+              <div>
+                <dt>핸드드립</dt>
+                <dd>6,000원</dd>
+              </div>
+              <div>
+                <dt>화요일</dt>
+                <dd data-new={step > 1}>
+                  <del>9시부터 21시</del>
+                  <ins>쉽니다</ins>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      {/* 휴대폰에서는 위 장면에 자리가 없어 바로 아래에 적는다 */}
+      <div className="talk-below wrap">{children}</div>
+    </>
   );
 }

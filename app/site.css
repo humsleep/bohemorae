@@ -307,6 +307,9 @@ body:has(.site) {
     background: var(--g);
     color: var(--f);
   }
+  .talk-below {
+    display: none;
+  }
   .talk-pin {
     position: sticky;
     top: 0;
@@ -677,6 +680,12 @@ body:has(.site) {
     .talk-fact {
       display: none;
     }
+    .talk-below {
+      display: block;
+      padding-block: 40px;
+      background: var(--g);
+      color: var(--f);
+    }
     .shop {
       width: min(76vw, 300px, 40svh);
       font-size: 15px;
@@ -746,6 +755,13 @@ body:has(.site) {
 @media (max-width: 767px) {
   :root {
     scroll-padding-bottom: 5.5rem;
+  }
+}
+
+/* 스크롤 연출이 없으면 긴 빈 공간만 남는다 */
+@media (scripting: none) {
+  .talk {
+    height: auto;
   }
 }
 

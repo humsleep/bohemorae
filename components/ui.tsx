@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { ContactLink } from "@/components/Shop";
 import { guarantee, plans, steps } from "@/lib/pricing";
 
 // 흰 종이(.sheet) 안의 한 덩어리. 넓은 화면에서는 제목이 왼쪽, 내용이 오른쪽
@@ -51,11 +51,11 @@ export function PlanStack() {
               <li>월 {p.monthly}</li>
               <li>{p.specs[0][1]}</li>
               <li>수정 {p.specs[1][1]}</li>
-              <li className="mt-2 text-base font-medium tracking-normal">부가세 별도</li>
+              <li className="mt-2 text-base font-medium tracking-normal">부가세 별도, 최소 이용 3개월</li>
               <li className="mt-4 tracking-normal">
-                <Link href={`/contact?plan=${encodeURIComponent(p.name)}`} className="btn">
+                <ContactLink plan={p.name} className="btn">
                   {p.name} 견적 받기
-                </Link>
+                </ContactLink>
               </li>
             </ul>
           </div>
@@ -66,7 +66,7 @@ export function PlanStack() {
 }
 
 // 요금 카드 한 장. 요금 페이지와 업종 페이지에 쓴다
-export function PlanCard({ index, action }: { index: number; action?: ReactNode }) {
+export function PlanCard({ index }: { index: number }) {
   const p = plans[index];
   return (
     <article className={`plan plan-${index} flex flex-col rounded-3xl p-6 [--size:clamp(6rem,11vw,10.5rem)] sm:p-8`}>
@@ -86,11 +86,9 @@ export function PlanCard({ index, action }: { index: number; action?: ReactNode 
         ))}
       </dl>
       <div className="mt-auto pt-8">
-        {action ?? (
-          <Link href={`/contact?plan=${encodeURIComponent(p.name)}`} className="btn w-full">
-            {p.name} 견적 받기
-          </Link>
-        )}
+        <ContactLink plan={p.name} className="btn w-full">
+          {p.name} 견적 받기
+        </ContactLink>
       </div>
     </article>
   );
