@@ -1,4 +1,39 @@
+/* Hallmark · v2.0.0 · redesign: restyle (샘플 3개: restaurant=Specimen, pension=Spore, dental=Dose, lib/themes.ts) · genre editorial/atmospheric/modern-minimal · copy: kept
+   critique: 배치는 그대로, 세 샘플의 색·제목 글꼴·모서리·초점만 Hallmark 테마로. 사이트 전체 색 토큰은 이 파일 @theme, 샘플 토큰은 lib/themes.ts
+   waive 80: Hairline 선 그림(문의 구역 위)은 사용자가 고른 업종 그림이라 둔다
+   waive 56: 펜션의 sticky 두 개 중 하나는 aria-hidden 배경 사진 틀이라 겹치는 띠가 아니다
+   waive 78: 섹션 제목은 15개 샘플 공용 크기(30px)를 지켜 내용이 앞서게 둔다
+   waive 7b: 사이트 본바탕 흰색은 보헤모레 브랜드 색이다
+   waive F8: 패럴랙스와 등장 효과는 기존 '변신' 설계(SPEC.md)이고 동작 줄이기에서 멈춘다
+   waive photo-duotone: Specimen의 단색 사진 처리는 음식 사진이 내용이라 하지 않는다 */
+/* Astryx(디자인 시스템) 순서. Tailwind보다 먼저 써야 층 순서가 뒤집히지 않는다(npx astryx docs styling-libraries/tailwind) */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
+/* reset.css는 휴대폰 다크 모드를 따라가지만 이 사이트의 색은 밝은 쪽 하나라 밝게 고정한다 */
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
+
+/* Astryx 부품도 사이트와 샘플 테마의 색·글꼴을 따르게 이어 준다. 샘플 테마는 [data-sample]에 색을 새로 넣으므로
+   같은 요소에서 다시 이어야 한다(변수 안의 var()는 선언한 요소에서 값이 정해진다).
+   테마 글꼴(theme-neutral/fonts.css)은 원티드 산스를 쓰므로 받지 않는다 */
+:root,
+html [data-astryx-theme],
+html [data-sample] {
+  --font-family-body: var(--font-sans);
+  --font-family-heading: var(--font-display);
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-muted);
+  --color-background-body: var(--color-paper);
+  --color-background-surface: var(--color-surface);
+  --color-background-card: var(--color-paper);
+  --color-border: var(--color-line);
+}
 
 /* 디자인 토큰: 색·글꼴은 여기서만 바꾼다 */
 @theme {
@@ -15,6 +50,7 @@
   --font-sans: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-display: var(--font-sans);
+  --shadow-photo: 0 16px 40px rgb(0 0 0 / 0.18);
 }
 
 body {
@@ -27,18 +63,49 @@ body {
 
 /* 샘플의 큰 제목만 자간을 좁힌다. 작은 글자는 0. 브랜드 사이트의 제목은 app/site.css */
 [data-sample] h1 {
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-display, -0.03em);
+  text-wrap: balance;
 }
 
 [data-sample] h2 {
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-display, -0.02em);
+  text-wrap: balance;
+}
+
+/* 테마가 제목 굵기를 정하면(Hallmark 테마: 한 굵기로 쓰는 제목 글꼴) font-bold보다 앞선다. 안 정하면 원래 클래스대로 */
+[data-sample] .font-display {
+  font-weight: var(--display-weight, revert-layer);
 }
 
 @layer base {
+  /* 초점 테두리: 테마가 --color-focus를 정하면 그 색. 어두운 띠·사진 위 글은 .focus-current로 글자색을 쓴다 */
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-focus, var(--color-brand));
     outline-offset: 2px;
   }
+  .focus-current :focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* Astryx reset.css는 제목·문단의 글자색·글꼴·크기를 자기 토큰으로 정한다. 이 사이트는 부모 색과 Tailwind 클래스를 따르므로
+     base 층(reset보다 위, utilities보다 아래)에서 물려받기로 되돌린다. Astryx 부품은 자기 클래스(astryx-base)라 영향이 없다 */
+  :where(h1, h2, h3, h4, h5, h6, p, small) {
+    color: inherit;
+    font-family: inherit;
+    line-height: inherit;
+  }
+  :where(p) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(small) {
+    font-weight: inherit;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 /* 굵기가 하나뿐인 제목 글꼴을 브라우저가 억지로 굵게 만들지 않게 한다 */
@@ -124,6 +191,9 @@ body {
   .marquee {
     animation: marquee 28s linear infinite;
   }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
   .pop-spin {
     animation: pop-spin 14s linear infinite;
   }
@@ -155,4 +225,13 @@ body {
     opacity: 0;
     translate: 0 16px;
   }
+}
+
+/* Hairline 선 그림(components/HairlineFigure.tsx)은 샘플 테마의 바탕색·글자색으로 그린다 */
+[data-hairline] {
+  --hairline-plate: var(--color-paper);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: color-mix(in srgb, var(--color-ink) 55%, var(--color-paper));
+  --hairline-mid: color-mix(in srgb, var(--color-ink) 32%, var(--color-paper));
+  --hairline-lo: color-mix(in srgb, var(--color-ink) 14%, var(--color-paper));
 }

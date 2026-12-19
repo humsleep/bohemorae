@@ -10,6 +10,9 @@
     "test": "node --test lib/*.test.mjs"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.29",
+    "@astryxdesign/theme-neutral": "0.7.29",
+    "@stylexjs/stylex": "0.19.2",
     "next": "16.4.6",
     "nodemailer": "^10.6.0",
     "react": "19.3.0",
@@ -17,6 +20,7 @@
     "wanted-sans": "^1.0.3"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.29",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.2",

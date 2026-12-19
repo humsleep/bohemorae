@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Sample, SampleSection } from "@/lib/samples";
+import { HairlineFigure } from "@/components/HairlineFigure";
+import { BookingCalendar, Timetable } from "@/components/LiveBlocks";
 import { SceneScroll } from "@/components/SceneScroll";
 import { SocialLinks } from "@/components/SocialLinks";
 import { type Look, themes, themeStyle } from "@/lib/themes";
@@ -7,13 +9,14 @@ import { type Look, themes, themeStyle } from "@/lib/themes";
 const W = "mx-auto max-w-5xl px-5";
 const pad = "py-16 sm:py-20";
 const h2 = "font-display text-3xl font-bold";
-const button = "inline-block rounded-md bg-brand px-6 py-3 font-semibold text-brand-ink";
+const button = "inline-block rounded-md bg-brand px-6 py-3 font-semibold whitespace-nowrap text-brand-ink active:translate-y-px";
 
 type Photos = NonNullable<Sample["photos"]>;
 
-const Photo = ({ src, sizes, className = "" }: { src: string; sizes: string; className?: string }) => (
+// eager: 첫 화면 사진(가장 큰 그림)이라 미루지 않고 먼저 받는다
+const Photo = ({ src, sizes, className = "", eager }: { src: string; sizes: string; className?: string; eager?: boolean }) => (
   <div data-photo className={`relative overflow-hidden ${className}`}>
-    <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
+    <Image src={src} alt="" fill sizes={sizes} className="object-cover" {...(eager && { loading: "eager", fetchPriority: "high" })} />
   </div>
 );
 
@@ -229,12 +232,12 @@ function Block({ section: s, sample, look, photos }: { section: SampleSection; s
         return (
           <div className="bg-brand text-brand-ink">
             <div className={`${W} ${pad}`}>
-              <h2 className="text-sm font-semibold opacity-70">{s.title}</h2>
+              <h2 className="text-sm font-semibold">{s.title}</h2>
               <div className="mt-6 grid gap-10 sm:grid-cols-2">
                 {s.items.map(([quote, who]) => (
                   <figure key={quote}>
                     <blockquote className="font-display text-2xl leading-snug font-bold">“{quote}”</blockquote>
-                    <figcaption className="mt-3 text-sm opacity-70">{who}</figcaption>
+                    <figcaption className="mt-3 text-sm opacity-85">{who}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -278,9 +281,115 @@ function Block({ section: s, sample, look, photos }: { section: SampleSection; s
       );
     }
 
+    case "dishes":
+      // 대표 메뉴: 큰 음식 사진 카드
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <div className={`mt-8 grid gap-8 sm:grid-cols-2 ${s.items.length > 2 ? "lg:grid-cols-3" : ""}`}>
+            {s.items.map((d) => {
+              const src = d.photo === undefined ? undefined : photos.gallery[d.photo];
+              return (
+                <article key={d.name}>
+                  <div className="relative">
+                    {src ? (
+                      <Photo src={src} sizes="(min-width: 640px) 480px, 100vw" className="aspect-[4/3] rounded-xl" />
+                    ) : (
+                      <div className="flex aspect-[4/3] items-end rounded-xl bg-brand p-6 font-display text-2xl font-bold text-brand-ink">{d.name}</div>
+                    )}
+                    {d.tag && (
+                      <span className="absolute top-3 left-3 rounded-md bg-brand px-2.5 py-1 text-sm font-bold text-brand-ink">{d.tag}</span>
+                    )}
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-2xl font-bold">{d.name}</h3>
+                    <p className="font-semibold whitespace-nowrap text-accent">{d.price}</p>
+                  </div>
+                  <p className="mt-2 text-muted">{d.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      );
+
+    case "rooms":
+      // 객실마다 사진과 인원·시설·요금을 한 덩어리로
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <div className="mt-8 space-y-12">
+            {s.items.map((r, i) => {
+              const src = r.photo === undefined ? undefined : photos.gallery[r.photo];
+              return (
+                <article key={r.name} className={`grid items-center gap-6 ${src ? "md:grid-cols-2 md:gap-10" : ""}`}>
+                  {src && (
+                    <Photo src={src} sizes="(min-width: 768px) 480px, 100vw" className={`aspect-[4/3] rounded-xl ${i % 2 ? "md:order-2" : ""}`} />
+                  )}
+                  <div>
+                    <p className="text-sm font-semibold text-accent">{r.people}</p>
+                    <h3 className="mt-1 font-display text-3xl font-bold">{r.name}</h3>
+                    <p className="mt-3 text-muted">{r.desc}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {r.tags.map((t) => (
+                        <li key={t} className="rounded-md border border-line px-2.5 py-1 text-sm">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <dl className="mt-5">
+                      {r.prices.map(([name, price]) => (
+                        <Row key={name} name={name} value={price} />
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      );
+
+    case "people":
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <div className="mt-8 grid gap-10 sm:grid-cols-2">
+            {s.items.map((p) => (
+              <article key={p.name} className="border-t-2 border-ink pt-6">
+                <p className="text-sm font-semibold text-accent">{p.role}</p>
+                <h3 className="mt-1 font-display text-2xl font-bold">{p.name}</h3>
+                <ul className="mt-4 space-y-1.5 text-muted">
+                  {p.lines.map((l) => (
+                    <li key={l}>· {l}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "timetable":
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <Timetable days={s.days} lunch={s.lunch} note={s.note} />
+        </div>
+      );
+
+    case "calendar":
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <BookingCalendar units={s.units} note={s.note} />
+        </div>
+      );
+
     case "contact":
       return (
         <div className={`${W} ${pad} text-center`}>
+          {s.figure && <HairlineFigure name={s.figure} className="mb-6" />}
           <h2 className={h2}>{s.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted">{s.body}</p>
           {sample.links ? (
@@ -324,6 +433,12 @@ function Gallery({ kind, photos }: { kind: Look["gallery"]; photos: string[] }) 
   );
 }
 
+// 사진을 직접 고르는 조각(대표 메뉴·객실)이 있으면 그 조각만 사진을 쓰고, 갤러리와 가격표 옆 사진은 뺀다
+const ownsPhotos = (s: SampleSection) => s.kind === "dishes" || s.kind === "rooms";
+// 히어로 버튼이 내려가는 곳: 첫 가격표·카드·메뉴·객실 섹션
+const ctaTarget = (sample: Sample) =>
+  Math.max(0, sample.sections.findIndex((s) => ["prices", "cards", "dishes", "rooms"].includes(s.kind)));
+
 const navLabel = (s: SampleSection) =>
   s.kind === "about" ? "소개" : s.kind === "reviews" ? "후기" : s.kind === "info" ? "오시는 길" : s.title;
 
@@ -341,16 +456,16 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
   // 사진을 가격표·카드 안에서 이미 쓴 구성은 갤러리에서 뺀다
   const usedInCards = look.cards === "photo" && sample.sections.some((s) => s.kind === "cards");
   const usedInPrices = look.prices === "photo" && sample.sections.some((s) => s.kind === "prices");
-  const gallery = usedInCards ? [] : usedInPrices ? photos.gallery.slice(1) : photos.gallery;
-  // 히어로 버튼은 첫 가격표·카드 섹션으로 내려간다
-  const target = Math.max(0, sample.sections.findIndex((s) => s.kind === "prices" || s.kind === "cards"));
+  const picked = sample.sections.some(ownsPhotos);
+  const gallery = usedInCards || picked ? [] : usedInPrices ? photos.gallery.slice(1) : photos.gallery;
+  const noGallery = { ...photos, gallery: [] };
+  const target = ctaTarget(sample);
   const onBrand = cover || look.hero === "board";
   const cta = (
     <a href={`#sec-${target}`} className={`${button} mt-8 ${cover ? "!bg-white !text-black" : onBrand ? "!bg-brand-ink !text-brand" : ""}`}>
       {sample.cta}
     </a>
   );
-  const kicker = <p className={`text-sm font-semibold ${onBrand ? "opacity-80" : "text-accent"}`}>{sample.type}</p>;
   const tagline = <p className={`mt-4 text-lg sm:text-xl ${onBrand ? "opacity-90" : "text-muted"}`}>{sample.tagline}</p>;
   const phone = sample.links ? (
     <SocialLinks links={sample.links.slice(0, 3)} className="gap-1" />
@@ -363,11 +478,11 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
 
   return (
     <div data-sample style={themeStyle(sample.theme)} className={`relative flex-1 overflow-x-clip bg-paper text-ink ${look.skin ? `skin-${look.skin}` : ""} ${look.parallax && !preview ? "parallax" : ""}`}>
-      <header className={cover ? "absolute inset-x-0 top-0 z-10 text-white" : "border-b border-line"}>
+      <header className={cover ? "focus-current absolute inset-x-0 top-0 z-10 text-white" : "border-b border-line"}>
         {look.header === "nav" ? (
           <div className={`${W} flex items-center justify-between gap-6 py-4`}>
             {name}
-            <nav className="hidden gap-6 text-sm font-medium md:flex">
+            <nav className="hidden gap-4 text-sm font-medium whitespace-nowrap md:flex lg:gap-6">
               {sample.sections.slice(0, -1).map((s, i) => (
                 <a key={s.title} href={`#sec-${i}`}>
                   {navLabel(s)}
@@ -398,18 +513,17 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
 
       {look.hero === "cover" ? (
         // 사진을 화면 가득 깔고 글을 아래쪽에 얹는다
-        <section className="relative isolate flex min-h-[600px] items-end overflow-hidden bg-brand text-white">
+        <section className="focus-current relative isolate flex min-h-[600px] items-end overflow-hidden bg-brand text-white">
           {photos.hero && (
             <>
               <div data-photo className="absolute inset-0 -z-10">
-                <Image src={photos.hero} alt="" fill sizes="100vw" className="object-cover" />
+                <Image src={photos.hero} alt="" fill sizes="100vw" className="object-cover" {...(!preview && { loading: "eager", fetchPriority: "high" })} />
               </div>
               <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/20 to-black/40" />
             </>
           )}
           <div data-rise className={`${W} w-full pt-40 pb-14`}>
-            {kicker}
-            <Title className="mt-3 font-display text-5xl leading-tight font-bold sm:text-7xl">{sample.name}</Title>
+            <Title className="font-display text-5xl leading-tight font-bold sm:text-7xl">{sample.name}</Title>
             {tagline}
             {cta}
           </div>
@@ -418,15 +532,14 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         // 상호를 화면 가득 크게
         <section>
           <div data-rise className={`${W} pt-16 pb-12 sm:pt-24`}>
-            {kicker}
-            <Title className="mt-4 font-display text-6xl leading-none sm:text-9xl">{sample.name}</Title>
+            <Title className="font-display text-6xl leading-none sm:text-9xl">{sample.name}</Title>
             <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
               {tagline}
               {cta}
             </div>
           </div>
           {photos.hero ? (
-            <Photo src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9]" />
+            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9]" />
           ) : (
             <div className="border-b border-ink" />
           )}
@@ -434,13 +547,12 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
       ) : look.hero === "split" ? (
         <section className={`${W} grid items-center gap-10 py-10 md:grid-cols-2 md:py-16`}>
           <div className="py-6">
-            {kicker}
-            <Title className="mt-3 font-display text-4xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
+            <Title className="font-display text-4xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
             {tagline}
             {cta}
           </div>
           {photos.hero ? (
-            <Photo src={photos.hero} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] rounded-xl md:aspect-[5/6]" />
+            <Photo eager={!preview} src={photos.hero} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] rounded-xl md:aspect-[5/6]" />
           ) : (
             <div className="flex aspect-[4/3] flex-col justify-end rounded-xl bg-brand p-8 text-brand-ink sm:p-12">
               <p className="font-display text-2xl leading-snug font-bold sm:text-3xl">{sample.tagline}</p>
@@ -453,16 +565,16 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         <section className="bg-brand text-brand-ink">
           <div className={`${W} grid items-center gap-10 pt-16 md:grid-cols-2 ${photos.hero ? "" : "pb-16"}`}>
             <div className={photos.hero ? "md:pb-16" : ""}>
-              {kicker}
-              <Title className="mt-3 font-display text-4xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
+              <Title className="font-display text-4xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
               {tagline}
               {cta}
             </div>
             {photos.hero && (
               <Photo
+                eager={!preview}
                 src={photos.hero}
                 sizes="(min-width: 768px) 480px, 100vw"
-                className="-mb-10 aspect-[4/3] rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
+                className="-mb-10 aspect-[4/3] rounded-xl shadow-photo"
               />
             )}
           </div>
@@ -507,14 +619,14 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         <section className="relative">
           <div className={`${W} grid gap-12 pt-16 pb-12 md:grid-cols-[1.35fr_1fr] md:items-end md:pt-24`}>
             <div data-rise>
-              <p className="text-sm font-semibold text-brand">{sample.type}</p>
-              <Title className="mt-5 font-display text-[clamp(3.25rem,10vw,7.5rem)] leading-[1.02] font-bold">{sample.name}</Title>
+              <Title className="font-display text-[clamp(3.25rem,10vw,7.5rem)] leading-[1.02] font-bold">{sample.name}</Title>
               <p className="mt-6 max-w-lg text-xl leading-relaxed text-muted sm:text-2xl">{sample.tagline}</p>
               {cta}
               {sample.links && <SocialLinks links={sample.links} className="mt-6" />}
             </div>
             {photos.hero ? (
               <Photo
+                eager={!preview}
                 src={photos.hero}
                 sizes="(min-width: 768px) 400px, 90vw"
                 className="mx-auto aspect-[3/4] w-4/5 rounded-t-full outline-2 outline-offset-8 outline-brand md:w-full"
@@ -528,8 +640,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         // 한 줄 소개를 제목처럼 크게
         <section>
           <div className={`${W} pt-20 pb-14 sm:pt-28`}>
-            {kicker}
-            <Title className="mt-5 max-w-4xl font-display text-4xl leading-tight font-bold sm:text-6xl sm:leading-tight">
+            <Title className="max-w-4xl font-display text-4xl leading-tight font-bold sm:text-6xl sm:leading-tight">
               {sample.tagline}
             </Title>
             <div className="flex flex-wrap items-center gap-x-6">
@@ -539,7 +650,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
           </div>
           {photos.hero && (
             <div className={W}>
-              <Photo src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-xl sm:aspect-[5/2]" />
+              <Photo eager={!preview} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-xl sm:aspect-[5/2]" />
             </div>
           )}
         </section>
@@ -547,14 +658,13 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         // soft: 가운데 글, 둥근 큰 사진
         <section className="bg-surface">
           <div data-rise className={`${W} pt-20 text-center ${photos.hero ? "pb-12" : "pb-20"}`}>
-            {kicker}
-            <Title className="mt-3 font-display text-5xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
+            <Title className="font-display text-5xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>
             {tagline}
             {cta}
           </div>
           {photos.hero && (
             <div className={`${W} pb-16`}>
-              <Photo src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-[2rem] sm:aspect-[2/1]" />
+              <Photo eager={!preview} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-[2rem] sm:aspect-[2/1]" />
             </div>
           )}
         </section>
@@ -572,7 +682,9 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
                     <span>
                       {v} <span className="text-base font-sans font-semibold opacity-80">{l}</span>
                     </span>
-                    <span className="text-lg">✳</span>
+                    <svg aria-hidden viewBox="0 0 16 16" className="size-4 fill-current">
+                      <path d="M7 0h2v5.6l4-4 1.4 1.4-4 4H16v2h-5.6l4 4-1.4 1.4-4-4V16H7v-5.6l-4 4-1.4-1.4 4-4H0V7h5.6l-4-4L3 1.6l4 4z" />
+                    </svg>
                   </span>
                 ))}
               </span>
@@ -593,7 +705,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
       {/* 미리보기 틀은 첫 화면 높이만 보이니 첫 섹션까지만 그린다(홈에 12채가 깔려 사진 수십 장을 아낀다) */}
       {(preview ? sample.sections.slice(0, 1) : sample.sections).map((s, i) => (
         <section key={s.title} id={`sec-${i}`} className={i % 2 ? "scroll-mt-10 bg-surface" : "scroll-mt-10"}>
-          <Block section={s} sample={sample} look={look} photos={photos} />
+          <Block section={s} sample={sample} look={look} photos={picked && !ownsPhotos(s) ? noGallery : photos} />
           {i === 0 && !preview && <Gallery kind={look.gallery} photos={gallery} />}
         </section>
       ))}
@@ -605,29 +717,26 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
 // 한 페이지 스크롤형: 장면마다 화면 한 장을 차지하고, 글은 반투명 판 위에 얹는다
 function Scene({ sample, look, photos }: { sample: Sample; look: Look; photos: Photos }) {
   const bgs = [photos.hero, ...photos.gallery].filter((x) => x !== undefined);
-  const target = Math.max(0, sample.sections.findIndex((s) => s.kind === "prices" || s.kind === "cards")) + 1;
+  const target = ctaTarget(sample) + 1;
   const hero = (
-    <div className={`${W} w-full text-white`}>
-      <p className="text-sm font-semibold opacity-80">{sample.type}</p>
-      <h1 className="mt-4 font-display text-6xl leading-tight font-bold sm:text-8xl">{sample.name}</h1>
-      <p className="mt-5 text-xl opacity-90 sm:text-2xl">{sample.tagline}</p>
-      <a href={`#scene-${target}`} className={`${button} mt-10 !bg-white !text-black`}>
+    <div className={`${W} w-full text-ink`}>
+      <h1 className="font-display text-6xl leading-tight font-bold sm:text-8xl">{sample.name}</h1>
+      <p className="mt-5 text-xl sm:text-2xl">{sample.tagline}</p>
+      <a href={`#scene-${target}`} className={`${button} mt-10`}>
         {sample.cta}
       </a>
-      <p className="mt-16 text-sm opacity-70" aria-hidden>
-        아래로 내려 보세요 ↓
-      </p>
     </div>
   );
   const scenes = sample.sections.map((s, i) => (
     <div key={s.title} className={`${W} w-full`}>
-      <div className={`max-w-3xl overflow-hidden rounded-xl bg-paper/90 text-ink backdrop-blur-md ${i % 2 ? "ml-auto" : ""}`}>
-        <Block section={s} sample={sample} look={{ ...look, reviews: "quote" }} photos={{ gallery: [] }} />
+      <div className={`max-w-3xl overflow-hidden rounded-xl bg-paper text-ink ${i % 2 ? "ml-auto" : ""}`}>
+        {/* 배경이 사진이라 다른 섹션은 사진을 빼지만, 객실·메뉴 사진은 그 자체가 내용이라 남긴다 */}
+        <Block section={s} sample={sample} look={{ ...look, reviews: "quote" }} photos={ownsPhotos(s) ? photos : { gallery: [] }} />
       </div>
     </div>
   ));
   return (
-    <div style={themeStyle(sample.theme)} className="flex-1 bg-paper text-ink">
+    <div data-sample style={themeStyle(sample.theme)} className="flex-1 bg-paper text-ink">
       <SceneScroll
         name={sample.name}
         phone={sample.phone}

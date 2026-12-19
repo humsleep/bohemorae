@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 import "./globals.css";
 import { fontVars } from "./fonts";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -14,8 +15,10 @@ export const metadata: Metadata = {
 // 헤더·푸터는 (site)/layout.tsx에 있다. 데모(/demo)는 고객 사이트처럼 보여야 해서 여기엔 두지 않는다.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`h-full antialiased ${fontVars}`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="ko" data-theme="light" className={`h-full antialiased ${fontVars}`}>
+      <body className="flex min-h-full flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

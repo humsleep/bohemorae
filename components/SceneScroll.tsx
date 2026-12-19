@@ -46,27 +46,30 @@ export function SceneScroll({
   };
 
   return (
-    <div ref={root} onClick={onClick} className="relative bg-brand">
+    <div ref={root} onClick={onClick} className="relative bg-paper">
       {/* 고정 배경: 흐르는 글 뒤에 붙어 있다. fixed 대신 sticky라 미리보기 틀 밖으로 새지 않는다 */}
       <div aria-hidden className="sticky top-0 -mb-[100svh] h-svh overflow-hidden">
-        {bgs.map((src, i) => {
-          const on = active % bgs.length === i;
-          return (
-            <Image
-              key={src}
-              src={src}
-              alt=""
-              fill
-              sizes="100vw"
-              priority={i === 0}
-              className={`object-cover transition-[opacity,scale] duration-[1200ms] ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
-            />
-          );
-        })}
-        <div className="absolute inset-0 bg-black/45" />
+        {/* next/image의 fill은 relative·absolute 부모를 요구해서 sticky 안에 한 겹 더 둔다 */}
+        <div className="absolute inset-0">
+          {bgs.map((src, i) => {
+            const on = active % bgs.length === i;
+            return (
+              <Image
+                key={src}
+                src={src}
+                alt=""
+                fill
+                sizes="100vw"
+                {...(i === 0 && { loading: "eager", fetchPriority: "high" })}
+                className={`object-cover transition-[opacity,scale] duration-[1200ms] ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
+              />
+            );
+          })}
+        </div>
+        <div className="absolute inset-0 bg-paper/60" />
       </div>
 
-      <header className="sticky top-0 z-20 -mb-28 bg-linear-to-b from-black/50 to-transparent text-white md:-mb-16">
+      <header className="focus-current sticky top-0 z-20 -mb-28 bg-paper/95 text-ink md:-mb-16">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4">
           <a href="#scene-0" className="font-display text-xl font-bold">
             {name}
@@ -80,7 +83,7 @@ export function SceneScroll({
                 key={label}
                 href={`#scene-${i + 1}`}
                 aria-current={active === i + 1 ? "true" : undefined}
-                className={`border-b py-1 transition-colors ${active === i + 1 ? "border-white" : "border-transparent opacity-75 hover:opacity-100"}`}
+                className={`border-b py-1 transition-colors ${active === i + 1 ? "border-current" : "border-transparent opacity-75 hover:opacity-100"}`}
               >
                 {label}
               </a>

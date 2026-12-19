@@ -24,7 +24,16 @@ export type SampleSection =
   | { kind: "cards"; title: string; items: [string, string][] }
   | { kind: "reviews"; title: string; items: [string, string][] }
   | { kind: "info"; title: string; hours: [string, string][]; address: string }
-  | { kind: "contact"; title: string; body: string; cta: string };
+  // figure: public/hairline/<이름>.js 선 그림을 문의 글 위에 둔다(components/HairlineFigure.tsx)
+  | { kind: "contact"; title: string; body: string; cta: string; figure?: string }
+  // 업종 전용 조각(components/SampleSite.tsx, 날짜를 쓰는 것은 components/LiveBlocks.tsx). 다른 업종에도 쓸 수 있다.
+  // photo: 사진 목록(1.jpg부터 0, 1, 2) 중 몇 번째를 쓸지. 없으면 사진 없이 그린다
+  | { kind: "dishes"; title: string; items: { name: string; price: string; desc: string; tag?: string; photo?: number }[] }
+  | { kind: "rooms"; title: string; items: { name: string; people: string; desc: string; tags: string[]; prices: [string, string][]; photo?: number }[] }
+  | { kind: "calendar"; title: string; units: string[]; note: string } // 앞으로 4주 예약 현황(가상)
+  // 요일마다 [요일, 시작, 끝]. 쉬는 날은 시작·끝을 비운다. 순서는 월요일부터
+  | { kind: "timetable"; title: string; days: [string, string, string][]; lunch?: [string, string]; note?: string }
+  | { kind: "people"; title: string; items: { name: string; role: string; lines: string[] }[] };
 
 export const categories = ["매장", "교육", "회사", "전문직", "개인"] as const;
 export type Category = (typeof categories)[number];
