@@ -69,7 +69,7 @@ export function SceneScroll({
         <div className="absolute inset-0 bg-paper/60" />
       </div>
 
-      <header className="focus-current sticky top-0 z-20 -mb-28 bg-paper/95 text-ink md:-mb-16">
+      <header className="sticky top-0 z-20 -mb-28 bg-paper/95 text-ink md:-mb-16">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4">
           <a href="#scene-0" className="font-display text-xl font-bold">
             {name}

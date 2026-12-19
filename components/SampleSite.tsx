@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Sample, SampleSection } from "@/lib/samples";
 import { HairlineFigure } from "@/components/HairlineFigure";
-import { BookingCalendar, Timetable } from "@/components/LiveBlocks";
+import { BookingCalendar, ClassTable, Timetable } from "@/components/LiveBlocks";
 import { SceneScroll } from "@/components/SceneScroll";
 import { SocialLinks } from "@/components/SocialLinks";
 import { type Look, themes, themeStyle } from "@/lib/themes";
@@ -370,6 +370,14 @@ function Block({ section: s, sample, look, photos }: { section: SampleSection; s
         </div>
       );
 
+    case "classes":
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <ClassTable days={s.days} rows={s.rows} note={s.note} />
+        </div>
+      );
+
     case "timetable":
       return (
         <div className={`${W} ${pad}`}>
@@ -539,7 +547,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             </div>
           </div>
           {photos.hero ? (
-            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9]" />
+            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9] sm:max-h-[60svh] sm:w-full" />
           ) : (
             <div className="border-b border-ink" />
           )}

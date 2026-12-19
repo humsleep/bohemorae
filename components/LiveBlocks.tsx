@@ -85,6 +85,49 @@ export function Timetable({ days, lunch, note }: { days: Day[]; lunch?: [string,
 
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
+// 주간 수업표. 오늘 요일 열을 칠하고, 빈 칸은 화면 읽기 프로그램에 "수업 없음"으로 읽힌다
+export function ClassTable({ days, rows, note }: { days: string[]; rows: string[][]; note?: string }) {
+  const minute = useMinute();
+  const today = minute === null ? null : WEEK[(seoul(minute).weekday + 1) % 7]; // seoul().weekday는 월요일이 0
+  const on = (d: string) => (d === today ? "bg-surface" : undefined);
+  return (
+    <div className="mt-8">
+      <div className="border-t-2 border-ink">
+        <Table density="compact" dividers="rows">
+          <TableHeader>
+            <TableRow isHeaderRow>
+              <TableHeaderCell scope="col" className="px-1 py-2">
+                시간
+              </TableHeaderCell>
+              {days.map((d) => (
+                <TableHeaderCell key={d} scope="col" aria-current={d === today ? "date" : undefined} className={`px-1 py-2 text-center ${on(d) ?? ""}`}>
+                  {d}
+                  {d === today && <span className="sr-only">(오늘)</span>}
+                </TableHeaderCell>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map(([time, ...cells]) => (
+              <TableRow key={time}>
+                <TableCell scope="row" className="px-1 py-3 whitespace-nowrap tabular-nums">
+                  {time}
+                </TableCell>
+                {cells.map((c, i) => (
+                  <TableCell key={days[i]} className={`px-1 py-3 text-center text-sm ${on(days[i]) ?? ""}`}>
+                    {c || <span className="sr-only">수업 없음</span>}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      {note && <p className="mt-4 text-sm text-muted">{note}</p>}
+    </div>
+  );
+}
+
 // 이번 주 일요일부터 5주 달력에 객실마다 예약 가능(○)·마감(×)을 표시한다. 월말에도 앞으로 4주는 늘 보인다
 export function BookingCalendar({ units, note }: { units: string[]; note: string }) {
   const minute = useMinute();

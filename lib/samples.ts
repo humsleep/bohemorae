@@ -33,7 +33,9 @@ export type SampleSection =
   | { kind: "calendar"; title: string; units: string[]; note: string } // 앞으로 4주 예약 현황(가상)
   // 요일마다 [요일, 시작, 끝]. 쉬는 날은 시작·끝을 비운다. 순서는 월요일부터
   | { kind: "timetable"; title: string; days: [string, string, string][]; lunch?: [string, string]; note?: string }
-  | { kind: "people"; title: string; items: { name: string; role: string; lines: string[] }[] };
+  | { kind: "people"; title: string; items: { name: string; role: string; lines: string[] }[] }
+  // 주간 수업표: days는 열 머리(월~일 중 고른 요일), rows는 [시간, 요일마다 수업 이름 또는 ""]
+  | { kind: "classes"; title: string; days: string[]; rows: string[][]; note?: string };
 
 export const categories = ["매장", "교육", "회사", "전문직", "개인"] as const;
 export type Category = (typeof categories)[number];
