@@ -35,7 +35,9 @@ export type SampleSection =
   | { kind: "timetable"; title: string; days: [string, string, string][]; lunch?: [string, string]; note?: string }
   | { kind: "people"; title: string; items: { name: string; role: string; lines: string[] }[] }
   // 주간 수업표: days는 열 머리(월~일 중 고른 요일), rows는 [시간, 요일마다 수업 이름 또는 ""]
-  | { kind: "classes"; title: string; days: string[]; rows: string[][]; note?: string };
+  | { kind: "classes"; title: string; days: string[]; rows: string[][]; note?: string }
+  // 진행 절차: 순서대로 번호를 붙인다. time은 그 단계에 걸리는 기간(선택)
+  | { kind: "steps"; title: string; items: { name: string; desc: string; time?: string }[] };
 
 export const categories = ["매장", "교육", "회사", "전문직", "개인"] as const;
 export type Category = (typeof categories)[number];

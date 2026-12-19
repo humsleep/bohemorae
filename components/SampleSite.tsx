@@ -370,6 +370,26 @@ function Block({ section: s, sample, look, photos }: { section: SampleSection; s
         </div>
       );
 
+    case "steps":
+      // 번호는 목록 순서(ol)가 말해 주고, 큰 숫자는 눈으로 보는 사람을 위한 것이라 읽지 않는다
+      return (
+        <div className={`${W} ${pad}`}>
+          <h2 className={h2}>{s.title}</h2>
+          <ol className={`mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 ${s.items.length === 4 ? "lg:grid-cols-4" : s.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+            {s.items.map((st, i) => (
+              <li key={st.name} className="border-t-2 border-ink pt-5">
+                <p aria-hidden className="font-display text-4xl text-accent tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 font-display text-xl font-bold">{st.name}</h3>
+                <p className="mt-2 text-muted">{st.desc}</p>
+                {st.time && <p className="mt-3 text-sm font-semibold">{st.time}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+
     case "classes":
       return (
         <div className={`${W} ${pad}`}>
@@ -486,7 +506,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
 
   return (
     <div data-sample style={themeStyle(sample.theme)} className={`relative flex-1 overflow-x-clip bg-paper text-ink ${look.skin ? `skin-${look.skin}` : ""} ${look.parallax && !preview ? "parallax" : ""}`}>
-      <header className={cover ? "focus-current absolute inset-x-0 top-0 z-10 text-white" : "border-b border-line"}>
+      <header className={cover ? "focus-photo absolute inset-x-0 top-0 z-10 text-white" : "border-b border-line"}>
         {look.header === "nav" ? (
           <div className={`${W} flex items-center justify-between gap-6 py-4`}>
             {name}
@@ -521,13 +541,13 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
 
       {look.hero === "cover" ? (
         // 사진을 화면 가득 깔고 글을 아래쪽에 얹는다
-        <section className="focus-current relative isolate flex min-h-[600px] items-end overflow-hidden bg-brand text-white">
+        <section className="focus-photo relative isolate flex min-h-[600px] items-end overflow-hidden bg-brand text-white">
           {photos.hero && (
             <>
               <div data-photo className="absolute inset-0 -z-10">
                 <Image src={photos.hero} alt="" fill sizes="100vw" className="object-cover" {...(!preview && { loading: "eager", fetchPriority: "high" })} />
               </div>
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/20 to-black/40" />
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-black/60" />
             </>
           )}
           <div data-rise className={`${W} w-full pt-40 pb-14`}>
@@ -570,7 +590,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         </section>
       ) : look.hero === "board" ? (
         // 색 면 위에 글, 사진은 아래 섹션으로 걸쳐 내려온다
-        <section className="bg-brand text-brand-ink">
+        <section className="focus-on-brand bg-brand text-brand-ink">
           <div className={`${W} grid items-center gap-10 pt-16 md:grid-cols-2 ${photos.hero ? "" : "pb-16"}`}>
             <div className={photos.hero ? "md:pb-16" : ""}>
               <Title className="font-display text-4xl leading-tight font-bold sm:text-6xl">{sample.name}</Title>

@@ -35,6 +35,24 @@ const sample: Sample = {
       ],
     },
     {
+      kind: "steps",
+      title: "주문은 이렇게 진행됩니다",
+      items: [
+        { name: "도면 접수", desc: "STEP이나 DWG 파일을 메일로 보내 주세요. 수량과 재질을 함께 적어 주시면 됩니다.", time: "당일 확인" },
+        { name: "견적", desc: "가공비와 재료비, 표면 처리비를 나눠 적은 견적서를 드립니다.", time: "1~2일" },
+        { name: "시제품", desc: "1개를 먼저 만들어 치수 검사표와 함께 보내 드립니다.", time: "5일 안" },
+        { name: "양산과 납품", desc: "시제품 확인 뒤 수량대로 만들고 직접 배송합니다.", time: "수량에 따라 협의" },
+      ],
+    },
+    {
+      kind: "people",
+      title: "연락하실 분",
+      items: [
+        { name: "오태경", role: "대표, 견적 담당", lines: ["CNC 가공 경력 20년", "도면 검토와 견적을 직접 봅니다"] },
+        { name: "임수아", role: "품질 담당", lines: ["치수 검사와 성적서 발행", "납품 일정을 관리합니다"] },
+      ],
+    },
+    {
       kind: "prices",
       title: "공지사항",
       groups: [
@@ -70,6 +88,7 @@ const sample: Sample = {
       title: "견적 문의",
       body: "도면과 수량을 알려주시면 영업일 2일 안에 견적을 드립니다.",
       cta: "견적 전화",
+      figure: "gears",
     },
   ],
 };
