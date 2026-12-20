@@ -9,10 +9,15 @@ export const generateStaticParams = () => samples.map((s) => ({ slug: s.slug }))
 
 export async function generateMetadata(props: PageProps<"/demo/[slug]">): Promise<Metadata> {
   const sample = getSample((await props.params).slug);
+  if (!sample) return { robots: { index: false, follow: false } };
   return {
-    title: `${sample?.name} (샘플)`,
+    title: `${sample.name} (샘플)`,
     // 가상의 가게가 검색 결과에 실제 가게처럼 뜨지 않게 막는다
     robots: { index: false, follow: false },
+    // 홈 화면에 추가하면 주소창 없이 앱처럼 열린다
+    manifest: `/demo/${sample.slug}/manifest.webmanifest`,
+    appleWebApp: { capable: true, title: sample.name, statusBarStyle: "default" },
+    icons: { apple: `/demo/${sample.slug}/app-icon/180` },
   };
 }
 

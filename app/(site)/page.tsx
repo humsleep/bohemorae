@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DeviceTrio } from "@/components/DeviceTrio";
 import { Hero } from "@/components/Hero";
 import { SampleRail } from "@/components/SampleRail";
 import { ContactLink, EndTitle } from "@/components/Shop";
@@ -44,6 +45,16 @@ export default function Home() {
             샘플 모두 보기
           </Link>
         </div>
+      </section>
+
+      <section className="wrap pb-[clamp(56px,7vw,110px)]">
+        <h2 className="big">
+          컴퓨터, 휴대폰,
+          <br />
+          홈 화면 앱까지
+        </h2>
+        <p className="mt-6 max-w-2xl text-lg">홈페이지 하나를 만들면 화면 크기에 맞춰 바뀌고, 휴대폰 홈 화면에 앱처럼 설치됩니다.</p>
+        <DeviceTrio samples={samples.map(({ slug, type, name }) => ({ slug, type, name }))} />
       </section>
 
       <section aria-label="요금">

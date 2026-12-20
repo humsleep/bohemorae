@@ -39,6 +39,16 @@ const sample: Sample = {
       ],
     },
     {
+      kind: "steps",
+      title: "출강은 이렇게 준비합니다",
+      items: [
+        { name: "문의", desc: "인원, 직무, 원하는 날짜를 알려 주세요.", time: "강의 3주 전까지" },
+        { name: "사전 과제", desc: "수강생이 실제로 쓴 보고서나 메일을 한 편씩 받습니다.", time: "강의 1주 전" },
+        { name: "강의", desc: "받은 글을 예시로 고쳐 가며 진행합니다.", time: "2~8시간" },
+        { name: "첨삭 회신", desc: "강의 뒤 다시 쓴 글을 한 번 더 봐 드립니다.", time: "강의 후 2주 안" },
+      ],
+    },
+    {
       kind: "prices",
       title: "경력",
       groups: [
@@ -72,6 +82,7 @@ const sample: Sample = {
       title: "출강 문의",
       body: "일정, 인원, 대상을 알려주시면 하루 안에 답변드립니다.",
       cta: "문의 전화",
+      figure: "laptop",
     },
   ],
 };

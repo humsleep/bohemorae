@@ -567,7 +567,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             </div>
           </div>
           {photos.hero ? (
-            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9] sm:max-h-[60svh] sm:w-full" />
+            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9] sm:max-h-[52svh] sm:w-full" />
           ) : (
             <div className="border-b border-ink" />
           )}
