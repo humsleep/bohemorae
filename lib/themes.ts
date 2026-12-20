@@ -277,7 +277,7 @@ const defs = {
   // Hallmark Overprint: 회색 신문 용지, 검정 글자, 굵은 고딕, 각진 면, 청록과 주황 두 번 찍기
   pop: {
     label: "팝",
-    // 화려함 1: 원색 면, 굵은 검정 테두리, 기울인 사진, 딱딱한 그림자. 인플루언서·크리에이터용
+    // 화려함 1: 굵은 검정 테두리, 기울인 사진, 딱딱한 그림자. 인플루언서·크리에이터용
     look: { header: "simple", hero: "poster", about: "big", prices: "plans", cards: "grid", reviews: "strip", info: "panel", gallery: "strip", marquee: true, skin: "pop" } as Look,
     vars: {
       "--color-brand": "oklch(65% 0.12 212)",
@@ -299,7 +299,7 @@ const defs = {
   // Hallmark Manifesto: 따뜻한 검정 무대, 미색 글자, 굵고 빽빽한 고딕 제목, 각진 모서리, 붉은 신호 하나
   stage: {
     label: "무대",
-    // 화려함 2: 검은 무대, 형광 연두 한 줄기, 아치형 사진, 큰 명조. 강연자·코치·전문가용
+    // 화려함 2: 검은 무대, 붉은 신호, 아치형 사진, 굵은 고딕. 강연자·코치·전문가용
     look: { header: "nav", hero: "stage", about: "side", prices: "rows", cards: "numbered", reviews: "quote", info: "table", gallery: "mosaic", marquee: true, skin: "stage", parallax: true } as Look,
     vars: {
       colorScheme: "dark",
@@ -322,7 +322,7 @@ const defs = {
   // Hallmark Halftone: 버터 크림 종이, 갈색빛 검정 글자, 둥글고 굵은 제목, 굵은 선, 주홍 한 색
   volt: {
     label: "볼트",
-    // 화려함 3: 미색 바탕에 전기 파랑, 화면을 넘칠 듯한 제목, 번호 커리큘럼. 부업·수익화 강의용
+    // 화려함 3: 버터색 바탕에 주홍, 화면을 넘칠 듯한 제목, 번호 커리큘럼. 부업·수익화 강의용
     look: { header: "nav", hero: "huge", about: "side", prices: "plans", cards: "numbered", reviews: "grid", info: "panel", gallery: "row", marquee: true, skin: "pop" } as Look,
     vars: {
       "--color-brand": "oklch(46% 0.19 31)",

@@ -3,12 +3,12 @@
 @property --f {
   syntax: "<color>";
   inherits: true;
-  initial-value: #c42b0b;
+  initial-value: #8c2f1f;
 }
 @property --g {
   syntax: "<color>";
   inherits: true;
-  initial-value: #ffe3ea;
+  initial-value: #eeebe3;
 }
 
 @layer base {

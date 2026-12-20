@@ -17,8 +17,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#c42b0b",
-          color: "#ffe3ea",
+          background: "#8c2f1f",
+          color: "#eeebe3",
         }}
       >
         <div style={{ fontSize: 44, fontWeight: 700 }}>{site.nameKo}</div>
