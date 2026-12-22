@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, type RefObject, useRef } from "react";
 
 // 샘플의 실제 휴대폰 화면(public/samples/<slug>/screen.webp, 390px 폭으로 찍은 것). 누르면 샘플 사이트가 바로 열린다
 export function SampleShot({ slug, type, sizes, first }: { slug: string; type: string; sizes: string; first?: boolean }) {
@@ -17,9 +17,30 @@ export function SampleShot({ slug, type, sizes, first }: { slug: string; type: s
 }
 
 const arrows = [
-  [-1, "이전 샘플", "M15 5l-7 7 7 7"],
-  [1, "다음 샘플", "M9 5l7 7-7 7"],
+  [-1, "이전", "M15 5l-7 7 7 7"],
+  [1, "다음", "M9 5l7 7-7 7"],
 ] as const;
+
+// 가로 줄(.rail)을 넘기는 이전·다음 버튼. 데스크톱에서만 보인다(휴대폰은 손으로 민다)
+export function RailArrows({ rail, noun }: { rail: RefObject<HTMLUListElement | null>; noun: string }) {
+  return (
+    <div className="hidden gap-2 md:flex">
+      {arrows.map(([dir, label, d]) => (
+        <button
+          key={label}
+          type="button"
+          aria-label={`${label} ${noun}`}
+          className="round"
+          onClick={() => rail.current?.scrollBy({ left: dir * innerWidth * 0.6 })}
+        >
+          <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+            <path d={d} />
+          </svg>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function SampleRail({ items, children }: { items: { slug: string; type: string }[]; children: ReactNode }) {
   const ref = useRef<HTMLUListElement>(null);
@@ -27,21 +48,7 @@ export function SampleRail({ items, children }: { items: { slug: string; type: s
     <>
       <div className="wrap flex items-end justify-between gap-6">
         {children}
-        <div className="hidden gap-2 md:flex">
-          {arrows.map(([dir, label, d]) => (
-            <button
-              key={label}
-              type="button"
-              aria-label={label}
-              className="round"
-              onClick={() => ref.current?.scrollBy({ left: dir * innerWidth * 0.6 })}
-            >
-              <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
-                <path d={d} />
-              </svg>
-            </button>
-          ))}
-        </div>
+        <RailArrows rail={ref} noun="샘플" />
       </div>
       <ul ref={ref} className="rail">
         {items.map((s) => (

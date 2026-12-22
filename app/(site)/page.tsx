@@ -67,7 +67,7 @@ export default function Home() {
           <ul className="mt-[clamp(36px,5vw,80px)] grid grid-cols-2 gap-x-[clamp(12px,2.4vw,40px)] gap-y-8 md:grid-cols-5">
             {apps.map((a) => (
               <li key={a.slug}>
-                <a href={a.url} className="group block">
+                <Link href={`/apps/${a.slug}`} className="group block">
                   <Image
                     src={a.icon}
                     alt=""
@@ -79,7 +79,7 @@ export default function Home() {
                   <span className="mt-4 block text-xl font-extrabold tracking-tight">{a.name}</span>
                   <span className="block text-muted">{a.desc}</span>
                   {a.note ? <span className="mt-1 block text-sm text-muted">{a.note}</span> : null}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

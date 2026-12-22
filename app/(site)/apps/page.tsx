@@ -22,18 +22,27 @@ export default function Apps() {
             <div className="wrap grid gap-8 py-[clamp(48px,6vw,96px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:items-center md:gap-16">
               <div>
                 <Image src={a.icon} alt={`${a.name} 아이콘`} width={120} height={120} className="size-24 rounded-[23%] md:size-30" />
-                <h2 className="mid mt-6">{a.name}</h2>
+                <h2 className="mid mt-6">
+                  <Link href={`/apps/${a.slug}`} className="hover:underline">
+                    {a.name}
+                  </Link>
+                </h2>
                 <p className="mt-3 text-xl">{a.desc}</p>
                 {a.note ? <p className="mt-2 font-bold">{a.note}</p> : null}
                 <p className="mt-2 text-muted">
                   {a.category}, {a.status.replace(" · ", ", ")}
                 </p>
-                <a href={a.url} className="btn btn-dark mt-7">
-                  App Store에서 보기
-                </a>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href={`/apps/${a.slug}`} className="btn btn-dark">
+                    자세히 보기
+                  </Link>
+                  <a href={a.url} className="btn btn-line">
+                    App Store
+                  </a>
+                </div>
               </div>
               <div className="grid grid-cols-3 gap-3 md:gap-5">
-                {a.shots.map((src, i) => (
+                {a.shots.slice(0, 3).map((src, i) => (
                   <div key={src} className="relative aspect-[598/1300] overflow-hidden rounded-xl bg-surface md:rounded-3xl">
                     <Image src={src} alt={`${a.name} 앱 화면 ${i + 1}`} fill sizes="(min-width: 768px) 19vw, 31vw" className="object-cover" />
                   </div>

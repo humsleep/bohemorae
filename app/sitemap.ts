@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { apps } from "@/lib/apps";
 import { site } from "@/lib/site";
 import { worlds } from "@/lib/worlds";
 
@@ -13,6 +14,8 @@ const paths = [
   "/terms",
   "/privacy",
   ...Object.keys(worlds).map((slug) => `/samples/${slug}`),
+  ...apps.map((a) => `/apps/${a.slug}`),
+  ...apps.flatMap((a) => (a.docs?.pages ?? []).filter((p) => p !== "faq").map((p) => `/apps/${a.slug}/${p}`)),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
