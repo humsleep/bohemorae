@@ -85,15 +85,10 @@ export const worlds: Record<string, World> = {
   company: { label: "회사", name: "모레아 정밀", theme: "navy", f: "#0d3970", g: "#eef6fd", ...gugi, shape: poly(ray(regular(8, 0.5))) },
 };
 
-// 업종이 없는 페이지의 색
-export const pages = {
-  samples: { ...blackhan, f: "#1b33d6", g: "#dff55a" },
-  pricing: { ...blackhan, f: "#ffd21f", g: "#1d3b2f" },
-  apps: { ...bagel, f: "#ff9a3d", g: "#2b1200" },
-  about: { ...song, f: "#0b4d33", g: "#ffb8d2" },
-  contact: { ...jua, f: "#c7d3d9", g: "#0d2d45" },
-  legal: { ...blackhan, f: "#ffffff", g: "#151515" },
-};
+// 보헤모레 브랜드: 종이 바탕, 잉크 글자, 강조는 주홍 하나(문의 버튼·가격). 제목 글꼴은 Black Han Sans.
+// 샘플 밖 모든 페이지가 이 한 벌을 쓴다(값은 app/site.css 맨 위, 같은지는 worlds.test.mjs가 본다).
+// 업종 색·글꼴은 미리보기 카드 안에서만 쓴다(components/World.tsx tint)
+export const brand = { f: "#f4f1ea", g: "#141414", accent: "#c93a10", ...blackhan };
 
 export type Skin = Pick<World, "f" | "g" | "font" | "em">;
 

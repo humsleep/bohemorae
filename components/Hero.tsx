@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { useShop } from "@/components/Shop";
-import { fill } from "@/components/World";
+import { fill, tint } from "@/components/World";
 import { twoLines, worlds } from "@/lib/worlds";
 
 // 제목의 19만원(라이트)과 맞도록 라이트 플랜 샘플만 돌린다
@@ -29,15 +29,6 @@ export function Hero({ children }: { children: ReactNode }) {
       removeEventListener("load", start);
     };
   }, []);
-
-  // 업종 색을 머리말·꼬리말까지 칠한다. 홈을 떠나면 지운다
-  useEffect(() => {
-    const { style } = document.documentElement;
-    style.setProperty("--f", world.f);
-    style.setProperty("--g", world.g);
-    style.setProperty("--face", world.font);
-    return () => ["--f", "--g", "--face"].forEach((k) => style.removeProperty(k));
-  }, [world]);
 
   // 새 글꼴을 받은 다음 바꿔야 글자가 두 번 튀지 않는다. 0.8초 넘게 걸리면 먼저 바꾼다
   const show = (next: string) => {
@@ -73,6 +64,8 @@ export function Hero({ children }: { children: ReactNode }) {
   return (
     <section className="hero wrap" aria-label="첫 화면">
       {children}
+      {/* 업종 색과 글꼴은 이 미리보기 카드 안에서만 바뀐다. 페이지 틀은 브랜드 색 그대로 */}
+      <div className="hero-card" style={tint(world)}>
       <div className="shape" style={{ clipPath: world.shape }} aria-hidden>
         {(ready ? slugs : slugs.slice(0, 1)).map((s) => (
           <Image
@@ -98,6 +91,7 @@ export function Hero({ children }: { children: ReactNode }) {
             ))}
           </p>
         ))}
+      </div>
       </div>
       <form action="/contact" className="hero-form">
         <div>

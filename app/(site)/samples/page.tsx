@@ -5,7 +5,7 @@ import { Section } from "@/components/ui";
 import { PageTop } from "@/components/World";
 import { plans } from "@/lib/pricing";
 import { categories, samplePrice, samples } from "@/lib/samples";
-import { pages, worlds } from "@/lib/worlds";
+import { worlds } from "@/lib/worlds";
 
 export const metadata: Metadata = {
   title: "샘플",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Samples() {
   return (
     <>
-      <PageTop skin={pages.samples} title="샘플">
+      <PageTop title="샘플">
         마음에 드는 디자인을 고르면 상호와 내용만 바꿔 그대로 만들어 드립니다. 샘플 속 상호, 전화번호, 후기는 모두 가상입니다.
       </PageTop>
       <div className="wrap pb-[clamp(72px,9vw,140px)]">

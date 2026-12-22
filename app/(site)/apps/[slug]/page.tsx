@@ -8,7 +8,6 @@ import { KV, Section } from "@/components/ui";
 import { PageTop } from "@/components/World";
 import { readDoc } from "@/lib/appDocs";
 import { apps, docTitles, getApp } from "@/lib/apps";
-import { pages } from "@/lib/worlds";
 
 // 앱 하나의 소개(포트폴리오)이자 안내·문의 페이지. 자주 묻는 질문과 정책 문서는 humsleep/apps에서 복사한 원문이다
 export const dynamicParams = false;
@@ -43,7 +42,7 @@ export default async function AppPage(props: PageProps<"/apps/[slug]">) {
   ];
   return (
     <>
-      <PageTop skin={pages.apps} title={app.name}>
+      <PageTop title={app.name}>
         {app.lead}
       </PageTop>
 
@@ -135,7 +134,7 @@ export default async function AppPage(props: PageProps<"/apps/[slug]">) {
       <section className="wrap py-[clamp(72px,9vw,150px)]">
         <h2 className="big">이 앱을 만든 사람이 홈페이지도 만듭니다</h2>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ContactLink className="btn">무료 견적 받기</ContactLink>
+          <ContactLink className="btn btn-accent">무료 견적 받기</ContactLink>
           <Link href="/samples" className="btn btn-line">
             홈페이지 샘플 보기
           </Link>

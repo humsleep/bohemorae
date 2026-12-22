@@ -1,16 +1,13 @@
 import type { ReactNode } from "react";
 import { type Skin, widthInEm } from "@/lib/worlds";
 
-// 이 페이지의 색과 큰 글꼴을 정한다. 머리말·꼬리말까지 함께 물들도록 :root에 건다
-export function Paint({ skin }: { skin: Skin }) {
-  return <style>{`:root{--f:${skin.f};--g:${skin.g};--face:${skin.font}}`}</style>;
-}
+// 업종 색과 글꼴을 이 요소 안에서만 쓴다(미리보기 카드). 페이지 틀은 브랜드 색 그대로
+export const tint = (skin: Skin) => ({ "--f": skin.f, "--g": skin.g, "--face": skin.font }) as React.CSSProperties;
 
-// 안쪽 페이지의 머리: 색을 칠하고 제목을 크게 쓴다
-export function PageTop({ skin, title, children }: { skin: Skin; title: string; children?: ReactNode }) {
+// 안쪽 페이지의 머리: 브랜드 글꼴로 제목을 크게 쓴다
+export function PageTop({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <>
-      <Paint skin={skin} />
       <div className="top wrap">
         <h1 className="face">{title}</h1>
         {children ? <div className="top-lead">{children}</div> : null}

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { plans } from "@/lib/pricing";
 import Link from "next/link";
 import Image from "next/image";
-import { PageTop } from "@/components/World";
+import { PageTop, tint } from "@/components/World";
 import { getSample, samplePrice, samples } from "@/lib/samples";
 import { site } from "@/lib/site";
-import { pages, worlds } from "@/lib/worlds";
+import { worlds } from "@/lib/worlds";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -15,20 +15,20 @@ export const metadata: Metadata = {
 };
 
 export default async function Contact(props: PageProps<"/contact">) {
-  const { sample, plan, business } = await props.searchParams;
+  const { sample, plan, business, kind } = await props.searchParams;
   // 샘플 페이지의 "이 디자인으로 시작"에서 넘어오면 그 샘플이 선택된 채로 열린다
   const picked = typeof sample === "string" ? getSample(sample) : undefined;
   // 요금 카드의 "견적 받기"에서 오면 그 플랜이 골라진 채로 열린다
   const plan0 = picked ? plans[picked.plan].name : plans.find((p) => p.name === plan)?.name;
   return (
     <>
-      <PageTop skin={picked ? worlds[picked.slug] : pages.contact} title="문의">
+      <PageTop title="문의">
         상호나 업종, 이름, 연락처만 남겨 주셔도 됩니다. 영업일 2일 안에 남겨 주신 연락처로 답변드리고, 전화 영업은 하지 않습니다.
       </PageTop>
       <div className="sheet">
         <div className="wrap max-w-3xl!">
           {picked && (
-            <div className="mb-8 flex items-center gap-4 rounded-3xl bg-(--f) p-4 text-(--g)">
+            <div className="mb-8 flex items-center gap-4 rounded-3xl bg-(--f) p-4 text-(--g)" style={tint(worlds[picked.slug])}>
               {picked.photos?.hero && (
                 <div className="relative aspect-square w-24 shrink-0 sm:w-32" style={{ clipPath: worlds[picked.slug].shape }}>
                   <Image src={picked.photos.hero} alt="" fill sizes="128px" className="object-cover" />
@@ -54,6 +54,7 @@ export default async function Contact(props: PageProps<"/contact">) {
             picked={picked?.slug}
             plan={plan0}
             business={typeof business === "string" ? business.slice(0, 40) : undefined}
+            kind={kind === "문의" ? "문의" : undefined}
           />
         </div>
       </div>

@@ -9,7 +9,7 @@ export const site = {
   nav: [
     { href: "/samples", label: "샘플", mobile: true },
     { href: "/pricing", label: "요금", mobile: true },
-    { href: "/apps", label: "앱", mobile: false },
+    { href: "/apps", label: "앱 개발", mobile: true },
     { href: "/about", label: "소개", mobile: true },
   ],
   business: {

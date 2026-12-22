@@ -6,19 +6,16 @@ import { SampleRail } from "@/components/SampleRail";
 import { ContactLink, EndTitle } from "@/components/Shop";
 import { TalkScene } from "@/components/TalkScene";
 import { Faq, PlanStack } from "@/components/ui";
-import { Paint } from "@/components/World";
 import { apps } from "@/lib/apps";
 import { faqs, plans } from "@/lib/pricing";
 import { samples } from "@/lib/samples";
 import { site } from "@/lib/site";
-import { worlds } from "@/lib/worlds";
 
 const light = plans[0];
 
 export default function Home() {
   return (
     <>
-      <Paint skin={worlds.cafe} />
       <Hero>
         <h1 className="hero-title">
           만드는 데 19만원,
@@ -112,7 +109,7 @@ export default function Home() {
           문의에는 영업일 2일 안에 답합니다. 전화 영업은 하지 않고, 초안을 받기 전에 취소하면 전액 돌려드립니다.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <ContactLink className="btn">무료 견적 받기</ContactLink>
+          <ContactLink className="btn btn-accent">무료 견적 받기</ContactLink>
           {site.kakaoChannelUrl ? (
             <a href={site.kakaoChannelUrl} className="btn btn-line">
               카톡으로 물어보기

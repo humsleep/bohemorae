@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Faq, Guarantee, KV, PlanCards, Section, Steps } from "@/components/ui";
 import { PageTop } from "@/components/World";
 import { comparison, editScope, extras, faqs, included, terms } from "@/lib/pricing";
-import { pages } from "@/lib/worlds";
 
 export const metadata: Metadata = {
   title: "요금",
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function Pricing() {
   return (
     <>
-      <PageTop skin={pages.pricing} title="요금">
+      <PageTop title="요금">
         가격, 약정, 해지 조건을 이 페이지에 전부 적었습니다. 큰 금액은 부가세 별도이고, 카드마다 포함가를 함께 적었습니다.
       </PageTop>
       <div className="wrap pb-[clamp(48px,6vw,96px)]">
@@ -42,6 +41,13 @@ export default function Pricing() {
 
         <Section title="추가 작업 단가">
           <KV rows={extras} />
+        </Section>
+
+        <Section title="앱 개발" lead="앱은 기능과 화면에 따라 달라 상담 후 견적을 드립니다.">
+          <KV rows={[["앱 개발", "상담 후 견적"]]} />
+          <Link href="/apps" className="link mt-4 inline-block py-2 font-bold">
+            직접 만든 앱 보기
+          </Link>
         </Section>
 
         <Section title="약정과 해지">
@@ -83,7 +89,7 @@ export default function Pricing() {
       <section className="wrap py-[clamp(72px,9vw,150px)]">
         <h2 className="big">조건이 괜찮다면</h2>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact" className="btn">
+          <Link href="/contact" className="btn btn-accent">
             무료 견적 받기
           </Link>
           <Link href="/samples" className="btn btn-line">

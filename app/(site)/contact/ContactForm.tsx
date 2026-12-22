@@ -25,17 +25,19 @@ export function ContactForm({
   picked,
   plan,
   business,
+  kind: kind0,
 }: {
   samples: { slug: string; label: string }[];
   plans: string[];
   picked?: string; // 샘플의 "이 디자인으로 시작"에서 왔을 때 그 샘플
   plan?: string; // 미리 골라 둘 플랜
   business?: string; // 홈 첫 화면에서 넣어 본 가게 이름
+  kind?: "문의"; // 앱 개발 페이지에서 오면 기타 문의가 골라진 채로 연다
 }) {
   const [state, action, pending] = useActionState(submitInquiry, { ok: false, message: "" });
   // 자바스크립트가 켜지기 전에 보내면 페이지가 새로 그려진다. 그때 서버가 돌려준 입력값으로 다시 채운다
   const f = state.fields ?? {};
-  const [kind, setKind] = useState(f.kind === "문의" ? "문의" : "견적");
+  const [kind, setKind] = useState((f.kind ?? kind0) === "문의" ? "문의" : "견적");
 
   if (state.ok)
     return (
@@ -194,7 +196,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="btn btn-dark min-h-15! w-full text-lg disabled:opacity-60"
+        className="btn btn-accent min-h-15! w-full text-lg disabled:opacity-60"
       >
         {pending ? "보내는 중..." : kind === "견적" ? "견적 받아보기" : "문의 보내기"}
       </button>

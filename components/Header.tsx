@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export function Header() {
   return (
     <header className="wrap flex h-(--nav) items-center gap-1 sm:gap-3">
-      <Link href="/" className="mr-auto flex min-h-11 items-center text-[22px] font-extrabold tracking-[-0.04em]">
+      <Link href="/" className="face mr-auto flex min-h-11 items-center text-[24px]">
         {site.nameKo}
       </Link>
       <nav aria-label="주 메뉴" className="flex items-center">
@@ -20,7 +20,7 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <ContactLink className="btn btn-line hidden! min-h-11! px-5! md:inline-flex!">무료 견적 받기</ContactLink>
+      <ContactLink className="btn btn-accent hidden! min-h-11! px-5! md:inline-flex!">무료 견적 받기</ContactLink>
     </header>
   );
 }

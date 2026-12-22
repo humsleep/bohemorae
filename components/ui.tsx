@@ -53,7 +53,7 @@ export function PlanStack() {
               <li>수정 {p.specs[1][1]}</li>
               <li className="mt-2 text-base font-medium tracking-normal">부가세 별도, 최소 이용 3개월</li>
               <li className="mt-4 tracking-normal">
-                <ContactLink plan={p.name} className="btn">
+                <ContactLink plan={p.name} className="btn btn-accent">
                   {p.name} 견적 받기
                 </ContactLink>
               </li>
@@ -86,7 +86,7 @@ export function PlanCard({ index }: { index: number }) {
         ))}
       </dl>
       <div className="mt-auto pt-8">
-        <ContactLink plan={p.name} className="btn w-full">
+        <ContactLink plan={p.name} className="btn btn-accent w-full">
           {p.name} 견적 받기
         </ContactLink>
       </div>

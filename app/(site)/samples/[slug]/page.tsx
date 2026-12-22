@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ContactLink } from "@/components/Shop";
 import { TryPreview } from "@/components/TryPreview";
 import { Faq, Guarantee, PlanCard, Section } from "@/components/ui";
-import { fill, Paint } from "@/components/World";
+import { fill, tint } from "@/components/World";
 import { industries } from "@/content/industries";
 import { faqs, plans } from "@/lib/pricing";
 import { getSample, samples } from "@/lib/samples";
@@ -37,7 +37,6 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
   const plan = plans[sample.plan];
   return (
     <>
-      <Paint skin={world} />
       <section className="hero wrap">
         <p className="hero-title">
           만드는 데 {plan.build},
@@ -45,6 +44,8 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           고치는 데는 월 {plan.monthly}
         </p>
         <p className="hero-lead">{text.lead} 부가세 별도입니다.</p>
+        {/* 업종 색과 글꼴은 이 카드 안에서만. 페이지 틀은 브랜드 색 */}
+        <div className="hero-card" style={tint(world)}>
         <div className="shape" style={{ clipPath: world.shape }}>
           {sample.photos?.hero ? (
             <Image src={sample.photos.hero} alt="" fill sizes="(max-width: 760px) 84vw, 44vw" preload data-on />
@@ -56,12 +57,13 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
             {world.label}
           </span>
         </h1>
+        </div>
         <div className="relative z-3 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-3 pb-[clamp(18px,3.2vh,34px)]">
           <p aria-hidden className="mid">
             홈페이지 제작
           </p>
           <div className="flex flex-wrap gap-2">
-            <ContactLink className="btn">무료 견적 받기</ContactLink>
+            <ContactLink className="btn btn-accent">무료 견적 받기</ContactLink>
             <Link href={`/demo/${slug}`} className="btn btn-line">
               샘플 열어 보기
             </Link>
@@ -123,7 +125,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           이 디자인으로 만들까요?
         </h2>
         <div className="mt-9 flex flex-wrap gap-3">
-          <ContactLink className="btn">무료 견적 받기</ContactLink>
+          <ContactLink className="btn btn-accent">무료 견적 받기</ContactLink>
           {site.kakaoChannelUrl ? (
             <a href={site.kakaoChannelUrl} className="btn btn-line">
               카톡으로 물어보기

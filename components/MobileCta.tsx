@@ -22,7 +22,7 @@ export function MobileCta() {
           카톡 문의
         </a>
       ) : null}
-      <ContactLink className="btn btn-dark flex-[1.4] focus-visible:-outline-offset-6! focus-visible:outline-paper!">무료 견적 받기</ContactLink>
+      <ContactLink className="btn btn-accent flex-[1.4] focus-visible:-outline-offset-6! focus-visible:outline-paper!">무료 견적 받기</ContactLink>
     </div>
   );
 }

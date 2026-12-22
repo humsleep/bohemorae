@@ -1,24 +1,25 @@
-/* 브랜드 사이트(보헤모레 본체) 전용. 색 두 개(--f 바탕, --g 글자)와 큰 글꼴(--face)만 바꾸면 화면 전체가 바뀐다.
-   값은 lib/worlds.ts, 넣는 곳은 components/World.tsx. 샘플 데모(/demo)는 이 파일을 쓰지 않는다 */
+/* 브랜드 사이트(보헤모레 본체) 전용. 모든 페이지가 브랜드 한 벌을 쓴다: --f 종이 바탕, --g 잉크 글자, --accent 주홍(문의 버튼),
+   --face 제목 글꼴. 값은 lib/worlds.ts의 brand와 같아야 한다(worlds.test.mjs). 업종 색은 미리보기 카드 안에서만
+   (components/World.tsx tint). 샘플 데모(/demo)는 이 파일을 쓰지 않는다 */
 @property --f {
   syntax: "<color>";
   inherits: true;
-  initial-value: #8c2f1f;
+  initial-value: #f4f1ea;
 }
 @property --g {
   syntax: "<color>";
   inherits: true;
-  initial-value: #eeebe3;
+  initial-value: #141414;
 }
 
 @layer base {
   :root {
-    --face: var(--font-bagel);
+    --face: var(--font-blackhan);
+    --accent: #c93a10;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --pad: clamp(16px, 3.2vw, 48px);
     --nav: 64px;
     --round: clamp(24px, 3.2vw, 44px);
-    transition: --f 0.7s var(--ease), --g 0.7s var(--ease);
   }
 }
 
@@ -109,6 +110,11 @@ body:has(.site) {
   }
   .btn:active {
     scale: 0.97;
+  }
+  /* 문의로 가는 주 버튼만 주홍. 흰 글자 대비 5.1:1 */
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
   }
   .btn-line {
     background: none;
@@ -208,6 +214,44 @@ body:has(.site) {
     animation: letter-up 0.7s var(--ease) both;
     animation-delay: calc(var(--i) * 38ms);
   }
+  /* 업종 미리보기 카드: 업종 색·글꼴은 여기 안에서만(style로 --f·--g·--face를 받는다). 사진은 오른쪽, 이름은 아래.
+     크기는 카드 높이에 맞춘다(container-type: size) */
+  .hero-card {
+    --in: clamp(16px, 2vw, 32px);
+    --around: 400px; /* 카드 말고 첫 화면에 있는 것들의 높이 */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* 크기 기준(cqh)이 되려면 높이가 정해져 있어야 해서 flex로 늘리지 않고 화면 높이에서 뺀다 */
+    height: clamp(260px, 100svh - var(--nav) - var(--around), 640px);
+    margin-block: clamp(18px, 2.6vh, 32px) auto;
+    padding: var(--in);
+    border-radius: var(--round);
+    background: var(--f);
+    color: var(--g);
+    /* 업종 바탕이 종이색과 비슷해도(식당·필라테스·치과) 카드 가장자리가 보이게 */
+    box-shadow: inset 0 0 0 1.5px rgb(20 20 20 / 0.18);
+    container-type: size;
+    overflow: clip;
+    transition: --f 0.7s var(--ease), --g 0.7s var(--ease);
+  }
+  /* 업종 페이지: 입력칸 대신 버튼 한 줄이라 아래가 더 높다 */
+  .hero:not(:has(form)) .hero-card {
+    --around: 340px;
+  }
+  .hero .hero-card .shape {
+    top: 50%;
+    bottom: auto;
+    right: var(--in);
+    translate: 0 -50%;
+    width: min(50cqw, 100cqh - 2 * var(--in));
+  }
+  .hero-card .name {
+    overflow-clip-margin: var(--in);
+  }
+  .hero .hero-card .name > * {
+    font-size: min(calc(99cqw / var(--w)), (100cqh - 2 * var(--in)) * 0.62 / var(--lines, 1));
+  }
   .hero-form {
     position: relative;
     z-index: 3;
@@ -256,8 +300,8 @@ body:has(.site) {
     outline-color: var(--color-ink);
   }
   .field .btn {
-    background: var(--f);
-    color: var(--g);
+    background: var(--accent);
+    color: #ffffff;
   }
   .pick {
     display: flex;
@@ -489,17 +533,19 @@ body:has(.site) {
     background: var(--f);
     color: var(--g);
   }
-  .plan-0 {
-    --f: #ffd9e4;
-    --g: #9c1d08;
+  /* 라이트·프로는 흰 종이, 가운데 스탠다드만 잉크. 주홍은 카드 안 견적 버튼에만 */
+  .plan-0,
+  .plan-2 {
+    --f: #ffffff;
+    --g: #141414;
+  }
+  article.plan-0,
+  article.plan-2 {
+    box-shadow: inset 0 0 0 2px var(--g);
   }
   .plan-1 {
-    --f: #1b33d6;
-    --g: #dff55a;
-  }
-  .plan-2 {
-    --f: #0b4d33;
-    --g: #ffb8d2;
+    --f: #141414;
+    --g: #f4f1ea;
   }
   .plan-price {
     display: flex;
@@ -616,6 +662,15 @@ body:has(.site) {
   }
 
   @media (max-width: 760px) {
+    .hero-card {
+      --around: 412px;
+    }
+    .hero:not(:has(form)) .hero-card {
+      --around: 330px;
+    }
+    .hero .hero-card .shape {
+      width: min(64cqw, 100cqh - 2 * var(--in));
+    }
     .hero-title {
       font-size: 8.4vw;
     }

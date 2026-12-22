@@ -3,7 +3,6 @@ import Link from "next/link";
 import { KV, Section } from "@/components/ui";
 import { PageTop } from "@/components/World";
 import { site } from "@/lib/site";
-import { pages } from "@/lib/worlds";
 
 export const metadata: Metadata = {
   title: "소개",
@@ -14,7 +13,7 @@ export default function About() {
   const b = site.business;
   return (
     <>
-      <PageTop skin={pages.about} title="소개">보헤모레는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.</PageTop>
+      <PageTop title="소개">보헤모레는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.</PageTop>
       <section className="wrap pt-[clamp(16px,3vw,48px)] pb-[clamp(72px,9vw,150px)]">
         <h2 className="big">
           14년 동안 개발했고,
