@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ContactLink } from "@/components/Shop";
 import { PageTop } from "@/components/World";
 import { apps } from "@/lib/apps";
 
@@ -55,9 +56,7 @@ export default function Apps() {
         <h2 className="big">앱도, 홈페이지도 맡기실 수 있습니다</h2>
         <p className="mt-5 max-w-[36em] text-xl">앱은 기능과 화면에 따라 달라 상담 후 견적을 드립니다.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact?kind=문의" className="btn btn-accent">
-            앱 개발 문의하기
-          </Link>
+          <ContactLink className="btn btn-accent">앱 개발 문의하기</ContactLink>
           <Link href="/samples" className="btn btn-line">
             홈페이지 샘플 보기
           </Link>

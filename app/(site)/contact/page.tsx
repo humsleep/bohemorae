@@ -4,13 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { PageTop, tint } from "@/components/World";
 import { getSample, samplePrice, samples } from "@/lib/samples";
+import { toKind } from "@/lib/inquiry";
 import { site } from "@/lib/site";
 import { worlds } from "@/lib/worlds";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "문의",
-  description: "견적 문의와 기타 문의를 남겨 주세요. 영업일 2일 안에 답변드립니다.",
+  description: "홈페이지 견적, 앱 개발, 기타 문의를 남겨 주세요. 영업일 2일 안에 답변드립니다.",
   alternates: { canonical: "/contact" },
 };
 
@@ -49,12 +50,14 @@ export default async function Contact(props: PageProps<"/contact">) {
             </a>
           )}
           <ContactForm
+            // 문의 페이지 안에서 다른 문의 버튼을 누르면 주소만 바뀐다. 고른 유형·샘플이 남지 않게 폼을 새로 연다
+            key={JSON.stringify([picked?.slug, plan0, business, kind])}
             samples={samples.map((s) => ({ slug: s.slug, label: `${s.type} (${s.name})` }))}
             plans={plans.map((p) => p.name)}
             picked={picked?.slug}
             plan={plan0}
             business={typeof business === "string" ? business.slice(0, 40) : undefined}
-            kind={kind === "문의" ? "문의" : undefined}
+            kind={toKind(kind)}
           />
         </div>
       </div>

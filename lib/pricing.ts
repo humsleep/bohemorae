@@ -44,6 +44,7 @@ const base = [
 
 export const plans = base.map((p) => {
   const yearly = p.monthly * 10; // 연 결제는 10개월치
+  const byMonth = Math.round((p.build + p.monthly * 36) * 10) / 10; // 소수 오차(383.40000000000003)를 없앤다
   return {
     name: p.name,
     target: p.target,
@@ -63,7 +64,7 @@ export const plans = base.map((p) => {
       ["초안 제공", p.draft],
     ] as [string, string][],
     threeYear: {
-      calc: `${won(p.build)} + ${won(yearly)} × 3`,
+      calc: `${won(p.build)} + ${won(yearly)} × 3 (연 결제). 월 결제면 ${won(byMonth)}`,
       total: won(p.build + yearly * 3),
       edits: p.edits.split(",")[0] + " 대행" + (p.cms === "없음" ? "" : " + 직접 관리"),
     },
@@ -125,6 +126,6 @@ export const faqs: [string, string][] = [
 export const steps = [
   { who: "고객님", title: "샘플 고르기", body: "마음에 드는 디자인을 고릅니다. 못 골라도 괜찮습니다", time: "5분" },
   { who: "고객님", title: "자료 보내기", body: "상호, 가격표, 영업시간, 사진 5~10장을 카톡이나 메일로", time: "편할 때" },
-  { who: "보헤모레", title: "초안 받아 보기", body: "만든 화면을 링크로 보내 드립니다. 고칠 곳만 말씀해 주세요", time: plans[0].specs[8][1] },
+  { who: "보헤모레", title: "초안 받아 보기", body: "만든 화면을 링크로 보내 드립니다. 고칠 곳만 말씀해 주세요", time: `영업일 ${base.map((p) => p.draft.replace(/\D/g, "")).join("·")}일 (${base.map((p) => p.name).join("·")})` },
   { who: "보헤모레", title: "오픈", body: "도메인에 연결하고 네이버·구글에 등록합니다. 이후 월 관리 시작", time: "확인 후 바로" },
 ];

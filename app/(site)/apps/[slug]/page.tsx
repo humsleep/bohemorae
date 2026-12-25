@@ -132,9 +132,10 @@ export default async function AppPage(props: PageProps<"/apps/[slug]">) {
       </div>
 
       <section className="wrap py-[clamp(72px,9vw,150px)]">
-        <h2 className="big">이 앱을 만든 사람이 홈페이지도 만듭니다</h2>
+        <h2 className="big">이런 앱을 맡기실 수 있습니다</h2>
+        <p className="mt-5 max-w-[36em] text-xl">기획, 디자인, 개발, 출시까지 이 앱을 만든 사람이 직접 합니다.</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ContactLink className="btn btn-accent">무료 견적 받기</ContactLink>
+          <ContactLink className="btn btn-accent">앱 개발 문의하기</ContactLink>
           <Link href="/samples" className="btn btn-line">
             홈페이지 샘플 보기
           </Link>

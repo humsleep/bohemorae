@@ -778,8 +778,8 @@ body:has(.site) {
     }
   }
 
-  /* 화면보다 긴 카드가 덮이면 아랫줄을 읽을 수 없다(가로로 든 휴대폰) */
-  @media (max-height: 560px) {
+  /* 화면보다 긴 카드가 덮이면 아랫줄과 버튼을 쓸 수 없다. 휴대폰에서는 덮지 않고 차례로 잇는다 */
+  @media (max-height: 560px), (max-width: 760px) {
     .stack > li {
       position: relative;
       min-height: 0;

@@ -2,7 +2,7 @@ import type { Sample } from "@/lib/samples";
 
 const sample: Sample = {
   slug: "company",
-  type: "소규모 회사",
+  type: "제조·기업",
   category: "회사",
   plan: 2,
   theme: "navy",

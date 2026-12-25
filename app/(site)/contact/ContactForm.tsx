@@ -1,23 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
-import { domainOptions } from "@/lib/inquiry";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { domainOptions, type Kind, toKind } from "@/lib/inquiry";
 import { site } from "@/lib/site";
 import { submitInquiry } from "./actions";
 
 // text-base: 16px 미만 입력칸은 iOS가 포커스할 때 화면을 확대한다
 const input =
-  "mt-2 block min-h-13 w-full rounded-xl border-2 border-[#767676] bg-paper px-4 py-3 text-[17px] font-medium hover:border-ink focus:border-ink";
+  "mt-2 block min-h-13 w-full scroll-mt-28 rounded-xl border-2 border-[#767676] bg-paper px-4 py-3 text-[17px] font-medium hover:border-ink focus:border-ink aria-invalid:border-red-700";
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="block font-bold">
       {label}
+      {hint ? <span className="mt-1 block font-medium text-muted">{hint}</span> : null}
       {children}
     </label>
   );
 }
+
+const kindLabels: [Kind, string][] = [
+  ["견적", "홈페이지 견적"],
+  ["앱", "앱 개발"],
+  ["문의", "기타 문의"],
+];
 
 export function ContactForm({
   samples,
@@ -32,12 +39,28 @@ export function ContactForm({
   picked?: string; // 샘플의 "이 디자인으로 시작"에서 왔을 때 그 샘플
   plan?: string; // 미리 골라 둘 플랜
   business?: string; // 홈 첫 화면에서 넣어 본 가게 이름
-  kind?: "문의"; // 앱 개발 페이지에서 오면 기타 문의가 골라진 채로 연다
+  kind?: Kind; // 앱 개발 페이지에서 오면 앱 개발이 골라진 채로 연다
 }) {
   const [state, action, pending] = useActionState(submitInquiry, { ok: false, message: "" });
   // 자바스크립트가 켜지기 전에 보내면 페이지가 새로 그려진다. 그때 서버가 돌려준 입력값으로 다시 채운다
   const f = state.fields ?? {};
-  const [kind, setKind] = useState((f.kind ?? kind0) === "문의" ? "문의" : "견적");
+  const [kind, setKind] = useState(picked || plan ? "견적" : toKind(f.kind ?? kind0));
+  // 서버가 짚어 준 칸으로 옮긴다: 작은 휴대폰에서는 고칠 칸이 화면 밖에 있다
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const el = state.field ? form.current?.elements.namedItem(state.field) : null;
+    if (el instanceof HTMLElement) el.focus();
+  }, [state]);
+  // 유형마다 다른 칸의 오류는 유형을 바꾸면 거둔다
+  const wrong = ["business", "message"].includes(state.field ?? "") && f.kind !== kind ? undefined : state.field;
+  const bad = (name: string) =>
+    wrong === name ? { "aria-invalid": true, "aria-describedby": "contact-error" } : {};
+  const error = (...names: string[]) =>
+    wrong && names.includes(wrong) ? (
+      <p id="contact-error" role="alert" className="mt-2 font-bold text-red-700">
+        {state.message}
+      </p>
+    ) : null;
 
   if (state.ok)
     return (
@@ -57,6 +80,7 @@ export function ContactForm({
 
   return (
     <form
+      ref={form}
       action={action}
       // action만 쓰면 오류로 돌아왔을 때 React가 입력한 내용을 지운다
       onSubmit={(e) => {
@@ -69,15 +93,12 @@ export function ContactForm({
       {picked || plan ? (
         <input type="hidden" name="kind" value="견적" />
       ) : (
-        <fieldset className="flex gap-2">
+        <fieldset className="flex flex-wrap gap-2">
           <legend className="mb-2 font-bold">문의 유형</legend>
-          {[
-            ["견적", "견적 문의"],
-            ["문의", "기타 문의"],
-          ].map(([value, label]) => (
+          {kindLabels.map(([value, label]) => (
             <label
               key={value}
-              className={`inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink px-6 font-bold has-focus-visible:outline-3 has-focus-visible:outline-ink has-focus-visible:outline-offset-3 ${
+              className={`inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink px-5 font-bold has-focus-visible:outline-3 has-focus-visible:outline-ink has-focus-visible:outline-offset-3 ${
                 kind === value ? "bg-ink text-paper" : ""
               }`}
             >
@@ -96,39 +117,42 @@ export function ContactForm({
       )}
 
       {kind === "견적" && (
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="상호·업종 *">
-            <input name="business" required maxLength={40} defaultValue={f.business ?? business} placeholder="예: 달목 커피, 카페" className={input} />
-          </Field>
-          {picked ? (
-            <input type="hidden" name="sample" value={picked} />
-          ) : (
-            <Field label="원하는 샘플">
-              <select name="sample" defaultValue={f.sample ?? ""} className={input}>
-                <option value="">아직 못 골랐어요</option>
-                {samples.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.label}
-                  </option>
+        <div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="상호·업종 *">
+              <input name="business" required maxLength={40} defaultValue={f.business ?? business} placeholder="예: 달목 커피, 카페" className={input} {...bad("business")} />
+            </Field>
+            {picked ? (
+              <input type="hidden" name="sample" value={picked} />
+            ) : (
+              <Field label="원하는 샘플">
+                <select name="sample" defaultValue={f.sample ?? ""} className={input}>
+                  <option value="">아직 못 골랐어요</option>
+                  {samples.map((s) => (
+                    <option key={s.slug} value={s.slug}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
+            <Field label="희망 플랜">
+              <select name="plan" defaultValue={f.plan ?? plan ?? ""} className={input}>
+                <option value="">상담 후 결정</option>
+                {plans.map((p) => (
+                  <option key={p}>{p}</option>
                 ))}
               </select>
             </Field>
-          )}
-          <Field label="희망 플랜">
-            <select name="plan" defaultValue={f.plan ?? plan ?? ""} className={input}>
-              <option value="">상담 후 결정</option>
-              {plans.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
-          </Field>
+          </div>
+          {error("business")}
         </div>
       )}
 
       <div>
         <div className="grid gap-5 sm:grid-cols-3">
           <Field label="이름 *">
-            <input name="name" defaultValue={f.name} required maxLength={40} autoComplete="name" className={input} />
+            <input name="name" defaultValue={f.name} required maxLength={40} autoComplete="name" className={input} {...bad("name")} />
           </Field>
           <Field label="연락처">
             <input
@@ -140,13 +164,15 @@ export function ContactForm({
               autoComplete="tel"
               placeholder="010-0000-0000"
               className={input}
+              {...bad("phone")}
             />
           </Field>
           <Field label="이메일">
-            <input name="email" defaultValue={f.email} type="email" maxLength={100} autoComplete="email" className={input} />
+            <input name="email" defaultValue={f.email} type="email" maxLength={100} autoComplete="email" className={input} {...bad("email")} />
           </Field>
         </div>
         <p className="mt-2 text-muted">연락처와 이메일 중 하나만 적어도 됩니다.</p>
+        {error("name", "phone", "email")}
       </div>
 
       {kind === "견적" && (
@@ -170,24 +196,43 @@ export function ContactForm({
         </details>
       )}
 
-      <Field label={kind === "견적" ? "남기실 말 (선택)" : "문의 내용 *"}>
-        <textarea name="message" defaultValue={f.message} rows={4} maxLength={2000} required={kind === "문의"} className={input} />
-      </Field>
+      <div>
+        <Field
+          label={kind === "견적" ? "남기실 말 (선택)" : kind === "앱" ? "어떤 앱인가요? *" : "문의 내용 *"}
+          hint={
+            kind === "앱"
+              ? "만들고 싶은 기능, 아이폰과 안드로이드 중 필요한 쪽, 생각하신 예산과 시기를 아는 만큼만 적어 주세요."
+              : undefined
+          }
+        >
+          <textarea name="message" defaultValue={f.message} rows={kind === "앱" ? 6 : 4} maxLength={2000} required={kind !== "견적"} className={input} {...bad("message")} />
+        </Field>
+        {error("message")}
+      </div>
 
       {/* 스팸 방지용 숨김 필드. 사람은 채우지 않는다 */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <label className="flex cursor-pointer items-start gap-3">
-        <input type="checkbox" name="agree" required className="mt-0.5 size-6 shrink-0 accent-ink" />
-        <span>
-          문의 답변을 위한 개인정보(이름, 연락처, 이메일) 수집·이용에 동의합니다.{" "}
+      <div>
+        <label className="flex cursor-pointer items-start gap-3">
+          <input type="checkbox" name="agree" required className="mt-0.5 size-6 shrink-0 accent-ink" {...bad("agree")} />
+          <span>
+            <b>개인정보 수집·이용에 동의합니다 *</b>
+          </span>
+        </label>
+        {error("agree")}
+        <p className="mt-2 text-sm text-muted">
+          문의 답변, 견적 안내, 계약 진행에 씁니다. 필수 항목은 문의 유형, 이름, 연락처 또는 이메일,{" "}
+          {kind === "견적" ? "상호·업종이고, 선택 항목은 원하는 샘플, 희망 플랜, 도메인 보유 여부, 희망 오픈일, 남기실 말입니다" : "문의 내용입니다"}.{" "}
+          <b className="text-ink">문의 처리 완료 후 1년 동안 보관합니다.</b> 동의하지 않으셔도 되지만, 그러면 문의를 접수할 수 없습니다.
+          {kind === "견적" ? " 선택 항목은 비워도 접수됩니다." : ""}{" "}
           <Link href="/privacy" className="underline">
             개인정보처리방침
           </Link>
-        </span>
-      </label>
+        </p>
+      </div>
 
-      {state.message && (
+      {state.message && !state.field && (
         <p role="alert" className="font-medium text-red-700">
           {state.message}
         </p>

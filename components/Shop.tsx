@@ -17,12 +17,17 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
 export function ContactLink({ className, plan, children }: { className: string; plan?: string; children: ReactNode }) {
   const { name, picked } = useShop();
+  const path = usePathname();
   // 업종 페이지에서는 그 업종이 먼저다. 요금 카드에서는 업종에 딸린 플랜이 고른 플랜을 덮지 않게 업종을 뺀다
-  const sample = usePathname().match(/^\/samples\/(\w+)$/)?.[1] ?? (plan ? "" : picked);
+  const sample = path.match(/^\/samples\/(\w+)$/)?.[1] ?? (plan ? "" : picked);
   const query = new URLSearchParams();
-  if (name.trim()) query.set("business", name.trim());
-  if (sample) query.set("sample", sample);
-  if (plan) query.set("plan", plan);
+  // 앱 페이지에서 누르면 앱 개발 문의다. 홈페이지 업종·플랜은 붙이지 않는다
+  if (path.startsWith("/apps")) query.set("kind", "앱");
+  else {
+    if (name.trim()) query.set("business", name.trim());
+    if (sample) query.set("sample", sample);
+    if (plan) query.set("plan", plan);
+  }
   return (
     <Link href={query.size ? `/contact?${query}` : "/contact"} className={className}>
       {children}

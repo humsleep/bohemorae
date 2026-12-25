@@ -69,15 +69,15 @@ export function SceneScroll({
         <div className="absolute inset-0 bg-paper/60" />
       </div>
 
-      <header className="sticky top-0 z-20 -mb-28 bg-paper/95 text-ink md:-mb-16">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4">
+      <header className="sticky top-0 z-20 -mb-15 bg-paper/95 text-ink md:-mb-16">
+        <div className="mx-auto flex min-h-15 max-w-5xl items-center justify-between gap-x-8 px-5 md:min-h-16">
           <a href="#scene-0" className="font-display text-xl font-bold">
             {name}
           </a>
-          <a href={`tel:${phone}`} className="text-sm font-semibold md:order-last">
+          <a href={`tel:${phone}`} className="flex min-h-11 items-center text-sm font-semibold md:order-last">
             {phone}
           </a>
-          <nav className="-mx-5 flex w-full gap-5 overflow-x-auto px-5 text-sm whitespace-nowrap md:mx-0 md:w-auto md:px-0">
+          <nav className="hidden gap-5 text-sm whitespace-nowrap md:flex">
             {labels.map((label, i) => (
               <a
                 key={label}

@@ -2,8 +2,12 @@
 
 export const domainOptions = ["있음", "없음", "모름"];
 
+export const kinds = ["견적", "앱", "문의"] as const;
+export type Kind = (typeof kinds)[number];
+export const toKind = (v: unknown): Kind => kinds.find((k) => k === v) ?? "견적";
+
 export type Inquiry = {
-  kind: "견적" | "문의";
+  kind: Kind;
   name: string;
   email: string;
   phone: string;
@@ -17,7 +21,17 @@ export type Inquiry = {
 
 type Result =
   | { ok: true; data: Inquiry }
-  | { ok: false; spam?: true; error: string };
+  | { ok: false; spam?: true; error: string; field?: string }; // field: 고칠 칸의 name
+
+// 자릿수가 모자란 번호로는 답을 드릴 수 없다. 국내 번호(휴대폰, 02, 지역·070·050, 1588류)와 나라 번호가 붙은 해외 번호만 받는다
+function validPhone(v: string) {
+  // 02)123-4567, 010.1234.5678, 긴 줄표도 번호만 맞으면 받는다
+  if (!/^[\d+()./\s\-‐-―]+$/.test(v)) return false;
+  const digits = v.replace(/\D/g, "");
+  if (v.startsWith("+") && !digits.startsWith("82")) return digits.length >= 8 && digits.length <= 15;
+  const local = digits.replace(/^(00)?820?/, "0"); // 국내 번호는 82로 시작하지 않는다
+  return /^(010\d{8}|01[16-9]\d{7,8}|02\d{7,8}|0[3-8]\d{8,10}|1[5-9]\d{6})$/.test(local);
+}
 
 // 한 줄 필드: 줄바꿈 제거(메일 제목에 들어가므로)
 const line = (v: string | null, max: number) =>
@@ -32,7 +46,7 @@ export function parseInquiry(
   // 숨김 필드가 채워져 있으면 봇
   if (get("website")) return { ok: false, spam: true, error: "" };
 
-  const kind = get("kind") === "문의" ? "문의" : "견적";
+  const kind = toKind(get("kind"));
   const data: Inquiry = {
     kind,
     name: line(get("name"), 40),
@@ -46,19 +60,18 @@ export function parseInquiry(
     openDate: line(get("openDate"), 20),
   };
 
-  if (!data.name) return { ok: false, error: "이름을 적어 주세요." };
+  if (!data.name) return { ok: false, error: "이름을 적어 주세요.", field: "name" };
   // 소상공인은 전화가 편하다: 연락처와 이메일 중 하나만 있으면 된다
-  if (!data.email && !data.phone) return { ok: false, error: "답변받을 연락처나 이메일 중 하나를 적어 주세요." };
+  if (!data.email && !data.phone) return { ok: false, error: "답변받을 연락처나 이메일 중 하나를 적어 주세요.", field: "phone" };
   // 쉼표·쌍점·세미콜론·꺾쇠·따옴표·괄호는 막는다: 자동 회신 수신자 칸에서 여러 주소나 표시 이름으로 해석될 수 있다
   if (data.email && !/^[^\s@,:;<>"()]+@[^\s@,:;<>"()]+\.[^\s@,:;<>"()]+$/.test(data.email))
-    return { ok: false, error: "이메일 주소를 확인해 주세요." };
-  // 숫자는 7개 이상: '-------'처럼 기호만 있는 값은 연락할 수 없다
-  if (data.phone && (!/^[0-9+\- ]{7,20}$/.test(data.phone) || data.phone.replace(/\D/g, "").length < 7))
-    return { ok: false, error: "연락처는 숫자와 하이픈으로 적어 주세요." };
-  if (kind === "견적" && !data.business) return { ok: false, error: "업종을 적어 주세요." };
-  if (kind === "문의" && !data.message) return { ok: false, error: "문의 내용을 적어 주세요." };
+    return { ok: false, error: "이메일 주소를 확인해 주세요.", field: "email" };
+  if (data.phone && !validPhone(data.phone))
+    return { ok: false, error: "연락처 번호가 맞는지 확인해 주세요. 예: 010-1234-5678", field: "phone" };
+  if (kind === "견적" && !data.business) return { ok: false, error: "업종을 적어 주세요.", field: "business" };
+  if (kind !== "견적" && !data.message) return { ok: false, error: "문의 내용을 적어 주세요.", field: "message" };
   if (get("agree") !== "on")
-    return { ok: false, error: "개인정보 수집·이용에 동의해 주세요." };
+    return { ok: false, error: "개인정보 수집·이용에 동의해 주세요.", field: "agree" };
 
   return { ok: true, data };
 }
@@ -78,9 +91,9 @@ export function keepFields(get: (key: string) => string | null): KeptFields {
   return out;
 }
 
-// Gmail 필터가 머리말([견적]·[문의])로 분류한다
+// Gmail 필터가 머리말([견적]·[앱]·[문의])로 분류한다
 export const subject = (d: Inquiry) =>
-  d.kind === "견적" ? `[견적] ${d.business} / ${d.name}` : `[문의] ${d.name}`;
+  d.kind === "견적" ? `[견적] ${d.business} / ${d.name}` : `[${d.kind}] ${d.name}`;
 
 export const body = (d: Inquiry, receipt: string) =>
   [

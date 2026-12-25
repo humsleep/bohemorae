@@ -7,8 +7,8 @@ import { plans } from "@/lib/pricing";
 import { samples } from "@/lib/samples";
 import { site } from "@/lib/site";
 
-// fields: 실패 때 폼에 다시 채울 입력값(숨김 필드·동의 제외)
-export type FormState = { ok: boolean; message: string; fields?: KeptFields };
+// fields: 실패 때 폼에 다시 채울 입력값(숨김 필드·동의 제외). field: 고칠 칸의 name
+export type FormState = { ok: boolean; message: string; fields?: KeptFields; field?: string };
 
 // shortcut: 전송 횟수 제한 없음(숨김 필드만), 스팸이 오면 Vercel 방화벽의 rate limit 규칙을 /contact에 건다
 export async function submitInquiry(_prev: FormState, form: FormData): Promise<FormState> {
@@ -20,7 +20,7 @@ export async function submitInquiry(_prev: FormState, form: FormData): Promise<F
 
   // 봇에게는 성공한 것처럼 보인다
   if (!parsed.ok && parsed.spam) return { ok: true, message: "접수되었습니다." };
-  if (!parsed.ok) return { ok: false, message: parsed.error, fields: keepFields(get) };
+  if (!parsed.ok) return { ok: false, message: parsed.error, fields: keepFields(get), field: parsed.field };
 
   const d = parsed.data;
   const day = new Date().toISOString().slice(0, 10).replaceAll("-", "");
