@@ -6,14 +6,14 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "소개",
-  description: "보헤모레는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.",
+  description: "Bohemorae(보헤모레)는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.",
 };
 
 export default function About() {
   const b = site.business;
   return (
     <>
-      <PageTop title="소개">보헤모레는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.</PageTop>
+      <PageTop title="소개">Bohemorae는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.</PageTop>
       <section className="wrap pt-[clamp(16px,3vw,48px)] pb-[clamp(72px,9vw,150px)]">
         <h2 className="big">
           14년 동안 개발했고,

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useShop } from "@/components/Shop";
 import { site } from "@/lib/site";
 
 // 샘플 페이지를 그 폭(width)의 실제 창(iframe)으로 열고 상자 폭에 맞게 줄인다.
@@ -73,7 +74,10 @@ function Phone({ children, caption, note }: { children: React.ReactNode; caption
 type SamplePick = { slug: string; type: string; name: string };
 
 export function DeviceTrio({ samples }: { samples: SamplePick[] }) {
-  const [slug, setSlug] = useState(samples[0].slug);
+  const { picked } = useShop();
+  const [chosen, setSlug] = useState("");
+  // 여기서 고르기 전에는 위 내비게이터에서 고른 업종을 보여 준다
+  const slug = chosen || picked || samples[0].slug;
   const sample = samples.find((s) => s.slug === slug) ?? samples[0];
   return (
     <>
@@ -91,7 +95,8 @@ export function DeviceTrio({ samples }: { samples: SamplePick[] }) {
         ))}
       </div>
 
-      <div className="mt-8 grid grid-cols-2 items-start gap-x-[clamp(16px,2.4vw,40px)] gap-y-10 lg:grid-cols-[minmax(0,3.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      {/* 넓은 화면에서는 포인터를 따라 세 기기가 함께 조금 기운다 */}
+      <div data-px className="tilt mt-8 grid grid-cols-2 items-start gap-x-[clamp(16px,2.4vw,40px)] gap-y-10 lg:grid-cols-[minmax(0,3.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <figure className="col-span-2 min-w-0 lg:col-span-1">
           <div className="rounded-t-2xl bg-ink p-2 pb-3 shadow-lg">
             <div className="overflow-hidden rounded-md">

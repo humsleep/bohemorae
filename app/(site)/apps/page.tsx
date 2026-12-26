@@ -7,7 +7,7 @@ import { apps } from "@/lib/apps";
 
 export const metadata: Metadata = {
   title: "앱 개발",
-  description: "보헤모레가 직접 만들어 앱스토어에 출시한 앱입니다. 앱 개발도 맡기실 수 있습니다.",
+  description: "Bohemorae(보헤모레)가 직접 만들어 앱스토어에 출시한 앱입니다. 앱 개발도 맡기실 수 있습니다.",
 };
 
 export default function Apps() {

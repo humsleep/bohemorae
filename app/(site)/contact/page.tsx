@@ -3,7 +3,7 @@ import { plans } from "@/lib/pricing";
 import Link from "next/link";
 import Image from "next/image";
 import { PageTop, tint } from "@/components/World";
-import { getSample, samplePrice, samples } from "@/lib/samples";
+import { getSample, samples } from "@/lib/samples";
 import { toKind } from "@/lib/inquiry";
 import { site } from "@/lib/site";
 import { worlds } from "@/lib/worlds";
@@ -16,11 +16,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Contact(props: PageProps<"/contact">) {
-  const { sample, plan, business, kind } = await props.searchParams;
+  const { sample, plan, kind } = await props.searchParams;
   // 샘플 페이지의 "이 디자인으로 시작"에서 넘어오면 그 샘플이 선택된 채로 열린다
   const picked = typeof sample === "string" ? getSample(sample) : undefined;
-  // 요금 카드의 "견적 받기"에서 오면 그 플랜이 골라진 채로 열린다
-  const plan0 = picked ? plans[picked.plan].name : plans.find((p) => p.name === plan)?.name;
+  // 요금 카드에서 고른 플랜이 먼저고, 없으면 샘플에 딸린 플랜이 골라진 채로 열린다
+  const chosen = plans.find((p) => p.name === plan) ?? (picked && plans[picked.plan]);
+  const plan0 = chosen?.name;
   return (
     <>
       <PageTop title="문의">
@@ -37,7 +38,7 @@ export default async function Contact(props: PageProps<"/contact">) {
               )}
               <div className="min-w-0 flex-1">
                 <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{picked.type} 디자인으로 시작합니다</h2>
-                <p className="mt-1">{samplePrice(picked)}. 상호와 내용은 내 가게 것으로 바꿉니다.</p>
+                <p className="mt-1">{plan0} 기준 구축 {chosen?.build} + 월 {chosen?.monthly}, 부가세 별도입니다. 상호와 내용은 내 가게 것으로 바꿉니다.</p>
                 <Link href={`/demo/${picked.slug}`} className="link inline-block py-2 font-bold focus-visible:outline-(--g)!">
                   샘플 다시 보기
                 </Link>
@@ -51,12 +52,11 @@ export default async function Contact(props: PageProps<"/contact">) {
           )}
           <ContactForm
             // 문의 페이지 안에서 다른 문의 버튼을 누르면 주소만 바뀐다. 고른 유형·샘플이 남지 않게 폼을 새로 연다
-            key={JSON.stringify([picked?.slug, plan0, business, kind])}
-            samples={samples.map((s) => ({ slug: s.slug, label: `${s.type} (${s.name})` }))}
+            key={JSON.stringify([picked?.slug, plan0, kind])}
+            samples={samples.map((s) => ({ slug: s.slug, label: `${s.type} (${s.name})`, type: worlds[s.slug].label }))}
             plans={plans.map((p) => p.name)}
             picked={picked?.slug}
             plan={plan0}
-            business={typeof business === "string" ? business.slice(0, 40) : undefined}
             kind={toKind(kind)}
           />
         </div>

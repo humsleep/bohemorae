@@ -29,8 +29,11 @@ export function TalkScene({ children }: { children: ReactNode }) {
   return (
     <>
       <section ref={ref} className="talk">
-        <div className="talk-pin wrap">
+        <div data-px className="talk-pin wrap">
           <div>
+            <p lang="en" className="label">
+              Monthly care
+            </p>
             <h2 className="big">카톡 한 통이면 고쳐 놓습니다</h2>
             <ol className="say">
               {talk.map((t, i) => (

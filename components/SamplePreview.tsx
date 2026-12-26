@@ -4,8 +4,8 @@ import { useCallback, useRef, useSyncExternalStore } from "react";
 import { SampleSite } from "@/components/SampleSite";
 import type { Sample } from "@/lib/samples";
 
-// 샘플 사이트를 상자 폭에 맞춰 줄여 보여 준다. 좁은 상자에서는 휴대폰 폭으로 그려야 글자가 읽힌다
-export function SamplePreview({ sample }: { sample: Sample }) {
+// 샘플 사이트를 상자 폭에 맞춰 줄여 보여 준다. 샘플의 배치는 상자가 아니라 창 폭(640px)을 보고 바뀌므로 그에 맞는 폭으로 그린다
+export function useFit() {
   const ref = useRef<HTMLDivElement>(null);
   const subscribe = useCallback((onChange: () => void) => {
     const ro = new ResizeObserver(onChange);
@@ -13,8 +13,13 @@ export function SamplePreview({ sample }: { sample: Sample }) {
     return () => ro.disconnect();
   }, []);
   const box = useSyncExternalStore(subscribe, () => ref.current?.clientWidth ?? 1000, () => 1000);
-  const width = box < 640 ? 390 : 1100;
-  const zoom = box / width;
+  const phone = useSyncExternalStore(subscribe, () => innerWidth < 640, () => false);
+  const width = phone ? 390 : 1100;
+  return { ref, width, zoom: box / width };
+}
+
+export function SamplePreview({ sample }: { sample: Sample }) {
+  const { ref, width, zoom } = useFit();
   return (
     <div
       ref={ref}

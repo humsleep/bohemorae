@@ -1,4 +1,4 @@
-# 보헤모레 새 디자인 "변신"
+# Bohemorae(보헤모레) 새 디자인 "변신"
 
 업종을 고르면 사이트 전체의 색, 글꼴, 사진 모양이 바뀐다. 가게 이름을 넣으면 그 이름이 화면을 가득 채운다.
 
@@ -13,13 +13,15 @@
 ## 공통 디자인
 - 업종 15개마다 배경색, 글자색, 제목 글꼴, 사진 모양 하나씩(`lib/worlds.ts` 한 곳). 글자 대비는 모두 4.5:1 이상.
 - 본문은 원티드 산스. 업종 글꼴은 큰 이름에만 쓴다. 모두 구글 폰트를 사이트에 담아 쓴다.
-- 움직임은 업종 전환, 이름 글자 등장, 카톡 장면, 요금 카드 겹침 네 가지만. "동작 줄이기" 설정이면 모두 멈춘다.
+- 이름: 화면에는 Bohemorae(정식 이름 Bohemorae Studio)로 쓴다. 영어는 로고, 메뉴(Samples·Pricing·Apps·About), 구역의 작은 라벨, 플랜 카드 제목(Light 라이트)에만 쓰고 질문·설명·버튼·가격은 한글이다. 보헤모레는 탭 제목, 검색 설명, 푸터 사업자 정보에 남긴다.
+- 움직임은 업종 전환, 간판 달기(적은 글자가 간판에 앉고 미리보기의 이름 자리로 날아간다), 카톡 장면, 그리고 포인터 반응 11가지다. "동작 줄이기" 설정이면 모두 멈춘다.
+- 포인터 반응은 마우스가 있는 기기에서만 켠다(`components/Pointer.tsx`가 `[data-px]` 요소에 포인터 위치를 적고 CSS가 쓴다): 로고 굵기와 옆 글자, 업종 낱말의 색 번짐과 카드, 간판 글자, 간판 날아가기, 문의 버튼 끌림, 세 기기 기울기, 카톡 장면의 빛과 말풍선 다시 보기, 앱 아이콘 확대, 질문 밑줄, 맺음 제목 돋보기, 푸터 업종 색 점. 휴대폰에서는 누르기, 타자, 자동으로 넘어가는 카드(멈춤 버튼 있음)가 대신한다.
 - 스크롤해야 글이 진해지는 효과와 종이 질감은 없앤다.
 
 ## 페이지
 | 페이지 | 바뀌는 모습 |
 |---|---|
-| 홈 | 이름이 가득 찬 첫 화면 → 카톡 한 통으로 고치는 장면 → 샘플 15개 → 요금 3장 → 앱 5개 → 자주 묻는 질문 3개 → "[가게 이름], 홈페이지 만들까요?" |
+| 홈 | 한 화면에 질문 하나(주소 `/?make=<업종>`, `&step=3`): 01 "어떤 일을 하세요?" 업종 낱말 15개와 그 업종을 비추는 카드 → 02 상호(건너뛸 수 있음) → 03 그 이름을 넣은 실제 샘플 미리보기, 맞는 플랜 한 줄, 문의 버튼, 선택 입력(동네·대표 메뉴). 가격 한 줄은 어느 단계에서도 보인다 → 세 플랜 요약(본 화면의 플랜에 표시) → 컴퓨터·휴대폰·홈 화면 앱 → 카톡 한 통으로 고치는 장면 → 앱 5개 → 자주 묻는 질문 3개 → "[가게 이름], 홈페이지 만들까요?" |
 | 샘플 | 카드마다 실제 샘플 화면을 보여 준다. 누르면 지금처럼 바로 샘플 사이트가 열리고, 아래 작은 링크로 업종 페이지에 간다. 업종 거르기와 "분위기 바꿔 보기"는 유지 |
 | 업종 페이지 `/samples/hair` 등 15개(새로 만듦) | 업종 색의 첫 화면 → 내 이름을 넣어 보는 실제 샘플 → 들어가는 내용 → 이 업종이 자주 부탁하는 수정 → 요금 → 업종 질문 → 문의 |
 | 요금 | 큰 숫자 3장을 나란히, 그 아래 절차, 수정 범위, 해지 조건, 3년 비교표를 읽기 쉬운 흰 바탕으로 |
@@ -29,13 +31,13 @@
 | 약관, 개인정보, 없는 페이지 | 흰 바탕에 글꼴과 머리말만 맞춘다 |
 
 ## 바꿀 파일
-- 새로: `lib/worlds.ts`(업종별 색·글꼴·모양), `lib/worlds.test.mjs`(빠진 업종과 글자 대비 검사), `content/industries.ts`(업종 페이지 글), `components/Hero.tsx`, `components/TalkScene.tsx`, `components/SampleRail.tsx`, `components/TryPreview.tsx`, `public/samples/<업종>/screen.webp` 15장
+- 새로: `lib/worlds.ts`(업종별 색·글꼴·모양), `lib/worlds.test.mjs`(빠진 업종과 글자 대비 검사), `content/industries.ts`(업종 페이지 글), `components/Navigator.tsx`(홈 첫 화면), `components/MySite.tsx`(답을 넣은 미리보기), `components/PlanFit.tsx`(세 플랜 요약), `components/Pointer.tsx`(포인터 위치), `lib/personalize.ts`(상호·조사 바꾸기), `components/TalkScene.tsx`, `components/SampleRail.tsx`, `components/TryPreview.tsx`, `public/samples/<업종>/screen.webp` 15장
 - 고침: `app/globals.css`, `app/fonts.ts`, `app/layout.tsx`, `app/(site)/` 아래 모든 페이지, `app/sitemap.ts`, `app/opengraph-image.tsx`, `app/not-found.tsx`, `components/`의 `Header`, `Footer`, `MobileCta`, `SampleGrid`, `ThemeSwitcher`, `ui`
 - 지움: `components/HeroTry.tsx`, `components/Showcase.tsx` (새 화면이 대신한다)
 - 손대지 않음: `app/demo`, `components/SampleSite.tsx`, `lib/inquiry.ts`, `lib/mail.ts`, `app/(site)/contact/actions.ts`, `lib/pricing.ts`
 
 ## 완료 기준
-1. 홈에서 이름을 넣고 업종을 고르면 큰 글자, 색, 사진이 바뀌고, 버튼을 누르면 문의 폼에 이름과 샘플이 채워져 있다.
+1. 홈에서 업종을 고르고 이름을 넣으면 그 이름이 들어간 샘플이 보이고, 버튼을 누르면 문의 폼에 이름과 샘플이 채워져 있다. 뒤로 가기는 질문 하나씩 돌아간다.
 2. 업종 페이지 15개가 열리고 제목, 설명, 첫 글이 서로 다르며 사이트맵에 들어 있다.
 3. 320, 390, 768, 1440px에서 어느 페이지도 옆으로 넘치지 않는다.
 4. 키보드만으로 업종 선택, 샘플 이동, 문의가 된다. 자동 전환은 멈출 수 있다.

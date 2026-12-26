@@ -104,7 +104,7 @@ export const body = (d: Inquiry, receipt: string) =>
     `연락처: ${d.phone || "-"}`,
     ...(d.kind === "견적"
       ? [
-          `업종: ${d.business}`,
+          `상호·업종: ${d.business}`,
           `원하는 샘플: ${d.sample || "-"}`,
           `희망 플랜: ${d.plan || "-"}`,
           `도메인 보유: ${d.domain || "-"}`,

@@ -3,13 +3,15 @@ import { site } from "@/lib/site";
 // 본문·제목 글꼴: 원티드 산스(SIL OFL 1.1, 상업적 사용 가능). 글자 범위별로 쪼개져 쓰인 묶음만 내려받는다
 import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 import "./globals.css";
+import { ShopProvider } from "@/components/Shop";
 import { fontVars } from "./fonts";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.nameKo} | 가게·회사 월 관리형 홈페이지`, template: `%s | ${site.nameKo}` },
-  description: site.description,
+  // 한글 이름으로 찾는 사람도 들어오게 탭 제목과 검색 설명에는 둘 다 적는다
+  title: { default: `${site.name} Studio ${site.nameKo} | 가게·회사 월 관리형 홈페이지`, template: `%s | ${site.name} ${site.nameKo}` },
+  description: `${site.description} ${site.nameKo}(${site.name} Studio).`,
 };
 
 // 헤더·푸터는 (site)/layout.tsx에 있다. 데모(/demo)는 고객 사이트처럼 보여야 해서 여기엔 두지 않는다.
@@ -17,7 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" data-theme="light" className={`h-full antialiased ${fontVars}`}>
       <body className="flex min-h-full flex-col">
-        <Providers>{children}</Providers>
+        <Providers>
+          {/* 샘플 데모를 보고 돌아와도 답한 것이 남게 맨 바깥에 둔다 */}
+          <ShopProvider>{children}</ShopProvider>
+        </Providers>
       </body>
     </html>
   );

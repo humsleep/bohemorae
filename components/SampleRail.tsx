@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type ReactNode, type RefObject, useRef } from "react";
+import { type RefObject } from "react";
 
 // 샘플의 실제 휴대폰 화면(public/samples/<slug>/screen.webp, 390px 폭으로 찍은 것). 누르면 샘플 사이트가 바로 열린다
 export function SampleShot({ slug, type, sizes, first }: { slug: string; type: string; sizes: string; first?: boolean }) {
@@ -39,24 +39,5 @@ export function RailArrows({ rail, noun }: { rail: RefObject<HTMLUListElement | 
         </button>
       ))}
     </div>
-  );
-}
-
-export function SampleRail({ items, children }: { items: { slug: string; type: string }[]; children: ReactNode }) {
-  const ref = useRef<HTMLUListElement>(null);
-  return (
-    <>
-      <div className="wrap flex items-end justify-between gap-6">
-        {children}
-        <RailArrows rail={ref} noun="샘플" />
-      </div>
-      <ul ref={ref} className="rail">
-        {items.map((s) => (
-          <li key={s.slug}>
-            <SampleShot {...s} sizes="(max-width: 760px) 62vw, 22vw" />
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }

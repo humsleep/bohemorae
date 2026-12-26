@@ -21,7 +21,7 @@ export default function Image() {
           color: "#eeebe3",
         }}
       >
-        <div style={{ fontSize: 44, fontWeight: 700 }}>{site.nameKo}</div>
+        <div style={{ fontSize: 44, fontWeight: 700 }}>{site.name}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.2 }}>가게·회사 홈페이지,</div>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.2 }}>구축 19만원부터</div>

@@ -6,11 +6,12 @@ export const withVat = (n: number) => `${Math.round(n * 11000).toLocaleString("k
 const base = [
   {
     name: "라이트",
+    en: "Light",
     target: "개인, 1인 매장",
     build: 19,
     custom: "29만원",
     monthly: 2.5,
-    scope: "1페이지(6섹션 이내)",
+    scope: "1페이지(8섹션 이내)",
     edits: "월 1회, 3건",
     due: "영업일 3일",
     cms: "없음",
@@ -18,6 +19,7 @@ const base = [
   },
   {
     name: "스탠다드",
+    en: "Standard",
     target: "매장, 소규모 회사",
     build: 49,
     custom: "69만원",
@@ -30,6 +32,7 @@ const base = [
   },
   {
     name: "프로",
+    en: "Pro",
     target: "회사, 콘텐츠가 많은 곳",
     build: 99,
     custom: "140만원부터",
@@ -46,7 +49,9 @@ export const plans = base.map((p) => {
   const yearly = p.monthly * 10; // 연 결제는 10개월치
   const byMonth = Math.round((p.build + p.monthly * 36) * 10) / 10; // 소수 오차(383.40000000000003)를 없앤다
   return {
-    name: p.name,
+    name: p.name, // 문의 값과 문장에는 한글 이름을 쓴다
+    en: p.en, // 카드 제목에만 함께 쓴다
+    scope: p.scope,
     target: p.target,
     build: won(p.build),
     monthly: won(p.monthly),
@@ -106,7 +111,7 @@ export const terms: [string, string][] = [
 // 경쟁사 이름은 쓰지 않고 유형으로만 표기 (기획서 5장)
 export const comparison = [
   { name: "빌더로 직접 제작", calc: "월 1.6만원 × 36", total: "약 58만원", edits: "본인이 직접" },
-  ...plans.map((p) => ({ name: `보헤모레 ${p.name}`, ...p.threeYear, ours: true })),
+  ...plans.map((p) => ({ name: `Bohemorae ${p.name}`, ...p.threeYear, ours: true })),
   { name: "초기비 0원 구독형 (월 9.9만원 기준)", calc: "9.9만원 × 36", total: "약 356만원", edits: "업체별 상이" },
   { name: "초기비 0원 구독형 (월 20만원 기준)", calc: "20만원 × 36", total: "720만원", edits: "월 1회" },
 ] as { name: string; calc: string; total: string; edits: string; ours?: boolean }[];
@@ -126,6 +131,6 @@ export const faqs: [string, string][] = [
 export const steps = [
   { who: "고객님", title: "샘플 고르기", body: "마음에 드는 디자인을 고릅니다. 못 골라도 괜찮습니다", time: "5분" },
   { who: "고객님", title: "자료 보내기", body: "상호, 가격표, 영업시간, 사진 5~10장을 카톡이나 메일로", time: "편할 때" },
-  { who: "보헤모레", title: "초안 받아 보기", body: "만든 화면을 링크로 보내 드립니다. 고칠 곳만 말씀해 주세요", time: `영업일 ${base.map((p) => p.draft.replace(/\D/g, "")).join("·")}일 (${base.map((p) => p.name).join("·")})` },
-  { who: "보헤모레", title: "오픈", body: "도메인에 연결하고 네이버·구글에 등록합니다. 이후 월 관리 시작", time: "확인 후 바로" },
+  { who: "Bohemorae", title: "초안 받아 보기", body: "만든 화면을 링크로 보내 드립니다. 고칠 곳만 말씀해 주세요", time: `영업일 ${base.map((p) => p.draft.replace(/\D/g, "")).join("·")}일 (${base.map((p) => p.name).join("·")})` },
+  { who: "Bohemorae", title: "오픈", body: "도메인에 연결하고 네이버·구글에 등록합니다. 이후 월 관리 시작", time: "확인 후 바로" },
 ];

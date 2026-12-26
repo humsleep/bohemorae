@@ -10,9 +10,14 @@ const onScroll = (change: () => void) => {
   return () => removeEventListener("scroll", change);
 };
 
-// 모바일 하단 문의 단추. 첫 화면의 입력칸을 가리지 않게 조금 내려온 뒤 나온다. 문의 페이지에서는 폼과 겹쳐서 숨긴다
+// 모바일 하단 문의 단추. 첫 화면의 입력칸을 가리지 않게 조금 내려온 뒤 나온다. 문의 페이지에서는 폼과 겹쳐서 숨긴다.
+// 홈에서는 내비게이터(.ask)를 지난 뒤에 나온다: 그 안에 문의 버튼이 따로 있다
 export function MobileCta() {
-  const past = useSyncExternalStore(onScroll, () => scrollY > innerHeight * 0.7, () => false);
+  const past = useSyncExternalStore(
+    onScroll,
+    () => scrollY > (document.querySelector<HTMLElement>(".ask")?.offsetHeight ?? innerHeight * 0.7),
+    () => false,
+  );
   const hidden = usePathname() === "/contact" || !past;
   if (hidden) return null;
   return (

@@ -2,6 +2,8 @@
 // 요금·수정 범위는 lib/pricing.ts를 따른다: 예약·주문·결제 기능은 별도 견적, 쓰던 서비스는 링크로 연결.
 export type Industry = {
   lead: string;
+  ask: string; // 홈 내비게이터가 이름을 묻는 말
+  menu?: [string, string]; // 대표 메뉴를 묻는 말과 칸 이름. 대표 메뉴(dishes)가 있는 샘플만
   needs: [string, string][]; // 홈페이지에 들어가는 것
   asks: string[]; // 수정 부탁 예시
   faq: [string, string][];
@@ -10,6 +12,8 @@ export type Industry = {
 export const industries: Record<string, Industry> = {
   cafe: {
     lead: "메뉴판, 영업시간, 오시는 길이 한 화면에 이어지는 카페 홈페이지입니다.",
+    ask: "카페 이름이 뭔가요?",
+    menu: ["대표 메뉴 하나만 알려 주세요", "메뉴"],
     needs: [
       ["메뉴와 가격", "커피, 디저트처럼 묶어서 보여 줍니다. 계절 메뉴도 따로 묶을 수 있습니다."],
       ["영업시간과 오시는 길", "쉬는 날과 주차 안내까지 한곳에 적습니다."],
@@ -23,6 +27,7 @@ export const industries: Record<string, Industry> = {
   },
   hair: {
     lead: "시술 가격표와 예약 전화가 먼저 보이는 미용실 홈페이지입니다.",
+    ask: "미용실 이름이 뭔가요?",
     needs: [
       ["시술 가격표", "커트, 펌, 염색을 나눠 적습니다. 기장 추가 요금도 함께 적을 수 있습니다."],
       ["예약 방법", "전화, 카카오톡, 쓰고 계신 예약 서비스 중 원하는 것을 버튼으로 둡니다."],
@@ -36,6 +41,8 @@ export const industries: Record<string, Industry> = {
   },
   restaurant: {
     lead: "메뉴와 가격, 예약 전화를 가장 먼저 보여 주는 식당 홈페이지입니다.",
+    ask: "식당 이름이 뭔가요?",
+    menu: ["대표 메뉴 하나만 알려 주세요", "메뉴"],
     needs: [
       ["메뉴판", "대표 메뉴를 사진과 함께 크게, 나머지는 가격표로 정리합니다."],
       ["예약 전화", "휴대폰에서 누르면 바로 전화가 걸립니다."],
@@ -49,6 +56,8 @@ export const industries: Record<string, Industry> = {
   },
   nail: {
     lead: "시술 가격표와 예약 안내를 한눈에 보여 주는 네일숍 홈페이지입니다.",
+    ask: "네일숍 이름이 뭔가요?",
+    menu: ["많이 받는 시술은 뭔가요?", "시술"],
     needs: [
       ["시술별 가격", "젤, 케어, 제거, 연장을 나눠 적어 묻는 전화를 줄입니다."],
       ["예약 안내", "예약금, 지각, 취소 규칙을 미리 알립니다."],
@@ -62,6 +71,7 @@ export const industries: Record<string, Industry> = {
   },
   pilates: {
     lead: "수업 종류와 수강료, 체험 수업 신청이 이어지는 필라테스 홈페이지입니다.",
+    ask: "센터 이름이 뭔가요?",
     needs: [
       ["수업 종류", "그룹, 개인, 기구 수업의 차이와 정원을 설명합니다."],
       ["수강료", "횟수권과 기간을 표로 정리합니다."],
@@ -75,6 +85,7 @@ export const industries: Record<string, Industry> = {
   },
   pension: {
     lead: "스크롤하면 풍경이 바뀌고 객실과 요금이 이어지는 펜션 홈페이지입니다.",
+    ask: "숙소 이름이 뭔가요?",
     needs: [
       ["객실과 요금", "기준 인원, 추가 인원, 주말과 성수기 요금을 나눠 적습니다."],
       ["이용 안내", "입실과 퇴실 시간, 바비큐, 반려동물 규칙을 미리 알립니다."],
@@ -88,6 +99,7 @@ export const industries: Record<string, Industry> = {
   },
   dental: {
     lead: "진료 과목과 진료 시간, 비급여 진료비를 차분하게 정리한 치과 홈페이지입니다.",
+    ask: "병원 이름이 뭔가요?",
     needs: [
       ["진료 과목", "어떤 진료를 보는지 환자가 쓰는 말로 적습니다."],
       ["비급여 진료비", "항목과 금액을 표로 정리합니다."],
@@ -101,6 +113,7 @@ export const industries: Record<string, Industry> = {
   },
   tax: {
     lead: "업무 분야와 수수료, 상담 신청을 앞에 둔 세무사 사무소 홈페이지입니다.",
+    ask: "사무소 이름이 뭔가요?",
     needs: [
       ["업무 분야", "기장, 신고, 상담을 사장님이 알아듣는 말로 설명합니다."],
       ["수수료 안내", "매출 규모별 기준을 표로 정리합니다."],
@@ -114,6 +127,7 @@ export const industries: Record<string, Industry> = {
   },
   academy: {
     lead: "수업 안내와 시간표, 상담 신청을 학부모가 바로 찾는 학원 홈페이지입니다.",
+    ask: "학원 이름이 뭔가요?",
     needs: [
       ["수업 안내", "학년과 과목, 한 반 인원을 나눠 적습니다."],
       ["시간표와 수강료", "요일별 시간표와 교습비를 표로 정리합니다."],
@@ -127,6 +141,7 @@ export const industries: Record<string, Industry> = {
   },
   interior: {
     lead: "시공 분야와 진행 순서, 평형별 예상 비용을 보여 주는 인테리어 홈페이지입니다.",
+    ask: "업체 이름이 뭔가요?",
     needs: [
       ["시공 사례", "보내 주신 현장 사진으로 사례 페이지를 만듭니다."],
       ["진행 순서", "상담부터 마무리까지 단계와 기간을 설명합니다."],
@@ -140,6 +155,7 @@ export const industries: Record<string, Industry> = {
   },
   creator: {
     lead: "채널 소개와 협업 안내, 문의를 링크 하나에 담은 인플루언서 홈페이지입니다.",
+    ask: "활동명이 뭔가요?",
     needs: [
       ["채널 소개", "유튜브, 인스타그램, 블로그를 한곳에 모읍니다."],
       ["협업 안내", "할 수 있는 협업과 단가, 진행 방법을 정리합니다."],
@@ -153,6 +169,7 @@ export const industries: Record<string, Industry> = {
   },
   coach: {
     lead: "강연과 코칭, 책을 내 이름 아래 모은 강연자 홈페이지입니다.",
+    ask: "성함이 어떻게 되세요?",
     needs: [
       ["하는 일", "강연, 코칭, 집필을 나눠 설명합니다."],
       ["프로그램", "시간, 인원, 진행 방식을 담당자가 보고서에 옮기기 쉽게 적습니다."],
@@ -166,6 +183,7 @@ export const industries: Record<string, Industry> = {
   },
   sidejob: {
     lead: "기수 모집과 커리큘럼, 수강료, 신청 문의가 한 번에 이어지는 강의 홈페이지입니다.",
+    ask: "강의 이름이 뭔가요?",
     needs: [
       ["커리큘럼", "주차별로 무엇을 배우는지 보여 줍니다."],
       ["수강 안내", "모집 기간, 수강료, 환불 규정을 함께 적습니다."],
@@ -179,6 +197,7 @@ export const industries: Record<string, Industry> = {
   },
   freelancer: {
     lead: "경력과 강의 주제, 출강 문의를 한 화면에 담은 프리랜서 홈페이지입니다.",
+    ask: "성함이 어떻게 되세요?",
     needs: [
       ["할 수 있는 일", "강의 주제나 작업 분야를 골라 보기 쉽게 적습니다."],
       ["경력", "맡았던 일과 기간을 짧게 정리합니다."],
@@ -192,6 +211,7 @@ export const industries: Record<string, Industry> = {
   },
   company: {
     lead: "제품과 회사 소개, 공지 사항을 담고 직접 글도 올리는 회사 홈페이지입니다.",
+    ask: "회사 이름이 뭔가요?",
     needs: [
       ["제품과 사업 분야", "거래처가 찾는 규격과 용도를 중심으로 정리합니다."],
       ["공지 사항", "관리자 화면에서 직접 쓰고 고칩니다."],

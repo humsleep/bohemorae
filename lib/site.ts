@@ -1,16 +1,16 @@
 export const site = {
-  name: "Bohemorae",
-  nameKo: "보헤모레", // 사업자등록증의 상호
+  name: "Bohemorae", // 화면에 보이는 이름. 정식 이름은 Bohemorae Studio
+  nameKo: "보헤모레", // 사업자등록증의 상호. 탭 제목·검색 설명·사업자 정보에만 쓴다
   url: "https://bohemorae.com",
   description:
     "가게·회사 홈페이지, 구축 19만원부터. 월 2.5만원에 대신 고쳐드립니다.",
   email: "bohemorae@gmail.com",
   kakaoChannelUrl: "https://open.kakao.com/o/s3SWY5Xi", // 카카오톡 오픈채팅. 비우면 카톡 버튼이 사라진다
   nav: [
-    { href: "/samples", label: "샘플", mobile: true },
-    { href: "/pricing", label: "요금", mobile: true },
-    { href: "/apps", label: "앱 개발", mobile: true },
-    { href: "/about", label: "소개", mobile: true },
+    { href: "/samples", label: "Samples", mobile: true },
+    { href: "/pricing", label: "Pricing", mobile: true },
+    { href: "/apps", label: "Apps", mobile: true },
+    { href: "/about", label: "About", mobile: false }, // 360px에 넷이 안 들어간다. 푸터에 있다
   ],
   business: {
     company: "보헤모레",

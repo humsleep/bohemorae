@@ -37,48 +37,23 @@ const Price = ({ build }: { build: string }) => (
   </p>
 );
 
-// 홈: 화면만 한 요금 카드가 차례로 쌓인다
-export function PlanStack() {
-  return (
-    <ul className="stack">
-      {plans.map((p, i) => (
-        <li key={p.name} className={`plan plan-${i}`}>
-          <div className="wrap">
-            <h2 className="mid">{p.name}</h2>
-            <p className="text-lg sm:text-right">{p.target}</p>
-            <Price build={p.build} />
-            <ul>
-              <li>월 {p.monthly}</li>
-              <li>{p.specs[0][1]}</li>
-              <li>수정 {p.specs[1][1]}</li>
-              <li className="mt-2 text-base font-medium tracking-normal">부가세 별도, 최소 이용 3개월</li>
-              <li className="mt-4 tracking-normal">
-                <ContactLink plan={p.name} className="btn btn-accent">
-                  {p.name} 견적 받기
-                </ContactLink>
-              </li>
-            </ul>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// 요금 카드 한 장. 요금 페이지와 업종 페이지에 쓴다
-export function PlanCard({ index }: { index: number }) {
+// 요금 카드 한 장. 요금 페이지와 업종 페이지에 쓴다. brief: 홈의 요약(앞의 세 줄만), note: 카드 위에 붙는 한 줄
+export function PlanCard({ index, brief, note }: { index: number; brief?: boolean; note?: string }) {
   const p = plans[index];
   return (
-    <article className={`plan plan-${index} flex flex-col rounded-3xl p-6 [--size:clamp(6rem,11vw,10.5rem)] sm:p-8`}>
-      <h3 className="text-2xl font-extrabold tracking-tight">{p.name}</h3>
+    <article className={`plan plan-${index} flex flex-col rounded-3xl p-6 sm:p-8 ${brief ? "[--size:clamp(5rem,8vw,8rem)]" : "[--size:clamp(6rem,11vw,10.5rem)]"}`}>
+      {note ? <p className="mb-3 font-bold">{note}</p> : null}
+      <h3 className="text-2xl font-extrabold tracking-tight">
+        <span lang="en">{p.en}</span> <span className="text-[0.6em] font-medium tracking-normal">{p.name}</span>
+      </h3>
       <p>{p.target}</p>
-      <div className="mt-10">
+      <div className={brief ? "mt-6" : "mt-10"}>
         <Price build={p.build} />
       </div>
       <p className="mt-5 text-2xl font-extrabold tracking-tight">월 {p.monthly}</p>
       <p className="mt-1 text-sm">{p.vat.replace(" · ", ", ")}</p>
       <dl className="mt-7 divide-y divide-current/30 border-t-2 border-current">
-        {p.specs.map(([k, v]) => (
+        {(brief ? p.specs.slice(0, 3) : p.specs).map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 py-2.5">
             <dt>{k}</dt>
             <dd className="text-right font-bold">{v}</dd>
@@ -112,7 +87,7 @@ export function Faq({ items }: { items: [string, string][] }) {
     <div className="faq divide-y-2 divide-current border-y-2 border-current">
       {items.map(([q, a]) => (
         <details key={q}>
-          <summary>{q}</summary>
+          <summary data-px>{q}</summary>
           <p className="max-w-[44em] pb-6">{a}</p>
         </details>
       ))}

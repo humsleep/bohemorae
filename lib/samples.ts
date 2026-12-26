@@ -1,22 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { plans } from "@/lib/pricing";
+import { sampleList } from "@/lib/sampleList";
 import type { ThemeName } from "@/lib/themes";
-import cafe from "@/content/samples/cafe";
-import hair from "@/content/samples/hair";
-import academy from "@/content/samples/academy";
-import company from "@/content/samples/company";
-import freelancer from "@/content/samples/freelancer";
-import restaurant from "@/content/samples/restaurant";
-import pilates from "@/content/samples/pilates";
-import interior from "@/content/samples/interior";
-import nail from "@/content/samples/nail";
-import tax from "@/content/samples/tax";
-import dental from "@/content/samples/dental";
-import pension from "@/content/samples/pension";
-import creator from "@/content/samples/creator";
-import coach from "@/content/samples/coach";
-import sidejob from "@/content/samples/sidejob";
 
 export type SampleSection =
   | { kind: "about"; title: string; body: string }
@@ -61,17 +47,12 @@ export type Sample = {
   photos?: { hero?: string; gallery: string[] }; // 아래에서 파일이 있는 것만 자동으로 채운다
 };
 
-// 샘플 추가: content/samples에 파일을 만들고 아래 배열에 한 줄 추가
-const list: Sample[] = [cafe, hair, restaurant, academy, coach, company, creator, freelancer,
-  sidejob, pilates, interior, nail, tax, dental, pension,
-];
-
 // 사진은 public/samples/<slug>/ 에 hero.jpg, 1.jpg, 2.jpg, 3.jpg 로 넣는다. 있는 파일만 화면에 나온다.
 // 프롬프트와 규격은 content/samples/PHOTOS.md
 const photo = (slug: string, name: string) =>
   existsSync(join(process.cwd(), "public/samples", slug, name)) ? `/samples/${slug}/${name}` : undefined;
 
-export const samples: Sample[] = list.map((s) => ({
+export const samples: Sample[] = sampleList.map((s) => ({
   ...s,
   photos: {
     hero: photo(s.slug, "hero.jpg"),

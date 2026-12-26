@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useShop } from "@/components/Shop";
 import { domainOptions, type Kind, toKind } from "@/lib/inquiry";
+import { wonText } from "@/lib/personalize";
 import { site } from "@/lib/site";
 import { submitInquiry } from "./actions";
 
@@ -31,19 +33,28 @@ export function ContactForm({
   plans,
   picked,
   plan,
-  business,
   kind: kind0,
 }: {
-  samples: { slug: string; label: string }[];
+  samples: { slug: string; label: string; type: string }[];
   plans: string[];
   picked?: string; // 샘플의 "이 디자인으로 시작"에서 왔을 때 그 샘플
   plan?: string; // 미리 골라 둘 플랜
-  business?: string; // 홈 첫 화면에서 넣어 본 가게 이름
   kind?: Kind; // 앱 개발 페이지에서 오면 앱 개발이 골라진 채로 연다
 }) {
   const [state, action, pending] = useActionState(submitInquiry, { ok: false, message: "" });
   // 자바스크립트가 켜지기 전에 보내면 페이지가 새로 그려진다. 그때 서버가 돌려준 입력값으로 다시 채운다
   const f = state.fields ?? {};
+  // 홈 내비게이터에서 답한 것은 다시 묻지 않는다. 상호를 안 정했어도 직접 고른 업종은 적어 둔다
+  const shop = useShop();
+  const slug = picked ?? shop.picked;
+  const type = (slug && shop.more.for === slug && shop.more.trade) || samples.find((s) => s.slug === slug)?.type;
+  const mine = shop.name.trim();
+  const business = mine ? [mine, type].filter(Boolean).join(", ") : type && shop.picked === slug ? `${type} (상호 미정)` : undefined;
+  const { town, item, price } = shop.more;
+  const told = [
+    town.trim() && `동네: ${town.trim()}`,
+    slug === shop.more.for && (item || price).trim() && `대표 품목: ${[item.trim(), wonText(price)].filter(Boolean).join(" ")}`,
+  ].filter(Boolean).join("\n");
   const [kind, setKind] = useState(picked || plan ? "견적" : toKind(f.kind ?? kind0));
   // 서버가 짚어 준 칸으로 옮긴다: 작은 휴대폰에서는 고칠 칸이 화면 밖에 있다
   const form = useRef<HTMLFormElement>(null);
@@ -126,7 +137,7 @@ export function ContactForm({
               <input type="hidden" name="sample" value={picked} />
             ) : (
               <Field label="원하는 샘플">
-                <select name="sample" defaultValue={f.sample ?? ""} className={input}>
+                <select name="sample" defaultValue={f.sample ?? shop.picked} className={input}>
                   <option value="">아직 못 골랐어요</option>
                   {samples.map((s) => (
                     <option key={s.slug} value={s.slug}>
@@ -205,7 +216,7 @@ export function ContactForm({
               : undefined
           }
         >
-          <textarea name="message" defaultValue={f.message} rows={kind === "앱" ? 6 : 4} maxLength={2000} required={kind !== "견적"} className={input} {...bad("message")} />
+          <textarea name="message" defaultValue={f.message ?? (kind === "견적" ? told : undefined)} rows={kind === "앱" ? 6 : 4} maxLength={2000} required={kind !== "견적"} className={input} {...bad("message")} />
         </Field>
         {error("message")}
       </div>
