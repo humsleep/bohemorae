@@ -23,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/samples/[slug]">): Pro
   const plan = plans[sample.plan];
   return {
     title: `${worlds[slug].label} 홈페이지 제작`,
-    description: `${industries[slug].lead} 구축 ${plan.build}, 월 ${plan.monthly}에 대신 고쳐 드립니다.`,
+    description: `${industries[slug].lead} 구축 ${plan.build}, 월 ${plan.monthly}에 대신 고쳐 드립니다. 부가세 별도.`,
     alternates: { canonical: `/samples/${slug}` },
   };
 }
@@ -52,10 +52,8 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           ) : null}
         </div>
         <h1 className="name" style={fill([world.label], world.em)}>
-          <span className="sr-only">{world.label} 홈페이지 제작</span>
-          <span aria-hidden className="face">
-            {world.label}
-          </span>
+          <span className="face">{world.label}</span>
+          <span className="sr-only"> 홈페이지 제작</span>
         </h1>
         </div>
         <div className="relative z-3 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-3 pb-[clamp(18px,3.2vh,34px)]">
@@ -72,7 +70,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
       </section>
 
       <div className="sheet pt-[clamp(28px,3.5vw,58px)]!">
-        <Section title="내 가게 이름으로 먼저 보세요" lead={`${sample.intro} 샘플 속 상호와 후기는 가상입니다.`} wide>
+        <Section title="내 가게 이름으로 먼저 보세요" lead={`${sample.intro} 샘플 속 상호, 인물, 경력, 숫자, 후기는 모두 가상입니다.`} wide>
           <TryPreview sample={sample} />
         </Section>
 

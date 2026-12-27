@@ -7,6 +7,8 @@ import { themes } from "@/lib/themes";
 
 const sizes = [180, 192, 512];
 
+// 목록에 없는 주소는 그리지 않고 404
+export const dynamicParams = false;
 export const generateStaticParams = () => samples.flatMap((s) => sizes.map((n) => ({ slug: s.slug, size: String(n) })));
 
 // 홈 화면 아이콘: 샘플의 브랜드색 바탕에 상호 첫 글자. 둥근 모서리는 기기가 깎으므로 꽉 채운다

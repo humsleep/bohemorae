@@ -18,7 +18,7 @@ const button = "inline-block rounded-md bg-brand px-6 py-3 font-semibold whitesp
 
 type Photos = NonNullable<Sample["photos"]>;
 
-// eager: 첫 화면 사진(가장 큰 그림)이라 미루지 않고 먼저 받는다
+// eager: 첫 화면 사진(가장 큰 그림)이라 미루지 않고 먼저 받는다. 홈 03의 큰 미리보기(preview "full")도 그렇다
 const Photo = ({ src, sizes, className = "", eager }: { src: string; sizes: string; className?: string; eager?: boolean }) => (
   <div data-photo className={`relative overflow-hidden ${className}`}>
     <Image src={src} alt="" fill sizes={sizes} className="object-cover" {...(eager && { loading: "eager", fetchPriority: "high" })} />
@@ -554,7 +554,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
           {photos.hero && (
             <>
               <div data-photo className="absolute inset-0 -z-10">
-                <Image src={photos.hero} alt="" fill sizes="100vw" className="object-cover" {...(!preview && { loading: "eager", fetchPriority: "high" })} />
+                <Image src={photos.hero} alt="" fill sizes="100vw" className="object-cover" {...(preview !== true && { loading: "eager", fetchPriority: "high" })} />
               </div>
               <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-black/60" />
             </>
@@ -576,7 +576,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             </div>
           </div>
           {photos.hero ? (
-            <Photo eager={!preview} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9] sm:max-h-[52svh] sm:w-full" />
+            <Photo eager={preview !== true} src={photos.hero} sizes="100vw" className="aspect-[16/9] sm:aspect-[21/9] sm:max-h-[52svh] sm:w-full" />
           ) : (
             <div className="border-b border-ink" />
           )}
@@ -589,7 +589,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             {cta}
           </div>
           {photos.hero ? (
-            <Photo eager={!preview} src={photos.hero} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] rounded-xl md:aspect-[5/6]" />
+            <Photo eager={preview !== true} src={photos.hero} sizes="(min-width: 768px) 560px, 100vw" className="aspect-[4/3] rounded-xl md:aspect-[5/6]" />
           ) : (
             <div className="flex aspect-[4/3] flex-col justify-end rounded-xl bg-brand p-8 text-brand-ink sm:p-12">
               <p className="font-display text-2xl leading-snug font-bold sm:text-3xl">{sample.tagline}</p>
@@ -608,7 +608,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             </div>
             {photos.hero && (
               <Photo
-                eager={!preview}
+                eager={preview !== true}
                 src={photos.hero}
                 sizes="(min-width: 768px) 480px, 100vw"
                 className="-mb-10 aspect-[4/3] rounded-xl shadow-photo"
@@ -663,7 +663,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             </div>
             {photos.hero ? (
               <Photo
-                eager={!preview}
+                eager={preview !== true}
                 src={photos.hero}
                 sizes="(min-width: 768px) 400px, 90vw"
                 className="mx-auto aspect-[3/4] w-4/5 rounded-t-full outline-2 outline-offset-8 outline-brand md:w-full"
@@ -687,7 +687,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
           </div>
           {photos.hero && (
             <div className={W}>
-              <Photo eager={!preview} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-xl sm:aspect-[5/2]" />
+              <Photo eager={preview !== true} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-xl sm:aspect-[5/2]" />
             </div>
           )}
         </section>
@@ -701,7 +701,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
           </div>
           {photos.hero && (
             <div className={`${W} pb-16`}>
-              <Photo eager={!preview} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-[2rem] sm:aspect-[2/1]" />
+              <Photo eager={preview !== true} src={photos.hero} sizes="(min-width: 1024px) 984px, 100vw" className="aspect-[16/9] rounded-[2rem] sm:aspect-[2/1]" />
             </div>
           )}
         </section>

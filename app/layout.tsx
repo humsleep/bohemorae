@@ -9,9 +9,10 @@ import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  // 한글 이름으로 찾는 사람도 들어오게 탭 제목과 검색 설명에는 둘 다 적는다
-  title: { default: `${site.name} Studio ${site.nameKo} | 가게·회사 월 관리형 홈페이지`, template: `%s | ${site.name} ${site.nameKo}` },
+  // 이름을 모르는 사람이 검색하는 말을 앞에 두고, 한글 이름으로 찾는 사람도 들어오게 이름은 둘 다 적는다
+  title: { default: `소상공인 홈페이지 제작, 월 관리형 | ${site.nameKo} ${site.name}`, template: `%s | ${site.name} ${site.nameKo}` },
   description: `${site.description} ${site.nameKo}(${site.name} Studio).`,
+  openGraph: { siteName: `${site.name} ${site.nameKo}`, locale: "ko_KR", type: "website" },
 };
 
 // 헤더·푸터는 (site)/layout.tsx에 있다. 데모(/demo)는 고객 사이트처럼 보여야 해서 여기엔 두지 않는다.

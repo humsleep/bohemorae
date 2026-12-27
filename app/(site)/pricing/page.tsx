@@ -6,6 +6,7 @@ import { comparison, editScope, extras, faqs, included, terms } from "@/lib/pric
 
 export const metadata: Metadata = {
   title: "요금",
+  alternates: { canonical: "/pricing" },
   description: "구축비, 월 요금, 수정 범위, 약정·해지 조건을 한 페이지에 전부 공개합니다.",
 };
 

@@ -25,7 +25,7 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.2 }}>가게·회사 홈페이지,</div>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.2 }}>구축 19만원부터</div>
-          <div style={{ fontSize: 44, marginTop: 28 }}>월 2.5만원에 대신 고쳐드립니다</div>
+          <div style={{ fontSize: 44, marginTop: 28 }}>월 2.5만원에 대신 고쳐드립니다 (부가세 별도)</div>
         </div>
       </div>
     ),

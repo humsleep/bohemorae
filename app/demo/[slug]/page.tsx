@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { SampleSite } from "@/components/SampleSite";
 import { getSample, samplePrice, samples } from "@/lib/samples";
 
+// 목록에 없는 주소는 그리지 않고 404
+export const dynamicParams = false;
 export const generateStaticParams = () => samples.map((s) => ({ slug: s.slug }));
 
 export async function generateMetadata(props: PageProps<"/demo/[slug]">): Promise<Metadata> {

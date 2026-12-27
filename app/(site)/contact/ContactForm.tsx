@@ -10,7 +10,7 @@ import { submitInquiry } from "./actions";
 
 // text-base: 16px 미만 입력칸은 iOS가 포커스할 때 화면을 확대한다
 const input =
-  "mt-2 block min-h-13 w-full scroll-mt-28 rounded-xl border-2 border-[#767676] bg-paper px-4 py-3 text-[17px] font-medium hover:border-ink focus:border-ink aria-invalid:border-red-700";
+  "mt-2 block min-h-13 w-full scroll-mt-28 rounded-xl border-2 border-[#767676] bg-paper px-4 py-3 text-[17px] font-medium placeholder:text-muted hover:border-ink focus:border-ink aria-invalid:border-red-700";
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (

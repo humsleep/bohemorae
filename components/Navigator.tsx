@@ -4,8 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { type CSSProperties, type MouseEvent, type ReactNode, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { type CSSProperties, Fragment, type MouseEvent, type ReactNode, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { Flight } from "@/components/MySite";
 import { ContactLink, useShop } from "@/components/Shop";
 import { fill, tint } from "@/components/World";
@@ -14,6 +13,7 @@ import { twoLines, worlds } from "@/lib/worlds";
 
 export type Choice = Pick<Sample, "slug" | "type" | "photos"> & {
   ask: string; // 이름을 묻는 말
+  group: string; // 01에서 묶이는 줄
   menu?: [string, string]; // 대표 메뉴를 묻는 말, 칸 이름
   town: boolean; // 주소가 나오는 샘플만 동네를 묻는다
   plan: { en: string; name: string; build: string; monthly: string; scope: string }; // 그 샘플의 플랜
@@ -36,6 +36,13 @@ function Make({ items, onChange }: { items: Choice[]; onChange: (slug: string, s
   return null;
 }
 
+// 01에서 업종을 세 줄로 묶는다(content/industries.ts의 group)
+const groups = [
+  ["shop", "매장"],
+  ["pro", "전문·회사"],
+  ["solo", "1인 사업"],
+];
+
 // 업종이 목록에 없을 때 고를 만한 화면
 const near = [
   ["cafe", "꽃집, 빵집, 소품 가게"],
@@ -48,8 +55,8 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const show = (c: { seen: string[] }, slug: string) => ({ shown: slug, seen: c.seen.includes(slug) ? c.seen : [...c.seen, slug] });
 
 // 홈 첫 화면: 한 화면에 질문 하나. 업종(01) → 상호(02) → 내 이름이 들어간 미리보기와 맞는 요금(03).
-// children은 질문 아래에 늘 붙는 가격 한 줄
-export function Navigator({ items, children }: { items: Choice[]; children: ReactNode }) {
+// price는 어느 질문에서도 보이는 가격, children은 그 아래 링크
+export function Navigator({ items, price, children }: { items: Choice[]; price: ReactNode; children: ReactNode }) {
   const { name, setName, picked, setPicked, more, setMore } = useShop();
   // 다른 페이지에 다녀오면 고른 업종(picked)은 남아 있다: 주소와 맞을 때만 그 단계에서 시작한다
   const [step, setStep] = useState(() => {
@@ -58,7 +65,6 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
     return q.get("make") !== picked ? 1 : q.get("step") === "3" ? 3 : 2;
   });
   const [trade, setTrade] = useState(more.trade);
-  const [all, setAll] = useState(false); // 휴대폰에서 나머지 업종을 펼쳤다
   const [auto, setAuto] = useState(true); // 01의 카드가 업종을 차례로 보여 준다
   // 01의 카드가 지금 비추는 업종(shown)과 지금까지 비춘 업종(seen). 사진은 비춘 업종 것만 받는다
   const [{ shown, seen }, setCard] = useState({ shown: items[0].slug, seen: [items[0].slug] });
@@ -105,8 +111,9 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
     if (!auto || picked) return;
     const id = setInterval(() => {
       const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-      // 아래로 내려가 안 보일 때는 사진을 더 받지 않는다
-      if (still() || saving || document.hidden || scrollY > innerHeight / 2) return;
+      // 카드가 화면에 안 보일 때는 넘기지 않는다(사진도 더 받지 않는다). 휴대폰에서는 카드가 업종 아래에 있다
+      const box = root.current?.querySelector(".ask-card")?.getBoundingClientRect();
+      if (still() || saving || document.hidden || !box || box.bottom < 80 || box.top > innerHeight - 80) return;
       setCard((c) => show(c, items[(items.findIndex((i) => i.slug === c.shown) + 1) % items.length].slug));
     }, 3200);
     return () => clearInterval(id);
@@ -213,54 +220,59 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
 
   if (!item)
     return (
-      <section ref={root} className="ask wrap" aria-label="업종 고르기">
+      <section ref={root} className="ask wrap" data-step="1" aria-label="업종 고르기">
         <Suspense>
           <Make items={items} onChange={sync} />
         </Suspense>
         <div className="ask-head">
           {index}
-          <h1 className="ask-title">어떤 일을 하세요?</h1>
+          <h1 className="ask-title ask-title-m">
+            작은 가게 홈페이지,
+            <br />
+            {/* 좁은 화면에서는 이 두 덩어리 사이에서만 줄이 바뀐다 */}
+            <span className="inline-block">저렴하게 만들고&nbsp;</span>
+            <span className="inline-block">매달 고쳐 드립니다</span>
+          </h1>
         </div>
         <div className="ask-body">
-          <ul className="words" data-all={all}>
-            {items.map((s) => {
-              const w = worlds[s.slug];
-              return (
-                <li key={s.slug}>
-                  <Link
-                    {...pick(s.slug)}
-                    data-pick={s.slug}
-                    data-px
-                    data-seen={shown === s.slug}
-                    className="word"
-                    style={{ "--wf": w.f, "--wg": w.g } as CSSProperties}
-                    // 낱말을 훑을 때 카드가 번쩍이지 않게 잠깐 머문 뒤에 비춘다
-                    onPointerEnter={(e) => {
-                      if (e.pointerType !== "mouse") return;
-                      clearTimeout(dwell.current);
-                      dwell.current = window.setTimeout(() => see(s.slug), 100);
-                    }}
-                    onPointerLeave={() => clearTimeout(dwell.current)}
-                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && see(s.slug)}
-                  >
-                    {w.label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="words-more">
-              <button
-                type="button"
-                className="word"
-                onClick={() => {
-                  flushSync(() => setAll(true));
-                  root.current?.querySelector<HTMLElement>(`[data-pick="${items[9].slug}"]`)?.focus();
-                }}
-              >
-                다른 업종 {items.length - 9}개
-              </button>
-            </li>
-          </ul>
+          <div className="ask-price">{price}</div>
+          <h2 className="ask-q">어떤 일을 하세요?</h2>
+          <div className="groups">
+            {groups.map(([key, text]) => (
+              <Fragment key={key}>
+                <p id={`group-${key}`}>{text}</p>
+                <ul className="words" aria-labelledby={`group-${key}`}>
+                  {items
+                    .filter((s) => s.group === key)
+                    .map((s) => {
+                      const w = worlds[s.slug];
+                      return (
+                        <li key={s.slug}>
+                          <Link
+                            {...pick(s.slug)}
+                            data-pick={s.slug}
+                            data-px
+                            data-seen={shown === s.slug}
+                            className="word"
+                            style={{ "--wf": w.f, "--wg": w.g } as CSSProperties}
+                            // 낱말을 훑을 때 카드가 번쩍이지 않게 잠깐 머문 뒤에 비춘다
+                            onPointerEnter={(e) => {
+                              if (e.pointerType !== "mouse") return;
+                              clearTimeout(dwell.current);
+                              dwell.current = window.setTimeout(() => see(s.slug), 100);
+                            }}
+                            onPointerLeave={() => clearTimeout(dwell.current)}
+                            onFocus={(e) => e.currentTarget.matches(":focus-visible") && see(s.slug)}
+                          >
+                            {w.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </Fragment>
+            ))}
+          </div>
           <details className="mt-3 max-w-2xl">
             <summary className="link inline-flex min-h-11 cursor-pointer items-center font-bold">내 업종이 없어요</summary>
             <label htmlFor="shop-trade" className="mt-2 block font-bold">
@@ -288,7 +300,7 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
 
   if (step === 2)
     return (
-      <section ref={root} className="ask wrap" aria-label="상호 적기">
+      <section ref={root} className="ask wrap" data-step="2" aria-label="상호 적기">
         <Suspense>
           <Make items={items} onChange={sync} />
         </Suspense>
@@ -320,7 +332,10 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
           <p className="mt-4 text-base">
             {name.trim() ? "" : "아직 이름이 없으면 건너뛰세요. "}적어 주신 내용은 문의를 보내기 전까지 전송되지 않습니다.
           </p>
-          <div className="ask-foot">{children}</div>
+          <div className="ask-foot">
+            <div className="ask-price">{price}</div>
+            {children}
+          </div>
         </form>
         {card}
       </section>
@@ -356,7 +371,9 @@ export function Navigator({ items, children }: { items: Choice[]; children: Reac
           <b>
             구축 {item.plan.build}, 월 {item.plan.monthly}
           </b>
-          <small>부가세 별도, {item.plan.scope}</small>
+          <small>
+            부가세 별도<span>, {item.plan.scope}</span>
+          </small>
         </p>
         <div className="ask-go-row">
           <ContactLink className="btn btn-accent">이대로 문의하기</ContactLink>

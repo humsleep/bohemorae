@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DeviceTrio } from "@/components/DeviceTrio";
@@ -14,24 +15,55 @@ import { site } from "@/lib/site";
 
 const light = plans[0];
 
+// ?make=cafe 같은 변형은 모두 이 주소 하나로 본다
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// 검색엔진에 알리는 운영자 정보. 화면(푸터)에 이미 적힌 것만 담는다
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${site.url}/#org`, name: `${site.name} Studio`, alternateName: site.nameKo, url: site.url, email: site.email },
+    { "@type": "WebSite", url: site.url, name: site.name, alternateName: site.nameKo, inLanguage: "ko", publisher: { "@id": `${site.url}/#org` } },
+  ],
+}).replace(/</g, "\\u003c"); // 나중에 값이 바뀌어도 </script>로 빠져나가지 못하게
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <Navigator
         items={samples.map((s) => ({
           slug: s.slug,
           type: s.type,
           photos: s.photos,
           ask: industries[s.slug].ask,
+          group: industries[s.slug].group,
           menu: industries[s.slug].menu,
           town: s.sections.some((x) => x.kind === "info"),
           plan: plans[s.plan],
         }))}
+        // 가격은 어느 질문에서도 보인다
+        price={
+          <dl className="price">
+            <div>
+              <dt>구축</dt>
+              <dd>
+                <b>{light.build}</b>부터
+              </dd>
+            </div>
+            <div>
+              <dt>월 관리</dt>
+              <dd>
+                <b>{light.monthly}</b>부터
+              </dd>
+            </div>
+            <div>
+              <dt className="sr-only">세금</dt>
+              <dd>부가세 별도</dd>
+            </div>
+          </dl>
+        }
       >
-        {/* 가격은 어느 질문에서도 보인다 */}
-        <p>
-          만들기 <b>{light.build}</b>부터, 월 관리 <b>{light.monthly}</b>부터. 부가세 별도입니다.
-        </p>
         <p className="flex flex-wrap gap-x-5">
           <Link href="/samples" className="link inline-flex min-h-11 items-center font-bold">
             샘플 {samples.length}개 보기

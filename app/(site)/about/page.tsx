@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "소개",
+  alternates: { canonical: "/about" },
   description: "Bohemorae(보헤모레)는 앱과 웹을 직접 만드는 1인 개발 스튜디오입니다.",
 };
 
@@ -21,8 +22,8 @@ export default function About() {
           지금은 직접 만들고 직접 답합니다
         </h2>
         <p className="mt-8 max-w-[34em] text-[clamp(17px,1.6vw,24px)]">
-          대기업에서 14년 동안 개발했습니다. 공공·해운·유통·제약 분야의 시스템을 만들었고, 지금은 앱스토어에 출시한 앱과 고객
-          홈페이지를 직접 만들고 직접 응대합니다.
+          대기업에서 14년 동안 개발했습니다. 공공·해운·유통·제약 분야의 시스템을 만들었고, 지금은 앱스토어에 출시한 앱을 직접
+          만들었고, 홈페이지도 직접 만들고 직접 응대합니다.
         </p>
         <Link href="/apps" className="btn mt-9">
           만든 앱 보기
