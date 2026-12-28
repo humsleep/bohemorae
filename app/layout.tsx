@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   title: { default: `소상공인 홈페이지 제작, 월 관리형 | ${site.nameKo} ${site.name}`, template: `%s | ${site.name} ${site.nameKo}` },
   description: `${site.description} ${site.nameKo}(${site.name} Studio).`,
   openGraph: { siteName: `${site.name} ${site.nameKo}`, locale: "ko_KR", type: "website" },
+  // 네이버 서치어드바이저·구글 서치콘솔의 소유 확인 값. 환경변수가 없으면 태그를 만들지 않는다
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.NAVER_SITE_VERIFICATION ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION } : undefined,
+  },
 };
 
 // 헤더·푸터는 (site)/layout.tsx에 있다. 데모(/demo)는 고객 사이트처럼 보여야 해서 여기엔 두지 않는다.

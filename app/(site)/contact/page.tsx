@@ -38,7 +38,7 @@ export default async function Contact(props: PageProps<"/contact">) {
               )}
               <div className="min-w-0 flex-1">
                 <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{picked.type} 디자인으로 시작합니다</h2>
-                <p className="mt-1">{plan0} 기준 구축 {chosen?.build} + 월 {chosen?.monthly}, 부가세 별도입니다. 상호와 내용은 내 가게 것으로 바꿉니다.</p>
+                <p className="mt-1">{chosen?.quote ? `${plan0}는 필요한 기능을 듣고 견적을 드립니다.` : `${plan0} 기준 구축 ${chosen?.build} + 월 ${chosen?.monthly}, 부가세 별도입니다.`} 상호와 내용은 내 가게 것으로 바꿉니다.</p>
                 <Link href={`/demo/${picked.slug}`} className="link inline-block py-2 font-bold focus-visible:outline-(--g)!">
                   샘플 다시 보기
                 </Link>

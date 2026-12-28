@@ -29,11 +29,18 @@ export function KV({ rows }: { rows: [string, string][] }) {
   );
 }
 
-const Price = ({ build }: { build: string }) => (
+// 견적 플랜은 큰 숫자 대신 글자로 적는다
+const Price = ({ build, quote }: { build: string; quote: boolean }) => (
   <p className="plan-price">
     <b>구축비</b>
-    {build.replace("만원", "")}
-    <span>만원</span>
+    {quote ? (
+      <span className="ml-0!">{build}</span>
+    ) : (
+      <>
+        {build.replace("만원", "")}
+        <span>만원</span>
+      </>
+    )}
   </p>
 );
 
@@ -48,10 +55,16 @@ export function PlanCard({ index, brief, note }: { index: number; brief?: boolea
       </h3>
       <p>{p.target}</p>
       <div className={brief ? "mt-6" : "mt-10"}>
-        <Price build={p.build} />
+        <Price build={p.build} quote={p.quote} />
       </div>
-      <p className="mt-5 text-2xl font-extrabold tracking-tight">월 {p.monthly}</p>
-      <p className="mt-1 text-sm">{p.vat.replace(" · ", ", ")}</p>
+      {p.quote ? (
+        <p className="mt-5">필요한 기능과 분량을 듣고 구축비와 월 요금을 알려 드립니다.</p>
+      ) : (
+        <>
+          <p className="mt-5 text-2xl font-extrabold tracking-tight">월 {p.monthly}</p>
+          <p className="mt-1 text-sm">{p.vat.replace(" · ", ", ")}</p>
+        </>
+      )}
       <dl className="mt-7 divide-y divide-current/30 border-t-2 border-current">
         {(brief ? p.specs.slice(0, 3) : p.specs).map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 py-2.5">

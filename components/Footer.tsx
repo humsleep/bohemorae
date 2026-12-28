@@ -8,7 +8,7 @@ const chroma = (hex: string) => {
   return Math.max(...c) - Math.min(...c);
 };
 
-const menu = [...site.nav.map((n) => [n.label, n.href]), ["Contact", "/contact"]];
+const menu = [...site.nav.map((n) => [n.label, n.href]), ["문의", "/contact"]];
 const legal = [["이용약관·환불 규정", "/terms"], ["개인정보처리방침", "/privacy"]];
 const item = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline";
 
@@ -24,11 +24,11 @@ export function Footer() {
           </a>
         </div>
         <nav aria-label="메뉴">
-          <p lang="en" className="font-extrabold">Menu</p>
+          <p className="font-extrabold">메뉴</p>
           <ul className="mt-2 grid grid-cols-3 md:block">
             {menu.map(([label, href]) => (
               <li key={href}>
-                <Link href={href} lang="en" className={item}>
+                <Link href={href} className={item}>
                   {label}
                 </Link>
               </li>
@@ -36,7 +36,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="업종별 홈페이지">
-          <p lang="en" className="font-extrabold">Industries</p>
+          <p className="font-extrabold">업종</p>
           <ul className="mt-2 grid grid-cols-3">
             {Object.entries(worlds).map(([slug, w]) => (
               <li key={slug}>
@@ -52,7 +52,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="약관">
-          <p lang="en" className="font-extrabold">Legal</p>
+          <p className="font-extrabold">약관</p>
           <ul className="mt-2 grid grid-cols-3 md:block">
             {legal.map(([label, href]) => (
               <li key={href} className="col-span-3">

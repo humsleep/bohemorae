@@ -504,7 +504,7 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
   const phone = sample.links ? (
     <SocialLinks links={sample.links.slice(0, 3)} className="gap-1" />
   ) : (
-    <a href={`tel:${sample.phone}`} className={`text-sm font-semibold whitespace-nowrap ${cover ? "" : "text-brand"}`}>
+    <a href={`tel:${sample.phone}`} className={`inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap ${cover ? "" : "text-brand"}`}>
       {sample.phone}
     </a>
   );

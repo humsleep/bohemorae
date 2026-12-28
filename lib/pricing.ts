@@ -37,15 +37,19 @@ const base = [
     build: 99,
     custom: "140만원부터",
     monthly: 7.9,
-    scope: "10페이지 이내 + 게시판·관리자",
+    scope: "10페이지 이내, 게시판·관리자는 맞춤 개발",
     edits: "월 4회, 회당 5건",
     due: "영업일 1일",
-    cms: "관리자 화면에서 글 직접 등록",
+    cms: "맞춤 개발",
     draft: "영업일 10일",
+    quote: true, // 게시판·관리자·회원 기능은 건마다 새로 만든다: 금액을 미리 적지 않는다
   },
 ];
 
-export const plans = base.map((p) => {
+const ASK = "상담 후 견적";
+
+export const plans = base.map((p: (typeof base)[number] & { quote?: boolean }) => {
+  const quote = !!p.quote;
   const yearly = p.monthly * 10; // 연 결제는 10개월치
   const byMonth = Math.round((p.build + p.monthly * 36) * 10) / 10; // 소수 오차(383.40000000000003)를 없앤다
   return {
@@ -53,18 +57,21 @@ export const plans = base.map((p) => {
     en: p.en, // 카드 제목에만 함께 쓴다
     scope: p.scope,
     target: p.target,
-    build: won(p.build),
-    monthly: won(p.monthly),
+    quote,
+    build: quote ? ASK : won(p.build),
+    monthly: quote ? ASK : won(p.monthly),
+    // 한 줄 가격. 견적 플랜은 "구축 상담 후 견적, 월 상담 후 견적"이 되지 않게 여기서 만든다
+    price: quote ? ASK : `구축 ${won(p.build)}, 월 ${won(p.monthly)}`,
     vat: `부가세 포함 구축 ${withVat(p.build)} · 월 ${withVat(p.monthly)}`,
     // 앞의 3개는 홈 요약 카드에도 쓴다
     specs: [
       ["구성", p.scope],
       ["수정 요청", p.edits],
       ["처리 기한", p.due],
-      ["구축비(샘플 그대로)", won(p.build)],
-      ["구축비(맞춤 디자인)", p.custom],
-      ["월 요금", won(p.monthly)],
-      ["연 요금(10개월치)", won(yearly)],
+      ["구축비(샘플 그대로)", quote ? ASK : won(p.build)],
+      ["구축비(맞춤 디자인)", quote ? ASK : p.custom],
+      ["월 요금", quote ? ASK : won(p.monthly)],
+      ["연 요금(10개월치)", quote ? ASK : won(yearly)],
       ["콘텐츠 직접 관리", p.cms],
       ["초안 제공", p.draft],
     ] as [string, string][],
@@ -94,15 +101,15 @@ export const extras: [string, string][] = [
   ["수정 초과분", "건당 1만원"],
   ["섹션 추가", "개당 3만원"],
   ["페이지 추가", "페이지당 10만원"],
-  ["회원 기능", "구축 +50만~100만원, 월 +3만원"],
+  ["회원 기능·게시판·관리자 화면", "맞춤 개발, 상담 후 견적"],
   ["타 호스팅 이전 대행(해지 시, 선택)", "5만원"],
 ];
 
 export const terms: [string, string][] = [
   ["최소 이용 기간", "3개월. 이후에는 언제든 해지할 수 있습니다"],
-  ["연 결제 중도 해지", "사용한 달을 월 요금으로 계산하고 남은 금액을 환불합니다"],
+  ["연 결제 중도 해지", "사용한 달을 월 요금으로 계산하고 남은 금액을 환불합니다. 10개월 이상 쓴 뒤에는 환불할 금액이 없습니다"],
   ["구축비 결제", "착수 시 50%, 오픈 시 50%"],
-  ["구축비 환불", "초안 전달 전에는 전액, 초안 전달 후에는 착수금 제외"],
+  ["구축비 환불", "초안 전달 전에는 전액 돌려드립니다. 초안 전달 후에는 이미 내신 착수금(구축비의 50%)을 돌려드리지 않습니다"],
   ["도메인", "고객 명의로 가비아에서 구매합니다. 비용은 고객 부담입니다"],
   ["해지 시", "소스와 콘텐츠 파일을 무료로 전달합니다. 도메인은 그대로 고객 소유입니다"],
   ["결제 수단", "계좌이체, 세금계산서 발행"],
@@ -111,9 +118,10 @@ export const terms: [string, string][] = [
 // 경쟁사 이름은 쓰지 않고 유형으로만 표기 (기획서 5장)
 export const comparison = [
   { name: "빌더로 직접 제작", calc: "월 1.6만원 × 36", total: "약 58만원", edits: "본인이 직접" },
-  ...plans.map((p) => ({ name: `Bohemorae ${p.name}`, ...p.threeYear, ours: true })),
+  // 금액이 정해진 플랜만 견준다. 우리보다 싼 구독형도 빼지 않는다
+  ...plans.filter((p) => !p.quote).map((p) => ({ name: `Bohemorae ${p.name}`, ...p.threeYear, ours: true })),
+  { name: "초기비 0원 구독형 (월 5만원 기준)", calc: "5만원 × 36", total: "180만원", edits: "업체별 상이" },
   { name: "초기비 0원 구독형 (월 9.9만원 기준)", calc: "9.9만원 × 36", total: "약 356만원", edits: "업체별 상이" },
-  { name: "초기비 0원 구독형 (월 20만원 기준)", calc: "20만원 × 36", total: "720만원", edits: "월 1회" },
 ] as { name: string; calc: string; total: string; edits: string; ours?: boolean }[];
 
 export const faqs: [string, string][] = [
@@ -121,7 +129,7 @@ export const faqs: [string, string][] = [
   ["해지하면 홈페이지는 어떻게 되나요?", "소스와 콘텐츠 파일을 무료로 넘겨드립니다. 다른 호스팅으로 옮기는 작업을 맡기시면 5만원에 대행합니다."],
   ["수정 1건은 어디까지인가요?", "문구 한 덩어리, 이미지 한 장, 링크나 연락처 한 곳이 1건입니다."],
   ["사진과 문구는 누가 준비하나요?", "고객님이 준비해 주세요. 문구 작성이나 사진 촬영이 필요하면 별도 견적으로 진행합니다."],
-  ["샘플과 다르게 만들 수 있나요?", "네. 맞춤 디자인 구축비(라이트 29만원, 스탠다드 69만원, 프로 140만원부터)로 진행합니다."],
+  ["샘플과 다르게 만들 수 있나요?", "네. 맞춤 디자인 구축비(라이트 29만원, 스탠다드 69만원, 프로는 상담 후 견적)로 진행합니다."],
   ["네이버 검색에 나오나요?", "네이버와 구글에 검색 등록을 해드립니다. 다만 검색 순위는 약속하지 않습니다."],
   ["세금계산서 발행되나요?", "네, 발행됩니다."],
   ["나중에 플랜을 바꿀 수 있나요?", "네, 바꿀 수 있습니다. 구성이 달라지는 만큼의 구축비 차액은 견적으로 안내드립니다."],

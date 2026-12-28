@@ -23,7 +23,9 @@ export async function generateMetadata(props: PageProps<"/samples/[slug]">): Pro
   const plan = plans[sample.plan];
   return {
     title: `${worlds[slug].label} 홈페이지 제작`,
-    description: `${industries[slug].lead} 구축 ${plan.build}, 월 ${plan.monthly}에 대신 고쳐 드립니다. 부가세 별도.`,
+    description: plan.quote
+      ? `${industries[slug].lead} 필요한 기능을 듣고 상담 후 견적을 드립니다.`
+      : `${industries[slug].lead} 구축 ${plan.build}, 월 ${plan.monthly}에 대신 고쳐 드립니다. 부가세 별도.`,
     alternates: { canonical: `/samples/${slug}` },
   };
 }
@@ -39,11 +41,24 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
     <>
       <section className="hero wrap">
         <p className="hero-title">
-          만드는 데 {plan.build},
-          <br />
-          고치는 데는 월 {plan.monthly}
+          {plan.quote ? (
+            <>
+              기능을 듣고,
+              <br />
+              {plan.price}
+            </>
+          ) : (
+            <>
+              만드는 데 {plan.build},
+              <br />
+              고치는 데는 월 {plan.monthly}
+            </>
+          )}
         </p>
-        <p className="hero-lead">{text.lead} 부가세 별도입니다.</p>
+        <p className="hero-lead">
+          {text.lead}
+          {plan.quote ? "" : " 부가세 별도입니다."}
+        </p>
         {/* 업종 색과 글꼴은 이 카드 안에서만. 페이지 틀은 브랜드 색 */}
         <div className="hero-card" style={tint(world)}>
         <div className="shape" style={{ clipPath: world.shape }}>
@@ -74,7 +89,7 @@ export default async function IndustryPage(props: PageProps<"/samples/[slug]">) 
           <TryPreview sample={sample} />
         </Section>
 
-        <Section title="이런 내용이 들어갑니다" lead={`${plan.specs[0][1]} 기준입니다. 순서와 내용은 가게에 맞게 바꿉니다.`}>
+        <Section title="이런 내용이 들어갑니다" lead={`구성은 ${plan.specs[0][1]}입니다. 순서와 내용은 가게에 맞게 바꿉니다.`}>
           <dl className="divide-y divide-line border-y-2 border-ink">
             {text.needs.map(([title, body]) => (
               <div key={title} className="py-6">

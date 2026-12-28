@@ -12,7 +12,6 @@ export function Header() {
           <Link
             key={item.href}
             href={item.href}
-            lang="en"
             // 모바일에서는 문의와 관계가 먼 메뉴를 숨긴다(푸터에 있다)
             className={`min-h-11 items-center px-2 text-[15px] underline-offset-[6px] hover:underline sm:px-4 sm:text-base ${item.mobile ? "flex" : "hidden sm:flex"}`}
           >

@@ -63,6 +63,11 @@ body {
   font-feature-settings: "tnum";
 }
 
+/* Astryx 테마 틀이 본문을 14px로 내린다. 샘플(고객에게 팔 화면)은 16px로 되돌린다 */
+[data-sample] {
+  font-size: 1rem;
+}
+
 /* 샘플의 큰 제목만 자간을 좁힌다. 작은 글자는 0. 브랜드 사이트의 제목은 app/site.css */
 [data-sample] h1 {
   letter-spacing: var(--tracking-display, -0.03em);

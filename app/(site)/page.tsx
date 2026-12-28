@@ -40,7 +40,8 @@ export default function Home() {
           group: industries[s.slug].group,
           menu: industries[s.slug].menu,
           town: s.sections.some((x) => x.kind === "info"),
-          plan: plans[s.plan],
+          // 화면에 쓰는 값만 넘긴다. 통째로 넘기면 견적 플랜의 계산용 금액이 페이지 소스에 실린다
+          plan: (({ en, name, price, scope, quote }) => ({ en, name, price, scope, quote }))(plans[s.plan]),
         }))}
         // 가격은 어느 질문에서도 보인다
         price={

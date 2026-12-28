@@ -63,4 +63,4 @@ export const samples: Sample[] = sampleList.map((s) => ({
 export const getSample = (slug: string) => samples.find((s) => s.slug === slug);
 
 export const samplePrice = (s: Sample) =>
-  `구축 ${plans[s.plan].build} + 월 ${plans[s.plan].monthly}`;
+  plans[s.plan].quote ? plans[s.plan].price : `구축 ${plans[s.plan].build} + 월 ${plans[s.plan].monthly}`;

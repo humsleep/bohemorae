@@ -16,7 +16,7 @@ export type Choice = Pick<Sample, "slug" | "type" | "photos"> & {
   group: string; // 01에서 묶이는 줄
   menu?: [string, string]; // 대표 메뉴를 묻는 말, 칸 이름
   town: boolean; // 주소가 나오는 샘플만 동네를 묻는다
-  plan: { en: string; name: string; build: string; monthly: string; scope: string }; // 그 샘플의 플랜
+  plan: { en: string; name: string; price: string; scope: string; quote: boolean }; // 그 샘플의 플랜
 };
 
 // 업종을 고른 사람만 받는다(샘플 글과 그리는 코드)
@@ -368,11 +368,10 @@ export function Navigator({ items, price, children }: { items: Choice[]; price: 
           <span>
             <span lang="en">{item.plan.en}</span> {item.plan.name}
           </span>
-          <b>
-            구축 {item.plan.build}, 월 {item.plan.monthly}
-          </b>
+          <b>{item.plan.price}</b>
           <small>
-            부가세 별도<span>, {item.plan.scope}</span>
+            {item.plan.quote ? "기능을 듣고 금액을 알려 드립니다" : "부가세 별도"}
+            <span>, {item.plan.scope}</span>
           </small>
         </p>
         <div className="ask-go-row">

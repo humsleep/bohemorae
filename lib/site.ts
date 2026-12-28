@@ -7,10 +7,10 @@ export const site = {
   email: "bohemorae@gmail.com",
   kakaoChannelUrl: "https://open.kakao.com/o/s3SWY5Xi", // 카카오톡 오픈채팅. 비우면 카톡 버튼이 사라진다
   nav: [
-    { href: "/samples", label: "Samples", mobile: true },
-    { href: "/pricing", label: "Pricing", mobile: true },
-    { href: "/apps", label: "Apps", mobile: true },
-    { href: "/about", label: "About", mobile: false }, // 360px에 넷이 안 들어간다. 푸터에 있다
+    { href: "/samples", label: "샘플", mobile: true },
+    { href: "/pricing", label: "요금", mobile: true },
+    { href: "/apps", label: "앱 개발", mobile: true },
+    { href: "/about", label: "소개", mobile: false }, // 360px에 넷이 안 들어간다. 푸터에 있다
   ],
   business: {
     company: "보헤모레",
