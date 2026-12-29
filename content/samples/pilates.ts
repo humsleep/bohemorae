@@ -11,6 +11,11 @@ const sample: Sample = {
   "intro": "수업 종류와 수강료, 체험 수업 신청을 앞세운 필라테스·PT용 1페이지 디자인입니다. 밝은 색과 둥근 화면으로 가벼운 인상을 줍니다.",
   "phone": "031-000-0000",
   "cta": "수강료 보기",
+  // 가상 가게라 각 서비스 첫 화면으로만 연결한다
+  booking: [
+    { kind: "booking", label: "네이버 예약", handle: "시간 고르기", href: "https://booking.naver.com/" },
+    { kind: "instagram", label: "인스타그램", handle: "수업 사진 보기", href: "https://www.instagram.com/" },
+  ],
   "sections": [
     {
       "kind": "about",
@@ -128,7 +133,7 @@ const sample: Sample = {
     {
       "kind": "contact",
       "title": "체험 수업 신청",
-      "body": "체험 수업은 전화로 신청받습니다. 원하는 요일과 시간을 알려주세요.",
+      "body": "체험 수업은 네이버 예약이나 전화로 신청받습니다. 전화 주시면 맞는 시간을 함께 찾아드립니다.",
       "cta": "신청 전화",
       "figure": "reformer"
     }

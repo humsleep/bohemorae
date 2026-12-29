@@ -12,6 +12,11 @@ const sample: Sample = {
     "시술 가격표와 예약 전화를 앞세운 미용실용 1페이지 디자인입니다. 회벽색 바탕과 가는 명조 제목으로 차분한 인상을 줍니다.",
   phone: "031-000-0000",
   cta: "가격 보기",
+  // 가상 가게라 각 서비스 첫 화면으로만 연결한다
+  booking: [
+    { kind: "booking", label: "네이버 예약", handle: "시간 고르기", href: "https://booking.naver.com/" },
+    { kind: "instagram", label: "인스타그램", handle: "시술 사진 보기", href: "https://www.instagram.com/" },
+  ],
   sections: [
     {
       kind: "about",
@@ -67,7 +72,7 @@ const sample: Sample = {
     {
       kind: "contact",
       title: "예약",
-      body: "예약은 전화로 받습니다. 당일 예약은 오전에 연락 주시면 가능한 시간을 알려드립니다.",
+      body: "예약은 네이버 예약이나 전화로 받습니다. 당일 예약은 오전에 연락 주시면 가능한 시간을 알려드립니다.",
       cta: "예약 전화",
       figure: "shears",
     },

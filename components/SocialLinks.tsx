@@ -1,8 +1,6 @@
-import type { Sample } from "@/lib/samples";
+import type { SampleLink as Link } from "@/lib/samples";
 
-type Link = NonNullable<Sample["links"]>[number];
-
-// 개인 사이트용 연락 아이콘. 아이콘 라이브러리를 들이지 않으려고 선 아이콘 다섯 개만 직접 그린다(24 그리드, 1.75 선)
+// 개인 사이트의 연락 아이콘과 매장의 예약·SNS 버튼. 아이콘 라이브러리를 들이지 않으려고 선 아이콘 여섯 개만 직접 그린다(24 그리드, 1.75 선)
 const icons: Record<Link["kind"], React.ReactNode> = {
   email: (
     <>
@@ -24,6 +22,12 @@ const icons: Record<Link["kind"], React.ReactNode> = {
     </>
   ),
   kakao: <path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6L6.5 20l3.6-2.2c.6.1 1.2.2 1.9.2 5 0 9-3.1 9-7s-4-7-9-7z" />,
+  booking: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
   blog: (
     <>
       <path d="M4 20h4L19 9l-4-4L4 16z" />

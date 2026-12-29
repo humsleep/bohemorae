@@ -28,6 +28,8 @@ export type SampleSection =
 export const categories = ["매장", "교육", "회사", "전문직", "개인"] as const;
 export type Category = (typeof categories)[number];
 
+export type SampleLink = { kind: "email" | "instagram" | "youtube" | "kakao" | "blog" | "booking"; label: string; handle: string; href: string };
+
 // 콘텐츠 파일 하나 = 사이트 하나. 고객 사이트도 같은 형식으로 만든다.
 export type Sample = {
   slug: string;
@@ -42,7 +44,9 @@ export type Sample = {
   cta: string;
   stats?: [string, string][]; // 첫 화면 아래 숫자 띠
   // 개인 사이트의 연락 아이콘(components/SocialLinks.tsx). 있으면 머리말·첫 화면·문의 칸에 나온다
-  links?: { kind: "email" | "instagram" | "youtube" | "kakao" | "blog"; label: string; handle: string; href: string }[];
+  links?: SampleLink[];
+  // 매장의 예약·SNS 버튼. 전화 버튼을 대신하지 않고 문의 칸의 전화 버튼 아래에 나온다
+  booking?: SampleLink[];
   sections: SampleSection[];
   photos?: { hero?: string; gallery: string[] }; // 아래에서 파일이 있는 것만 자동으로 채운다
 };

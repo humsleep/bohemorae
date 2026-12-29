@@ -12,6 +12,11 @@ const sample: Sample = {
     "스크롤을 내리면 배경 사진이 장면마다 바뀌는 한 페이지 숙소 사이트입니다. 객실마다 사진·인원·시설·요금을 한눈에 보여주고, 앞으로 4주 예약 현황을 달력으로 보여줍니다.",
   phone: "010-0000-0000",
   cta: "객실 보기",
+  // 가상 가게라 각 서비스 첫 화면으로만 연결한다
+  booking: [
+    { kind: "booking", label: "네이버 예약", handle: "날짜 고르기", href: "https://booking.naver.com/" },
+    { kind: "instagram", label: "인스타그램", handle: "숙소 사진 보기", href: "https://www.instagram.com/" },
+  ],
   sections: [
     {
       kind: "about",
@@ -87,7 +92,7 @@ const sample: Sample = {
       kind: "contact",
       figure: "cabins",
       title: "예약 문의",
-      body: "원하는 날짜와 인원을 알려주시면 예약 가능 여부를 알려드립니다.",
+      body: "네이버 예약에서 날짜를 고르거나, 전화로 날짜와 인원을 알려주세요.",
       cta: "예약 전화",
     },
   ],

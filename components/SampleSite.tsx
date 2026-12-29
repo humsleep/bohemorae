@@ -432,6 +432,7 @@ function Block({ section: s, sample, look, photos }: { section: SampleSection; s
               {s.cta} {sample.phone}
             </a>
           )}
+          {sample.booking && <SocialLinks links={sample.booking} labeled className="mt-4" />}
         </div>
       );
   }
