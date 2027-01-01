@@ -48,6 +48,8 @@ export type Sample = {
   // 매장의 예약·SNS 버튼. 전화 버튼을 대신하지 않고 문의 칸의 전화 버튼 아래에 나온다
   booking?: SampleLink[];
   sections: SampleSection[];
+  // 여러 페이지 사이트: 페이지마다 보여 줄 섹션 종류. 첫 페이지의 slug는 ""(첫 화면이 나온다). 없으면 한 페이지
+  pages?: { slug: string; label: string; lead?: string; kinds: SampleSection["kind"][] }[];
   photos?: { hero?: string; gallery: string[] }; // 아래에서 파일이 있는 것만 자동으로 채운다
 };
 

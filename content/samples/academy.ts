@@ -9,7 +9,7 @@ const sample: Sample = {
   name: "틔움 수학 교습소",
   tagline: "한 반 6명, 초등·중등 수학",
   intro:
-    "과목, 시간표, 상담 신청을 앞세운 학원·교습소용 디자인입니다. 칠판 같은 짙은 초록과 밝은 연두, 둥근 버튼으로 친근한 인상을 줍니다.",
+    "소개, 수업, 선생님, 수강료, 오시는 길을 나눈 학원·교습소용 5페이지 디자인입니다. 칠판 같은 짙은 초록과 밝은 연두, 둥근 버튼으로 친근한 인상을 줍니다.",
   phone: "031-000-0000",
   cta: "수업 보기",
   stats: [
@@ -17,6 +17,13 @@ const sample: Sample = {
     ["주 3회", "정규 수업"],
     ["10분", "매 수업 확인 문제"],
     ["월 1회", "학습 상황 문자"],
+  ],
+  pages: [
+    { slug: "", label: "홈", kinds: ["about", "reviews", "contact"] },
+    { slug: "classes", label: "수업", lead: "학년과 목표에 따라 네 가지 수업이 있습니다.", kinds: ["cards", "classes", "contact"] },
+    { slug: "teachers", label: "선생님", lead: "수업하는 사람이 상담도 직접 합니다.", kinds: ["people", "contact"] },
+    { slug: "fees", label: "수강료", lead: "한 달 수강료와 등록 순서입니다.", kinds: ["prices", "steps", "contact"] },
+    { slug: "visit", label: "오시는 길", lead: "오시기 전에 전화로 시간을 잡아 주세요.", kinds: ["info", "contact"] },
   ],
   sections: [
     {
@@ -54,16 +61,31 @@ const sample: Sample = {
     },
     {
       kind: "prices",
-      title: "수강료",
+      title: "반별 수강료",
       groups: [
         {
           name: "월 수강료",
           items: [
             ["초등", "220,000원"],
             ["중등", "280,000원"],
+          ],
+        },
+        {
+          name: "그 밖의 비용",
+          items: [
+            ["진단 평가와 상담", "무료"],
             ["교재비", "별도"],
           ],
         },
+      ],
+    },
+    {
+      kind: "steps",
+      title: "등록 순서",
+      items: [
+        { name: "전화 상담", desc: "학년과 지금 배우는 단원을 여쭙고 날짜를 잡습니다.", time: "10분" },
+        { name: "진단 평가", desc: "단원별 문제를 풀어 어디부터 시작할지 정합니다.", time: "30분" },
+        { name: "반 배정", desc: "평가 결과를 설명하고 자리가 있는 반을 안내합니다.", time: "당일" },
       ],
     },
     {

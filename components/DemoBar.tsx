@@ -8,8 +8,8 @@ export function DemoBar({ slug, text }: { slug: string; text: string }) {
         ← <span className="hidden sm:inline">샘플&nbsp;</span>목록
       </Link>
       {/* 휴대폰에서는 한 줄로 줄인다. 두세 줄이면 작은 화면의 샘플을 크게 가린다 */}
-      <span className="sm:hidden">가상의 샘플</span>
-      <span className="hidden sm:inline">{text}</span>
+      <span className="md:hidden">가상의 샘플</span>
+      <span className="hidden md:inline">{text}</span>
       <Link href={`/contact?sample=${slug}`} className="flex min-h-11 items-center font-semibold underline">
         이 디자인으로 시작
       </Link>

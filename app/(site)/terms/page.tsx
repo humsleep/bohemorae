@@ -12,7 +12,7 @@ export default function Terms() {
   return (
     <div className="wrap max-w-3xl! py-10">
       <h1 className="face text-[clamp(2rem,5vw,4rem)] leading-tight text-balance">이용약관·환불 규정</h1>
-      <p className="mt-3 text-muted">시행일 2026년 11월 23일</p>
+      <p className="mt-3 text-muted">시행일 2027년 1월 1일</p>
 
       <h2 className={h2}>1. 서비스</h2>
       <p className="text-muted">
@@ -36,8 +36,8 @@ export default function Terms() {
       <h2 className={h2}>5. 회사의 책임</h2>
       <p className="text-muted">
         회사는 제작상 오류, 화면 깨짐, 접속 장애를 횟수와 무관하게 무상으로 고칩니다. 검색 순위나
-        매출은 보장하지 않습니다. 호스팅 사업자의 장애 등 회사가 통제할 수 없는 사유로 생긴 손해는
-        책임지지 않습니다.
+        매출은 보장하지 않습니다. 호스팅 사업자의 장애처럼 회사가 통제할 수 없고 회사의 고의나
+        과실도 없는 사유로 생긴 손해는 책임지지 않습니다.
       </p>
 
       <h2 className={h2}>6. 문의</h2>

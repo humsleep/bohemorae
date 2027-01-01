@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import type { Sample, SampleSection } from "@/lib/samples";
 import { HairlineFigure } from "@/components/HairlineFigure";
 import { SceneScroll } from "@/components/SceneScroll";
@@ -479,15 +480,20 @@ const navLabel = (s: SampleSection) =>
 // 콘텐츠 파일 하나를 받아 사이트 한 채를 그린다. 샘플 데모와 고객 사이트가 함께 쓴다.
 // 화면 구성은 테마의 look이 정한다. 사진이 없으면 사진 자리만 빠진다.
 // preview: 다른 페이지 안에 미리보기로 넣을 때. 그 페이지의 h1과 겹치지 않게 제목 태그를 바꾼다. "full"이면 끝까지 그린다.
+// page: 여러 페이지 샘플(sample.pages)에서 그릴 페이지. 미리보기는 모든 섹션을 한 페이지로 잇는다
 // data-mark: 홈 내비게이터가 답한 자리(name, town, item)를 찾아 보여 준다(components/MySite.tsx)
-export function SampleSite({ sample, preview }: { sample: Sample; preview?: boolean | "full" }) {
+export function SampleSite({ sample, preview, page = "" }: { sample: Sample; preview?: boolean | "full"; page?: string }) {
   const Title = preview ? "p" : "h1";
   const photos = sample.photos ?? { gallery: [] };
   const base = themes[sample.theme].look;
   if (base.hero === "scene" && !preview) return <Scene sample={sample} look={base} photos={photos} />;
   // 미리보기 틀 안에서는 스크롤 장면 대신 첫 화면만 보여 준다
   const look: Look = base.hero === "scene" ? { ...base, hero: "cover" } : base;
-  const cover = look.hero === "cover";
+  const current = preview ? undefined : sample.pages?.find((p) => p.slug === page);
+  const inner = current?.slug ? current : undefined; // 첫 화면 대신 제목 띠를 두는 하위 페이지
+  const sections = current ? sample.sections.filter((s) => current.kinds.includes(s.kind)) : sample.sections;
+  const stats = inner ? undefined : sample.stats;
+  const cover = look.hero === "cover" && !inner;
   // 사진을 가격표·카드 안에서 이미 쓴 구성은 갤러리에서 뺀다
   const usedInCards = look.cards === "photo" && sample.sections.some((s) => s.kind === "cards");
   const usedInPrices = look.prices === "photo" && sample.sections.some((s) => s.kind === "prices");
@@ -495,11 +501,22 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
   const gallery = usedInCards || picked ? [] : usedInPrices ? photos.gallery.slice(1) : photos.gallery;
   const noGallery = { ...photos, gallery: [] };
   const target = ctaTarget(sample);
+  // 페이지를 옮길 때만 Link. 같은 화면 안의 # 이동은 홈 미리보기의 주소 상태를 건드리지 않게 a로 둔다
+  const A = current ? Link : "a";
+  const pageHref = (slug: string) => `/demo/${sample.slug}${slug && `/${slug}`}`;
+  const menu = sample.pages
+    ? sample.pages.map((p) => ({
+        label: p.label,
+        href: preview ? `#sec-${sample.sections.findIndex((s) => s.kind === p.kinds[0])}` : pageHref(p.slug),
+        here: p === current,
+      }))
+    : sample.sections.slice(0, -1).map((s, i) => ({ label: navLabel(s), href: `#sec-${i}`, here: false }));
+  const ctaPage = current && sample.pages?.find((p) => p.kinds.includes(sample.sections[target].kind));
   const onBrand = cover || look.hero === "board";
   const cta = (
-    <a href={`#sec-${target}`} className={`${button} mt-8 ${cover ? "!bg-white !text-black" : onBrand ? "!bg-brand-ink !text-brand" : ""}`}>
+    <A href={ctaPage ? pageHref(ctaPage.slug) : `#sec-${target}`} className={`${button} mt-8 ${cover ? "!bg-white !text-black" : onBrand ? "!bg-brand-ink !text-brand" : ""}`}>
       {sample.cta}
-    </a>
+    </A>
   );
   const tagline = <p className={`mt-4 text-lg sm:text-xl ${onBrand ? "opacity-90" : "text-muted"}`}>{sample.tagline}</p>;
   const phone = sample.links ? (
@@ -521,10 +538,10 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
           <div className={`${W} flex items-center justify-between gap-6 py-4`}>
             {name}
             <nav className="hidden gap-4 text-sm font-medium whitespace-nowrap md:flex lg:gap-6">
-              {sample.sections.slice(0, -1).map((s, i) => (
-                <a key={s.title} href={`#sec-${i}`}>
-                  {navLabel(s)}
-                </a>
+              {menu.map((m) => (
+                <A key={m.label} href={m.href} aria-current={m.here ? "page" : undefined} className="aria-[current]:font-bold aria-[current]:underline aria-[current]:underline-offset-8">
+                  {m.label}
+                </A>
               ))}
             </nav>
             {sample.links ? (
@@ -547,9 +564,26 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             {phone}
           </div>
         )}
+        {/* 휴대폰: 한 페이지 샘플은 내려 보면 되지만, 여러 페이지는 메뉴가 없으면 다른 페이지로 갈 수 없다 */}
+        {current && (
+          <nav aria-label="페이지" className={`${W} flex justify-between gap-3 overflow-x-auto text-sm font-medium whitespace-nowrap md:hidden`}>
+            {menu.map((m) => (
+              <A key={m.label} href={m.href} aria-current={m.here ? "page" : undefined} className="flex min-h-11 min-w-8 items-center justify-center aria-[current]:font-bold aria-[current]:underline aria-[current]:underline-offset-8">
+                {m.label}
+              </A>
+            ))}
+          </nav>
+        )}
       </header>
 
-      {look.hero === "cover" ? (
+      {inner ? (
+        <section className="border-b border-line bg-surface">
+          <div className={`${W} py-12 sm:py-16`}>
+            <h1 className="font-display text-4xl leading-tight font-bold sm:text-5xl">{inner.label}</h1>
+            {inner.lead && <p className="mt-3 text-lg text-muted">{inner.lead}</p>}
+          </div>
+        </section>
+      ) : look.hero === "cover" ? (
         // 사진을 화면 가득 깔고 글을 아래쪽에 얹는다
         <section className="focus-photo relative isolate flex min-h-[600px] items-end overflow-hidden bg-brand text-white">
           {photos.hero && (
@@ -708,14 +742,14 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
         </section>
       )}
 
-      {sample.stats && look.marquee ? (
+      {stats && look.marquee ? (
         // 옆으로 흐르는 띠. 같은 줄을 두 번 이어 붙여 끊김 없이 돈다(app/globals.css .marquee)
         <div className="overflow-hidden border-y-2 border-ink bg-brand py-4 text-brand-ink">
-          <p className="sr-only">{sample.stats.map(([v, l]) => `${l} ${v}`).join(", ")}</p>
+          <p className="sr-only">{stats.map(([v, l]) => `${l} ${v}`).join(", ")}</p>
           <div aria-hidden className="marquee flex w-max">
             {[0, 1].map((k) => (
               <span key={k} className="flex shrink-0 items-center gap-10 pr-10 font-display text-2xl whitespace-nowrap sm:text-3xl">
-                {[...sample.stats!, ...sample.stats!].map(([v, l], i) => (
+                {[...stats, ...stats].map(([v, l], i) => (
                   <span key={i} className="flex items-center gap-10">
                     <span>
                       {v} <span className="text-base font-sans font-semibold opacity-80">{l}</span>
@@ -729,9 +763,9 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
             ))}
           </div>
         </div>
-      ) : sample.stats && (
-        <dl className={`${W} grid grid-cols-2 gap-y-8 border-b border-line py-12 ${look.hero === "board" && photos.hero ? "pt-20" : ""} ${sample.stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
-          {sample.stats.map(([value, label]) => (
+      ) : stats && (
+        <dl className={`${W} grid grid-cols-2 gap-y-8 border-b border-line py-12 ${look.hero === "board" && photos.hero ? "pt-20" : ""} ${stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+          {stats.map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="mt-1 text-sm text-muted">{label}</dt>
               <dd className="font-display text-3xl font-bold text-brand sm:text-4xl">{value}</dd>
@@ -741,10 +775,10 @@ export function SampleSite({ sample, preview }: { sample: Sample; preview?: bool
       )}
 
       {/* 미리보기 틀은 첫 화면 높이만 보이니 첫 섹션까지만 그린다(홈에 12채가 깔려 사진 수십 장을 아낀다) */}
-      {(preview === true ? sample.sections.slice(0, 1) : sample.sections).map((s, i) => (
+      {(preview === true ? sections.slice(0, 1) : sections).map((s, i) => (
         <section key={s.title} id={`sec-${i}`} className={i % 2 ? "scroll-mt-10 bg-surface" : "scroll-mt-10"}>
           <Block section={s} sample={sample} look={look} photos={picked && !ownsPhotos(s) ? noGallery : photos} />
-          {i === 0 && preview !== true && <Gallery kind={look.gallery} photos={gallery} />}
+          {i === 0 && preview !== true && !inner && <Gallery kind={look.gallery} photos={gallery} />}
         </section>
       ))}
       <footer className="border-t border-line py-8 text-center text-sm text-muted">© {sample.name}</footer>
